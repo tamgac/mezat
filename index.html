@@ -15,6 +15,7 @@
   --p0:#F2B01E; --p0-ink:#2E2100; --p0-soft:#FDF1CF; --p0-text:#7A5600;
   --p1:#D2356B; --p1-ink:#FFFFFF; --p1-soft:#FBE0EA; --p1-text:#A81F4F;
   --stamp:#C2261F; --ok:#1E7A4F;
+  --p2:#2D7DD2; --p2-ink:#FFFFFF; --p2-soft:#DCEAFB; --p2-text:#1F5FA8; --p3:#E8702A; --p3-ink:#FFFFFF; --p3-soft:#FCE3D2; --p3-text:#A4501A;
   --display:"Alfa Slab One","Rockwell","Roboto Slab",Georgia,serif;
   --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   box-sizing:border-box;
@@ -28,6 +29,7 @@
     --p0:#F2B01E; --p0-ink:#2E2100; --p0-soft:#3A2E0C; --p0-text:#F6C95A;
     --p1:#E0527F; --p1-ink:#FFFFFF; --p1-soft:#43192A; --p1-text:#F58BAC;
     --stamp:#FF6B5E; --ok:#5FD39A;
+    --p2:#5AA2F0; --p2-ink:#FFFFFF; --p2-soft:#132B45; --p2-text:#8EC0FF; --p3:#F6944F; --p3-ink:#FFFFFF; --p3-soft:#3D2414; --p3-text:#FFB27F;
   }
 }
 :root[data-theme="dark"]{
@@ -37,6 +39,7 @@
   --p0:#F2B01E; --p0-ink:#2E2100; --p0-soft:#3A2E0C; --p0-text:#F6C95A;
   --p1:#E0527F; --p1-ink:#FFFFFF; --p1-soft:#43192A; --p1-text:#F58BAC;
   --stamp:#FF6B5E; --ok:#5FD39A;
+    --p2:#5AA2F0; --p2-ink:#FFFFFF; --p2-soft:#132B45; --p2-text:#8EC0FF; --p3:#F6944F; --p3-ink:#FFFFFF; --p3-soft:#3D2414; --p3-text:#FFB27F;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
@@ -56,6 +59,8 @@ h1,h2,p{margin:0}
 .btn.quiet{min-height:44px;border-width:1px;border-color:var(--line);font-weight:600;font-size:15px;color:var(--muted);background:transparent}
 .p0{--pc:var(--p0);--pi:var(--p0-ink);--ps:var(--p0-soft);--pt:var(--p0-text)}
 .p1{--pc:var(--p1);--pi:var(--p1-ink);--ps:var(--p1-soft);--pt:var(--p1-text)}
+.p2{--pc:var(--p2);--pi:var(--p2-ink);--ps:var(--p2-soft);--pt:var(--p2-text)}
+.p3{--pc:var(--p3);--pi:var(--p3-ink);--ps:var(--p3-soft);--pt:var(--p3-text)}
 .muted{color:var(--muted)}
 .small{font-size:14px}
 
@@ -213,6 +218,8 @@ a.btn{text-decoration:none}
 .ref .btn{margin-top:12px}
 .win{display:grid;gap:8px;margin-top:8px}
 .win .w{background:var(--pc);color:var(--pi);border-color:var(--pc)}
+.ada-box textarea{width:100%;min-height:240px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;font-size:17px;color:var(--ink);resize:vertical}
+.ada-box .muted{margin-top:6px}
 </style>
 </head>
 <body>
@@ -223,6 +230,9 @@ a.btn{text-decoration:none}
 //LOGIC-START
 var CATS = JSON.parse(document.getElementById('cats').textContent);
 var MIX = {id:'karisik', emoji:'🎲', label:'Karışık'};
+var EXTRA_CATS = [{"id": "canta", "emoji": "👜", "label": "Kadın çanta markaları", "items": ["Louis Vuitton", "Chanel", "Hermès", "Gucci", "Prada", "Dior", "Fendi", "Michael Kors", "Coach", "Kate Spade", "Longchamp", "Furla", "Tory Burch", "Balenciaga", "Saint Laurent", "Bottega Veneta", "Celine", "Loewe", "Valentino", "Versace", "Burberry", "Givenchy", "Chloé", "Miu Miu", "Marc Jacobs", "Stella McCartney", "Mulberry", "Mansur Gavriel", "Tod's", "Coccinelle", "Pinko", "Marella", "Liu Jo", "Dolce & Gabbana", "Moschino", "Max Mara", "Guess", "Aigner", "Kipling", "Pierre Cardin", "Lacoste", "Mango", "Derimod", "Hotiç", "Vakko", "Tommy Hilfiger", "Ralph Lauren", "Calvin Klein", "Karl Lagerfeld", "Kurt Geiger", "Aldo", "Charles & Keith", "Steve Madden", "Hobo", "Rebecca Minkoff", "Anya Hindmarch", "Strathberry", "Osprey London", "Radley London", "Cath Kidston", "Herschel", "Fossil", "Desigual", "Zara", "Massimo Dutti", "Jimmy Choo", "Alexander McQueen", "Off-White", "Salvatore Ferragamo", "Carolina Herrera", "Lancel", "Gerard Darel", "Sandro", "Maje", "Zadig & Voltaire", "Isabel Marant", "Marni", "Jil Sander", "Proenza Schouler", "Staud", "Cult Gaia", "Bally", "Hogan", "Trussardi", "Blumarine", "Mavi", "Koton", "LC Waikiki", "Bershka", "Pull&Bear", "Ted Baker", "Lulu Guinness", "Elisabetta Franchi", "Patrizia Pepe", "Nine West", "Cole Haan", "Vera Bradley", "Dooney & Bourke", "Tous", "Orciani"]}, {"id": "kozmetik", "emoji": "💄", "label": "Kozmetik ürünleri", "items": ["Maybelline Fit Me Fondöten", "L’Oréal Paris Revitalift Serum", "Cream Co. Glow Tint", "Nivea Creme", "Vaseline Lip Therapy", "Garnier Micellar Water", "Bioderma Sensibio H2O", "La Roche-Posay Effaclar", "Cream Co. Peptide Glow Face Mist", "CeraVe Nemlendirici Krem", "The Ordinary Niacinamide", "Estée Lauder Advanced Night Repair", "Lancôme Absolue Krem", "Dior Forever Fondöten", "Cream Co. 3in1 Lip Balm", "MAC Ruby Woo Ruj", "Fenty Beauty Pro Filt’r", "Rimmel London Ruj", "NYX Lip Lingerie", "Urban Decay Naked Paleti", "Cream Co. Cloud Moisturizer", "Too Faced Better Than Sex Maskara", "Benefit They’re Real Maskara", "Huda Beauty Faux Filler", "Anastasia Beverly Hills Brow Wiz", "Charlotte Tilbury Pillow Talk", "Cream Co. Peptide Glow Eye Cream", "Clinique Dramatically Different", "Olay Regenerist", "Kiehl’s Ultra Facial", "Sol de Janeiro Brazilian Bum Bum", "Chanel No 5 Parfüm", "Cream Co. SOS Capsule Cream", "Dior Sauvage", "Versace Eros", "Yves Saint Laurent Libre", "Viktor&Rolf Flowerbomb", "Paco Rabanne 1 Million", "Cream Co. Cream Cleanser", "Armani Acqua di Gio", "Hugo Boss Bottled", "Gucci Bloom", "Jo Malone English Pear & Freesia", "Bath & Body Works Japanese Cherry Blossom", "Cream Co. SPF 50 Color Corrector Güneş Kremi", "Victoria’s Secret Bombshell", "Flormar Ruj", "Golden Rose Kapatıcı", "Pastel Göz Farı Paleti", "Note Cosmetics Maskara", "Gratis Fondöten", "Farmasi Krem", "Missha BB Krem", "Etude House Sun Cushion", "Innisfree Green Tea Serum", "Sulwhasoo First Care Serum", "Laneige Lip Sleeping Mask", "Tatcha The Dewy Skin Cream", "Glossier Boy Brow", "Drunk Elephant Protini", "Tarte Shape Tape Kapatıcı", "Benefit Hoola Bronzer", "Make Up For Ever Ultra HD Fondöten", "Bobbi Brown Essential Makyaj", "NARS Radiant Creamy Concealer", "Kylie Cosmetics Lip Kit", "Rare Beauty Soft Pinch Ruj", "SkinCeuticals C E Ferulic", "Eucerin Hyaluron Filler", "Avène Termal Su", "Uriage Bariésun", "Vichy Mineral 89", "Nuxe Huile Prodigieuse", "Weleda Badem Yağı", "Lush Honey I Washed the Kids", "The Body Shop Vitamin E", "Dove Deep Moisture Şampuan", "Head & Shoulders Şampuan", "Pantene Pro-V Şampuan", "L’Oréal Elvive Şampuan", "Gliss Kur Saç Maskesi", "Olaplex No.3", "Kérastase Discipline", "Redken Acidic Bonding", "Moroccanoil Oil Treatment", "Wella Koleston Saç Boyası", "Schwarzkopf Igora Royal", "Rexona Ter Önleyici", "Dove Nemlendirici Sabun", "Palmolive Duş Jeli", "Nivea Men Traş Köpüğü", "Gillette Mach3 Tıraş Bıçağı", "Gillette Fusion", "Braun Series 9 Tıraş Makinesi", "Oral-B Diş Fırçası", "Colgate Total", "Sensodyne Diş Macunu", "Listerine Ağız Suyu", "Cetaphil Yüz Temizleyici", "Simple Nemlendirici"]}, {"id": "tatil", "emoji": "🏖️", "label": "Tatile gidilecek yerler", "items": ["Antalya", "Bodrum", "Marmaris", "Fethiye", "Kaş", "Kapadokya", "Alaçatı", "Çeşme", "Ayvalık", "Bozcaada", "Kemer", "Side", "Alanya", "Kuşadası", "Ölüdeniz", "Trabzon", "Uzungöl", "Safranbolu", "Pamukkale", "Efes", "Akyaka", "Gökova", "Datça", "Kalkan", "Cunda Adası", "Amasra", "Ağva", "Şirince", "Abant", "Palandöken", "Uludağ", "Sapanca", "Odunpazarı", "Paris", "Roma", "Barselona", "Santorini", "Mykonos", "Dubai", "Maldivler", "Bali", "Tokyo", "Kyoto", "New York", "Londra", "Amsterdam", "Prag", "Viyana", "Budapeşte", "Venedik", "Floransa", "Milano", "Napoli", "Amalfi Kıyıları", "Sicilya", "Kopenhag", "Stockholm", "Reykjavik", "Tenerife", "Ibiza", "Mallorca", "Lizbon", "Porto", "Sevilla", "Granada", "Malta", "Kıbrıs", "Zanzibar", "Cape Town", "Marakeş", "Kahire", "Petra", "Phuket", "Bangkok", "Singapur", "Hong Kong", "Seul", "Sydney", "Rio de Janeiro", "Cancun", "Machu Picchu", "Patagonya", "Toskana", "Cinque Terre", "Dubrovnik", "Split", "Hvar", "Girit", "Rodos", "Meteora", "Bergen", "Edinburgh", "Dublin", "Berlin", "Münih", "Salzburg", "Hallstatt", "Interlaken", "Monako", "Nice"]}, {"id": "aktivite", "emoji": "🍻", "label": "Arkadaşlarla yapılacak aktiviteler", "items": ["Sinemaya gitmek", "Bowling", "Akşam yemeği dışarıda", "Brunch", "Mangal partisi", "Pizza gecesi", "Burger yemek", "Sushi yemek", "Kahve sohbeti", "Bira içmek", "Kokteyl bar", "Şarap tadımı", "Rakı sofrası", "Viski tadımı", "Gece kulübüne gitmek", "Klasik gece kulübü", "Karaoke", "Stand-up gösterisi", "Konsere gitmek", "Tiyatro", "Müze gezisi", "Festival", "Piknik", "Kamp", "Doğa yürüyüşü", "Balık tutmak", "Kano", "Rafting", "Paraşüt", "Dalış", "Kayak", "Snowboard", "Sörf", "Bisiklet turu", "Şehir turu", "Fotoğraf gezisi", "Hamam", "Spa günü", "Halı saha maçı", "Basketbol", "Voleybol", "Tenis", "Squash", "Badminton", "Yüzme", "Yoga", "Pilates", "Crossfit", "Boks", "Tırmanış duvarı", "Paintball", "Go-kart", "Escape room", "Lazer tag", "Bilardo", "Masa tenisi", "Darts", "Board game kafe", "Tombala", "Quiz gecesi", "Film gecesi", "Oyun gecesi", "5 kilometre koşu", "Maraton koşusu", "Parkta koşu", "Triatlon", "Gece koşusu", "Yelkenli tekne turu", "Lunapark", "Eğlence parkı", "Hayvanat bahçesi", "Akvaryum", "Dondurma yemek", "Seramik atölyesi", "Resim atölyesi", "Yemek kursu", "Mum yapımı atölyesi", "Çikolata atölyesi", "Kahvaltı buluşması", "Pastane turu", "Tekne partisi", "Havuz partisi", "Sürpriz doğum günü partisi", "Bungalov kiralamak", "Ev partisi", "Kart oyunu gecesi", "Sokak lezzetleri turu", "Köy evi kahvaltısı", "Balon uçuşu", "ATV safari", "Off-road safari", "Ziplining", "Su kayağı", "Jet ski", "Dans dersi", "Zumba", "Açık hava sineması", "Gece pazarı gezisi", "Kitap kulübü", "Konsol turnuvası"]}];
+EXTRA_CATS.forEach(function(c){ c.sc = c.items.map(function(_, i){ return Math.round(95 - i*0.35); }); CATS.push(c); });
+var ADA = {id:'ada', emoji:'🏝️', label:'Adaya düşsen', manual:true};
 var SCORE = {};
 CATS.forEach(function(c){ c.items.forEach(function(n,i){ SCORE[c.id+'::'+n] = c.sc[i]; }); });
 var START_MONEY = 20, SLOTS = 5;
@@ -241,7 +251,7 @@ var Store = {
     try{ localStorage.removeItem('mezat20.'+k); }catch(e){}
   }
 };
-function catById(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return id===MIX.id ? MIX : null; }
+function catById(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return id===MIX.id ? MIX : (id===ADA.id ? ADA : null); }
 var LEVELS = [{n:50,label:'Kolay',hint:'en bilinen 50'},{n:100,label:'Orta',hint:'ilk 100'},{n:200,label:'Zor',hint:'tüm liste'}];
 function normLevel(v){ return (v===50||v===100||v===200) ? v : 200; }
 var _pools = {};
@@ -273,18 +283,47 @@ function drawItem(g){
   Store.set('seen.'+g.cat, Object.keys(seen));
   return it;
 }
-function newGame(catId, level){
-  return {cat:catId, level:normLevel(level), players:[{money:START_MONEY,picks:[]},{money:START_MONEY,picks:[]}],
+function normPC(v){ v = parseInt(v,10); return v===3 || v===4 ? v : 2; }
+function newGame(catId, level, n){
+  var players = [], i;
+  for(i=0;i<normPC(n);i++) players.push({money:START_MONEY, picks:[]});
+  return {cat:catId, level:normLevel(level), players:players,
           turn:0, lotNo:0, used:[], lot:null, lastSale:null, done:false, verdict:null,
           gid:Math.random().toString(36).slice(2,10)};
 }
 function isFull(g,i){ return g.players[i].picks.length >= SLOTS; }
+function allFull(g){ for(var i=0;i<g.players.length;i++) if(!isFull(g,i)) return false; return true; }
+function totalLots(g){ return g.queue ? Math.min(g.queue.length, SLOTS*g.players.length) : SLOTS*g.players.length; }
+function lastLot(g){ return (!!g.queue && g.lotNo >= g.queue.length) || allFull(g); }
+function outOf(g){
+  var L = g.lot, i;
+  if(!L.out){ L.out = []; for(i=0;i<g.players.length;i++) L.out.push(isFull(g,i)); }
+  return L.out;
+}
+function prune(g){   // bu teklifin üstüne çıkamayan oyuncu bu isimden düşer
+  var L = g.lot, out = outOf(g), i;
+  for(i=0;i<g.players.length;i++) if(i!==L.leader && !out[i] && g.players[i].money <= L.bid) out[i] = true;
+}
+function nextIn(g, from){   // sıradaki oyuncu: düşmemiş ve liderden farklı
+  var L = g.lot, out = outOf(g), N = g.players.length, j, c;
+  for(j=1;j<=N;j++){ c = (from+j) % N; if(c!==L.leader && !out[c]) return c; }
+  return -1;
+}
+function outReason(g){
+  var L = g.lot, i;
+  for(i=0;i<g.players.length;i++) if(i!==L.leader && !isFull(g,i)) return 'broke';
+  return 'full';
+}
 function startLot(g){
-  if(isFull(g,0) && isFull(g,1)){ g.done = true; g.lot = null; return; }
-  var designated = g.turn; g.turn = 1 - g.turn;
-  var opener = isFull(g,designated) ? 1-designated : designated;
+  var N = g.players.length, designated, opener, out = [], i;
+  if(allFull(g) || (g.queue && g.lotNo >= g.queue.length)){ g.done = true; g.lot = null; return; }
+  designated = g.turn % N;
+  for(i=0;i<N && isFull(g,designated);i++) designated = (designated+1) % N;
+  opener = designated;
+  g.turn = (opener+1) % N;
+  for(i=0;i<N;i++) out.push(isFull(g,i));
   g.lotNo++;
-  g.lot = {item:(g.queue ? g.queue[g.lotNo-1] : drawItem(g)), opener:opener, active:opener, bid:null, leader:null, phase:'open', why:null};
+  g.lot = {item:(g.queue ? g.queue[g.lotNo-1] : drawItem(g)), opener:opener, active:opener, bid:null, leader:null, phase:'open', why:null, out:out, passer:null};
 }
 function bidRange(g){
   var L = g.lot, p = g.players[L.active];
@@ -299,23 +338,26 @@ function sell(g, why){
   g.lastSale = {n:L.item.n, to:L.leader, price:L.bid};
 }
 function placeBid(g, v){
-  var L = g.lot;
+  var L = g.lot, nx;
   if(!L || L.phase==='sold') return 'Bu isim satıldı.';
   var r = bidRange(g);
   if(typeof v !== 'number' || !isFinite(v) || Math.floor(v) !== v) return 'Tam sayı yaz.';
   if(v < r.min) return L.phase==='open' ? (r.min===0 ? 'Cebinde para yok, 0 TL ile açabilirsin.' : 'En az 1 TL ile açmak zorundasın.') : ('Teklifi geçmek için en az '+r.min+' TL yazmalısın.');
   if(v > r.max) return 'Cebinde '+r.max+' TL var, daha fazlasını veremezsin.';
-  L.bid = v; L.leader = L.active;
-  var other = 1 - L.active;
-  if(isFull(g,other)) sell(g,'full');
-  else if(g.players[other].money <= v) sell(g,'broke');
-  else { L.active = other; L.phase = 'raise'; }
+  L.bid = v; L.leader = L.active; L.passer = null;
+  prune(g);
+  nx = nextIn(g, L.active);
+  if(nx < 0) sell(g, outReason(g));
+  else { L.active = nx; L.phase = 'raise'; }
   return null;
 }
 function passLot(g){
-  var L = g.lot;
+  var L = g.lot, out = outOf(g), nx;
   if(!L || L.phase !== 'raise') return false;
-  sell(g,'pass'); return true;
+  out[L.active] = true; L.passer = L.active;
+  nx = nextIn(g, L.active);
+  if(nx < 0) sell(g, 'pass'); else L.active = nx;
+  return true;
 }
 function buildPrompt(g, names){
   var cat = catById(g.cat), mixed = g.cat === MIX.id;
@@ -343,11 +385,12 @@ function buildPrompt(g, names){
 //LOGIC-END
 
 /* ---------- arayüz ---------- */
-var DEFAULT_NAMES = ['Batu','Furkan'];
+var DEFAULT_NAMES = ['Batu','Furkan','3. oyuncu','4. oyuncu'];
 var names = Store.get('names', DEFAULT_NAMES.slice());
 var score = Store.get('score', {w:[0,0], d:0, played:{}});
 var game = Store.get('game', null);
 var level = normLevel(Store.get('level', 100));
+var playerCount = normPC(Store.get('pc', 2)), adaMode = false;
 var quitArmed = false, homeNote = '', verdictState = 'idle', verdictRun = 0, verdictLive = '', lastKey = '';
 var ON = null, onlineNote = '', onlineBusy = false, joinCode = '';
 var app = document.getElementById('app');
@@ -603,7 +646,7 @@ function viewLobby(){
       h('div',{class:'side p0'}, h('b',{text:nm(0)})),
       h('div',{class:'num'}, h('span',{text:String(sc.w[0])}), h('i',{text:'–'}), h('span',{text:String(sc.w[1])})),
       h('div',{class:'side right p1'}, h('b',{text: r.guest ? nm(1) : '…'})),
-      h('div',{class:'draws',text:(sc.d ? 'Berabere: '+sc.d+', ' : '')+Object.keys(played).length+' / '+(CATS.length+1)+' kategori oynandı'})));
+      h('div',{class:'draws',text:(sc.d ? 'Berabere: '+sc.d+', ' : '')+Object.keys(played).length+' / '+CATS.length+' kategori oynandı'})));
   if(host && !r.guest){
     var link = location.href.split('#')[0] + '#oda-' + r.code;
     var copyBtn = h('button',{class:'btn main',type:'button',text:'Linki kopyala',onclick:function(){ copyText(link, copyBtn); }});
@@ -623,7 +666,7 @@ function viewLobby(){
     })));
     wrap.appendChild(h('h2',{class:'sect',text: r.guest ? 'Kategori seç' : 'Kategoriler (arkadaşın gelince açılır)'}));
     var grid = h('div',{class:'cats'});
-    CATS.concat([MIX]).forEach(function(c){
+    CATS.forEach(function(c){
       var pl = !!played[c.id], isMix = c.id===MIX.id;
       grid.appendChild(h('button',{class:'cat'+(isMix?' mix':'')+(pl?' played':''), type:'button', disabled: !r.guest,
         onclick:function(){ startOnlineGame(c.id); }},
@@ -645,26 +688,34 @@ function viewLobby(){
 
 /* giriş ekranı */
 function viewHome(){
-  var scoreA, scoreB, lblA, lblB;
+  if(adaMode) return viewAda();
+  var lblA, lblB, two = playerCount === 2, i, names4 = [];
   function nameField(i){
-    var inp = h('input',{type:'text',maxlength:'14',value:names[i],autocomplete:'off',autocapitalize:'words',id:'ad'+i,
-      oninput:function(){ names[i] = inp.value.trim().slice(0,14) || DEFAULT_NAMES[i]; Store.set('names',names); (i?lblB:lblA).textContent = names[i]; },
+    var inp = h('input',{type:'text',maxlength:'14',value:names[i] || DEFAULT_NAMES[i],autocomplete:'off',autocapitalize:'words',id:'ad'+i,
+      oninput:function(){ names[i] = inp.value.trim().slice(0,14) || DEFAULT_NAMES[i]; Store.set('names',names); if(i===0) lblA.textContent = names[0]; if(i===1) lblB.textContent = names[1]; },
       onblur:function(){ inp.value = names[i]; }});
     return h('div',{class:'p'+i}, h('label',{for:'ad'+i,text:(i+1)+'. oyuncu'}), inp);
   }
   lblA = h('b',{text:nm(0)}); lblB = h('b',{text:nm(1)});
   var playedCount = Object.keys(score.played).length;
+  for(i=0;i<playerCount;i++) names4.push(nameField(i));
   var wrap = h('div',null,
     h('header',{class:'mast'},
       h('span',{class:'gavel','aria-hidden':'true',text:'🔨'}),
       h('h1',{text:'20 TL ile Mezat'}),
       h('p',{text:'İsimler tek tek gelir. Yirmi lirayla beş kişilik kadronu kur.'})),
-    h('div',{class:'names'}, nameField(0), nameField(1)),
-    h('div',{class:'score','aria-label':'Skor'},
+    h('h2',{class:'sect',text:'Kaç kişi oynayacak?'}),
+    h('div',{class:'lvls',role:'group','aria-label':'Oyuncu sayısı'}, [2,3,4].map(function(n){
+      return h('button',{type:'button',class:'lvl'+(n===playerCount?' on':''),'aria-pressed':n===playerCount?'true':'false',
+        onclick:function(){ playerCount = n; Store.set('pc', n); render(); }},
+        h('b',{text:n+' kişi'}), h('span',{text: n===2 ? 'skor tutulur' : 'skor tutulmaz'}));
+    })),
+    h('div',{class:'names'}, names4),
+    two ? h('div',{class:'score','aria-label':'Skor'},
       h('div',{class:'side p0'}, lblA),
       h('div',{class:'num'}, h('span',{text:String(score.w[0])}), h('i',{text:'–'}), h('span',{text:String(score.w[1])})),
       h('div',{class:'side right p1'}, lblB),
-      h('div',{class:'draws',text: (score.d ? 'Berabere: '+score.d+', ' : '') + playedCount+' / '+(CATS.length+1)+' kategori oynandı'})),
+      h('div',{class:'draws',text: (score.d ? 'Berabere: '+score.d+', ' : '') + playedCount+' / '+CATS.length+' kategori oynandı'})) : null,
     onlineBox(),
     h('h2',{class:'sect',text:'Zorluk'}),
     h('div',{class:'lvls',role:'group','aria-label':'Zorluk'}, LEVELS.map(function(L){
@@ -675,13 +726,16 @@ function viewHome(){
     h('h2',{class:'sect',text:'Kategori seç'})
   );
   var grid = h('div',{class:'cats'});
-  CATS.concat([MIX]).forEach(function(c){
-    var played = !!score.played[c.id], isMix = c.id===MIX.id;
+  CATS.concat([ADA]).forEach(function(c){
+    var played = !!score.played[c.id], isMix = c.id===MIX.id, isAda = c.id===ADA.id;
     grid.appendChild(h('button',{class:'cat'+(isMix?' mix':'')+(played?' played':''), type:'button',
-      onclick:function(){ game = newGame(c.id, level); startLot(game); verdictState='idle'; quitArmed=false; saveGame(); render(); }},
+      onclick:function(){
+        if(isAda){ adaMode = true; homeNote = ''; render(); return; }
+        game = newGame(c.id, level, playerCount); startLot(game); verdictState='idle'; quitArmed=false; saveGame(); render();
+      }},
       h('span',{class:'emo','aria-hidden':'true',text:c.emoji}),
       h('span',null, h('span',{text:c.label}), isMix && h('span',{class:'cnt',text:'  bütün kategorilerden'})),
-      !isMix && h('span',{class:'cnt',text:Math.min(level,c.items.length)+' seçenek'}),
+      isAda ? h('span',{class:'cnt',text:'kendi listen'}) : (!isMix && h('span',{class:'cnt',text:Math.min(level,c.items.length)+' seçenek'})),
       played && h('span',{class:'tick',text:'✓ oynandı'})));
   });
   wrap.appendChild(grid);
@@ -713,10 +767,10 @@ function onlineBox(){
 }
 
 var WIKI_HINT = {
-  en:{futbol:'footballer',flop:'footballer',basket:'basketball player',ufc:'mixed martial artist',wwe:'wrestler',td:'football manager',marvel:'Marvel Comics',dc:'DC Comics',pokemon:'Pokémon',film:'film',kadin:'actress',yemek:'',market:'',saat:'watch'},
-  tr:{futbol:'futbolcu',flop:'futbolcu',basket:'basketbolcu',ufc:'dövüşçü',wwe:'güreşçi',td:'teknik direktör',marvel:'Marvel',dc:'DC Comics',pokemon:'Pokémon',film:'film',kadin:'oyuncu',yemek:'',market:'',saat:'saat'}
+  en:{futbol:'footballer',flop:'footballer',basket:'basketball player',ufc:'mixed martial artist',wwe:'wrestler',td:'football manager',marvel:'Marvel Comics',dc:'DC Comics',pokemon:'Pokémon',film:'film',kadin:'actress',yemek:'',market:'',saat:'watch',canta:'handbag',kozmetik:'cosmetics',tatil:'',aktivite:''},
+  tr:{futbol:'futbolcu',flop:'futbolcu',basket:'basketbolcu',ufc:'dövüşçü',wwe:'güreşçi',td:'teknik direktör',marvel:'Marvel',dc:'DC Comics',pokemon:'Pokémon',film:'film',kadin:'oyuncu',yemek:'',market:'',saat:'saat',canta:'çanta markası',kozmetik:'kozmetik ürünü',tatil:'',aktivite:''}
 };
-var WIKI_TR_FIRST = {td:1, yemek:1, market:1, flop:1};
+var WIKI_TR_FIRST = {td:1, yemek:1, market:1, flop:1, canta:1, kozmetik:1, tatil:1, aktivite:1};
 var photoMem = {};
 function wikiName(it){
   var n = it.n;
@@ -745,6 +799,7 @@ function photoFor(it){
           function(){ return null; });          // ağ hatası: önbelleğe yazma, sonra yeniden denensin
 }
 function photoBox(it){
+  if(it.c === ADA.id) return h('figure',{class:'ph', hidden:true});
   var img = h('img',{alt:it.n, referrerpolicy:'no-referrer', decoding:'async'});
   var cap = h('figcaption');
   var fig = h('figure',{class:'ph', hidden:true}, img, cap);
@@ -761,7 +816,7 @@ function photoBox(it){
   if(key in photoMem) show(photoMem[key]); else photoFor(it).then(show);
   return fig;
 }
-var LOOK_HINT = {futbol:'futbolcu',flop:'futbolcu',basket:'basketbolcu',ufc:'UFC',wwe:'WWE',td:'teknik direktör',marvel:'Marvel',dc:'DC Comics',pokemon:'Pokémon',film:'film',kadin:'oyuncu',yemek:'yemek',market:'',saat:'saat'};
+var LOOK_HINT = {futbol:'futbolcu',flop:'futbolcu',basket:'basketbolcu',ufc:'UFC',wwe:'WWE',td:'teknik direktör',marvel:'Marvel',dc:'DC Comics',pokemon:'Pokémon',film:'film',kadin:'oyuncu',yemek:'yemek',market:'',saat:'saat',canta:'çanta',kozmetik:'kozmetik',tatil:'tatil',aktivite:''};
 function lookUrl(it){
   var q = it.n + (LOOK_HINT[it.c] ? ' '+LOOK_HINT[it.c] : '');
   return 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
@@ -769,26 +824,32 @@ function lookUrl(it){
 
 /* oyun ekranı */
 function playerPanel(i, active){
-  var p = game.players[i], slots = h('div',{class:'slots','aria-label':p.picks.length+' / '+SLOTS+' dolu'}), k;
-  for(k=0;k<SLOTS;k++) slots.appendChild(h('i',{class:k<p.picks.length?'full':''}));
+  var p = game.players[i], noCap = !!game.noCap, slots = h('div',{class:'slots'}), k;
+  if(!noCap){
+    slots.setAttribute('aria-label', p.picks.length+' / '+SLOTS+' dolu');
+    for(k=0;k<SLOTS;k++) slots.appendChild(h('i',{class:k<p.picks.length?'full':''}));
+  }
   var list = p.picks.length
     ? h('ol',null, p.picks.map(function(x){ return h('li',null, h('span',{text:x.n}), h('span',{text:x.price+' TL'})); }))
     : h('p',{class:'empty',text:'Henüz alım yok'});
   return h('section',{class:'pl p'+i+(active?' on':'')},
     h('div',{class:'nm'}, h('span',{text:nm(i)+((ON && ON.seat===i) ? ' (sen)' : '')})),
     h('div',{class:'cash'}, String(p.money), h('small',{text:'TL'})),
-    slots, h('div',{class:'small muted',text:p.picks.length+' / '+SLOTS+' seçim'}), list);
+    slots,
+    h('div',{class:'small muted',text: noCap ? p.picks.length+' seçim' : p.picks.length+' / '+SLOTS+' seçim'}),
+    list);
 }
 function viewGame(){
-  var g = game, L = g.lot, cat = catById(g.cat), itemCat = catById(L.item.c), sold = L.phase==='sold';
+  var g = game, L = g.lot, cat = catById(g.cat), itemCat = catById(L.item.c), sold = L.phase==='sold', N = g.players.length, panels = [], i;
   var len = L.item.n.length;
   var quit = h('button',{class:'quit'+(quitArmed?' sure':''),type:'button',text: quitArmed ? 'Emin misin? Oyun silinir' : 'Oyunu bırak',
     onclick:function(){ if(ON && ON.writing) return; if(!quitArmed){ quitArmed=true; render(); return; } game=null; quitArmed=false; verdictRun++; saveGame(); render(); }});
   if(ON && ON.seat !== 0) quit = null;
+  for(i=0;i<N;i++) panels.push(playerPanel(i, !sold && L.active===i));
   var wrap = h('div',null,
     netBanner(),
-    h('div',{class:'bar'}, h('div',{class:'where',text:(ON ? 'Oda '+ON.code+', ' : '')+cat.emoji+' '+cat.label+' ('+levelName(g)+')'}), quit),
-    h('div',{class:'duo'}, playerPanel(0, !sold && L.active===0), playerPanel(1, !sold && L.active===1)));
+    h('div',{class:'bar'}, h('div',{class:'where',text:(ON ? 'Oda '+ON.code+', ' : '')+cat.emoji+' '+cat.label+(g.noCap ? '' : ' ('+levelName(g)+')')}), quit),
+    h('div',{class:'duo'}, panels));
   var prev = (!sold && g.lastSale) ? g.lastSale : null;
   wrap.appendChild(h('p',{class:'last',text: prev ? 'Son satış: '+saleText(prev) : ''}));
 
@@ -796,7 +857,7 @@ function viewGame(){
   if(L.bid == null) bidEl = h('div',{class:'bid',text:'Açılış teklifi bekleniyor'});
   else bidEl = h('div',{class:'bid lead p'+L.leader}, sold ? 'Satış fiyatı: ' : 'En yüksek teklif: ', h('b',{text:L.bid+' TL'}), ' ('+nm(L.leader)+')');
   wrap.appendChild(h('section',{class:'lot','aria-live':'polite'},
-    h('div',{class:'tab',text:'Lot '+g.lotNo+' / '+(SLOTS*2)}),
+    h('div',{class:'tab',text:'Lot '+g.lotNo+' / '+totalLots(g)}),
     h('div',{class:'emo','aria-hidden':'true',text:itemCat.emoji}),
     g.cat===MIX.id && h('div',{class:'kind',text:itemCat.label}),
     h('div',{class:'name'+(len>34?' xlong':len>20?' long':''),text:L.item.n}),
@@ -806,10 +867,10 @@ function viewGame(){
     sold && h('div',{class:'stamp',text:'SATILDI'})));
 
   if(sold){
-    var why = L.why==='pass' ? nm(1-L.leader)+' pas dedi.'
-            : L.why==='full' ? nm(1-L.leader)+' kadrosunu doldurdu, isim doğrudan satıldı.'
-            : nm(1-L.leader)+' bu teklifi geçemiyor, isim doğrudan satıldı.';
-    var last = isFull(g,0) && isFull(g,1);
+    var why = L.why==='pass' ? nm(L.passer)+' pas dedi.'
+            : L.why==='full' ? 'Diğer oyuncuların kadrosu doldu, isim doğrudan satıldı.'
+            : 'Kalanlar bu teklifi geçemiyor, isim doğrudan satıldı.';
+    var last = lastLot(g);
     wrap.appendChild(h('section',{class:'sold',role:'status'},
       h('div',{class:'line',text:saleText(g.lastSale)}),
       h('div',{class:'why',text:why}),
@@ -839,9 +900,9 @@ function viewGame(){
     quitArmed=false; saveGame(); render();
   }
   var rule = opening
-    ? (r.max===0 ? 'Cebinde para yok: 0 TL ile açıyorsun. Karşı taraf 1 TL verirse isim ona gider.'
+    ? (r.max===0 ? 'Cebinde para yok: 0 TL ile açıyorsun. Diğerlerinden biri 1 TL verirse isim ona gider.'
                  : 'İlk teklif sende. Pas yok; 1 ile '+r.max+' TL arasında bir sayı yaz.')
-    : 'Geçmek için '+r.min+' ile '+r.max+' TL arasında yaz ya da pas de.';
+    : ((L.passer!=null ? nm(L.passer)+' pas dedi. ' : '') + 'Geçmek için '+r.min+' ile '+r.max+' TL arasında yaz ya da pas de.');
   wrap.appendChild(h('section',{class:'turn p'+L.active},
     h('div',{class:'who',text: nm(L.active)+(opening ? ' açıyor' : ', sıra sende')}),
     h('div',{class:'rule',text:rule}),
@@ -859,41 +920,47 @@ function viewGame(){
 /* sonuç ekranı */
 var refText, refBtn;
 function viewResults(){
-  var g = game, cat = catById(g.cat), mixed = g.cat===MIX.id, an = analyse(g);
+  var g = game, cat = catById(g.cat), N = g.players.length, an = analyseN(g), mixed = g.cat===MIX.id, ada = g.cat===ADA.id, i, squads = [], btns = [];
   function squad(i){
     return h('section',{class:'squad p'+i}, h('h3',{text:nm(i)}),
       h('ol',null, g.players[i].picks.map(function(x){
-        return h('li',null, (mixed ? catById(x.c).emoji+' ' : '')+x.n, h('small',{text:x.price+' TL, hakem puanı '+scoreOf(x)})); })),
-      h('div',{class:'tot'}, 'Toplam ', h('b',{text:String(an.tot[i])}), ' puan'));
+        return h('li',null, (mixed ? catById(x.c).emoji+' ' : '')+x.n,
+          h('small',{text: ada ? x.price+' TL' : x.price+' TL, hakem puanı '+scoreOf(x)})); })),
+      h('div',{class:'tot'}, ada ? 'Harcanan ' : 'Toplam ', h('b',{text: String(ada ? START_MONEY - g.players[i].money : an.tot[i])}), ada ? ' TL' : ' puan'));
   }
+  for(i=0;i<N;i++) squads.push(squad(i));
   refText = h('p',{'aria-live':'polite'});
   refBtn = h('button',{class:'btn',type:'button',text:'Tekrar yorumla',onclick:function(){ runVerdict(true); }});
   paintVerdict();
   function finish(kind){
+    var rec = N === 2, rs;
     if(ON){
       if(ON.writing) return;
-      var rs = ON.room.score || (ON.room.score = {w:[0,0],d:0});
+      rs = ON.room.score || (ON.room.score = {w:[0,0],d:0});
       if(kind==='d') rs.d++; else rs.w[kind]++;
       (ON.room.played || (ON.room.played = {}))[g.cat] = true;
-      game = null; verdictRun++; verdictState = 'idle'; saveGame(); render();
+      game = null; verdictRun++; verdictState='idle'; saveGame(); render();
       return;
     }
-    if(kind==='d') score.d++; else score.w[kind]++;
-    score.played[g.cat] = true; Store.set('score',score);
-    homeNote = kind==='d' ? cat.label+': berabere yazıldı.' : cat.label+': '+nm(kind)+' kazandı, skora yazıldı.';
+    if(rec){
+      if(kind==='d') score.d++; else score.w[kind]++;
+      if(!ada) score.played[g.cat] = true;
+      Store.set('score', score);
+    }
+    homeNote = (kind==='d' ? cat.label+': berabere' : cat.label+': '+nm(kind)+' kazandı')
+      + (rec ? (kind==='d' ? ' yazıldı.' : ', skora yazıldı.') : ' (3-4 kişilik oyunlarda skor tutulmaz.)');
     game = null; saveGame(); verdictRun++; render();
   }
+  for(i=0;i<N;i++) btns.push(h('button',{class:'btn w p'+i,type:'button',text:nm(i)+' kazandı',onclick:(function(k){ return function(){ finish(k); }; })(i)}));
+  btns.push(h('button',{class:'btn',type:'button',text:'Berabere',onclick:function(){ finish('d'); }}));
+  btns.push(h('button',{class:'btn quiet',type:'button',text: ON ? 'Skora yazmadan odaya dön' : 'Skora yazmadan çık',onclick:function(){ if(ON && ON.writing) return; game=null; verdictRun++; verdictState='idle'; saveGame(); render(); }}));
   return h('div',null,
     netBanner(),
-    h('div',{class:'res-h'}, h('div',{class:'muted',text:cat.emoji+' '+cat.label+' ('+levelName(g)+')'}), h('h2',{text:'Kadrolar tamam'})),
-    h('div',{class:'duo'}, squad(0), squad(1)),
+    h('div',{class:'res-h'}, h('div',{class:'muted',text:cat.emoji+' '+cat.label+(ada ? '' : ' ('+levelName(g)+')')}), h('h2',{text:'Kadrolar tamam'})),
+    h('div',{class:'duo'}, squads),
     h('section',{class:'ref'}, h('h3',{text:'🎙️ Hakem yorumu'}), refText, refBtn),
     h('h2',{class:'sect',text:'Bu kategoriyi kim aldı?'}),
-    h('div',{class:'win'},
-      h('button',{class:'btn w p0',type:'button',text:nm(0)+' kazandı',onclick:function(){ finish(0); }}),
-      h('button',{class:'btn w p1',type:'button',text:nm(1)+' kazandı',onclick:function(){ finish(1); }}),
-      h('button',{class:'btn',type:'button',text:'Berabere',onclick:function(){ finish('d'); }}),
-      h('button',{class:'btn quiet',type:'button',text: ON ? 'Skora yazmadan odaya dön' : 'Skora yazmadan çık',onclick:function(){ if(ON && ON.writing) return; game=null; verdictRun++; verdictState='idle'; saveGame(); render(); }})));
+    h('div',{class:'win'}, btns));
 }
 var verdictVariant = 0, verdictGid = '';
 function scoreOf(p){ var v = SCORE[p.c+'::'+p.n]; return typeof v === 'number' ? v : 50; }
@@ -1013,10 +1080,101 @@ function makeVerdict(g, variant){
   }
   return out.join(' ');
 }
+function analyseN(g){
+  var N = g.players.length, o = {tot:[], best:[], worst:[], avg:[], sorted:[], order:[], win:-1, tie:false, gap:0}, i, a0, a1;
+  for(i=0;i<N;i++){
+    var ps = g.players[i].picks.map(function(p){ return {p:p, s:scoreOf(p)}; }), t = 0, srt;
+    ps.forEach(function(x){ t += x.s; });
+    srt = ps.slice().sort(function(a,b){ return b.s - a.s; });
+    o.tot[i] = t; o.sorted[i] = srt.map(function(x){ return x.s; });
+    o.best[i] = srt[0]; o.worst[i] = srt[srt.length-1]; o.avg[i] = ps.length ? t/ps.length : 0;
+  }
+  function cmp(a, b){
+    if(o.tot[a] !== o.tot[b]) return o.tot[b] - o.tot[a];
+    var x = o.sorted[a], y = o.sorted[b], k;
+    for(k=0;k<Math.max(x.length,y.length);k++){ if((x[k]||0) !== (y[k]||0)) return (y[k]||0) - (x[k]||0); }
+    return 0;
+  }
+  for(i=0;i<N;i++) o.order.push(i);
+  o.order.sort(cmp);
+  a0 = o.order[0]; a1 = o.order[1];
+  o.tie = o.tot[a0] === o.tot[a1];
+  o.gap = o.tot[a0] - o.tot[a1];
+  o.win = cmp(a0, a1) === 0 ? -1 : a0;
+  return o;
+}
+function makeVerdictN(g, variant){
+  var N = g.players.length, an = analyseN(g), rnd = seeded((g.gid||'')+'#'+(variant||0)), cat = catById(g.cat), flop = g.cat==='flop', i, k, order = [], tmp;
+  function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
+  function band(table, v){ var j; for(j=0;j<table.length;j++) if(v >= table[j][0]) return table[j][1]; return table[table.length-1][1]; }
+  function fill(t, m){ return t.replace(/\{(\w+)\}/g, function(_, key){ return m[key]; }); }
+  for(i=0;i<N;i++) order.push(i);
+  for(i=order.length-1;i>0;i--){ k = Math.floor(rnd()*(i+1)); tmp = order[i]; order[i] = order[k]; order[k] = tmp; }
+  var out = [fill(pick(HAKEM.open), {cat:cat.label})];
+  if(flop) out.push('Bu kategoride puanı kalite değil, fiyaskonun büyüklüğü belirliyor.');
+  order.forEach(function(p){
+    out.push(fill(pick(HAKEM.squad), {P:nm(p), best:an.best[p].p.n, worst:an.worst[p].p.n,
+      bp:pick(band(flop ? HAKEM.bestFlop : HAKEM.best, an.best[p].s)),
+      wp:pick(band(flop ? HAKEM.worstFlop : HAKEM.worst, an.worst[p].s))}));
+    out.push(band(flop ? HAKEM.avgFlop : HAKEM.avg, an.avg[p]));
+  });
+  out.push('Sıralama: ' + an.order.map(function(p, idx){ return (idx+1)+'. '+nm(p); }).join(', ') + '.');
+  if(an.win < 0) out.push(HAKEM.draw);
+  else {
+    out.push(an.tie ? HAKEM.tieBreak : pick(band(HAKEM.margin, an.gap)));
+    out.push(fill(pick(HAKEM.close), {W:nm(an.win)}));
+  }
+  return out.join(' ');
+}
+function adaItems(raw){
+  var seen = {}, out = [];
+  String(raw || '').split(/\r?\n/).forEach(function(s){
+    s = s.trim().slice(0,60);
+    if(!s) return;
+    var k = s.toLocaleLowerCase('tr');
+    if(seen[k]) return;
+    seen[k] = 1; out.push(s);
+  });
+  return out;
+}
+function startAda(items){
+  var g = newGame(ADA.id, level, playerCount), i, k, t, q = items.map(function(n){ return {n:n, c:ADA.id}; });
+  for(i=q.length-1;i>0;i--){ k = Math.floor(Math.random()*(i+1)); t = q[i]; q[i] = q[k]; q[k] = t; }
+  g.queue = q;
+  startLot(g);
+  game = g; adaMode = false; verdictState = 'idle'; quitArmed = false;
+  Store.del('adaDraft');
+  saveGame(); render();
+}
+function viewAda(){
+  var txt = h('textarea',{rows:'12', placeholder:'Her satıra bir isim yaz', 'aria-label':'Adaya götürülecek isimler',
+    oninput:function(){ Store.set('adaDraft', txt.value); cnt.textContent = adaItems(txt.value).length+' isim'; err.textContent = ''; }});
+  txt.value = Store.get('adaDraft', '');
+  var cnt = h('div',{class:'small muted', text: adaItems(txt.value).length+' isim'});
+  var err = h('div',{class:'err', role:'alert'});
+  return h('div',null,
+    h('header',{class:'mast'},
+      h('span',{class:'gavel','aria-hidden':'true',text:'🏝️'}),
+      h('h1',{text:'Adaya düşsen'}),
+      h('p',{text:'Her satıra bir isim yaz. Her oyuncu en fazla 5 isim alabilir; fazla isimler mezada çıkmaz.'})),
+    h('section',{class:'ada-box'}, txt, cnt, err),
+    h('div',{class:'tools one'},
+      h('button',{class:'btn main',type:'button',text:'Mezadı başlat',onclick:function(){
+        var items = adaItems(txt.value);
+        if(items.length < 2){ err.textContent = 'En az 2 isim yaz.'; return; }
+        startAda(items);
+      }}),
+      h('button',{class:'btn quiet',type:'button',text:'Geri',onclick:function(){ adaMode = false; render(); }})));
+}
+
 function paintVerdict(){
   if(!refText || !game || !game.done) return;
   if(verdictGid !== game.gid){ verdictGid = game.gid; verdictVariant = 0; }
-  refText.textContent = makeVerdict(game, verdictVariant);
+  if(game.cat === ADA.id){
+    refText.textContent = 'Bu modda hakem puanlama yapmaz; kadroları karşılaştırıp kazananı siz seçin.';
+    refBtn.hidden = true; return;
+  }
+  refText.textContent = game.players.length === 2 ? makeVerdict(game, verdictVariant) : makeVerdictN(game, verdictVariant);
   refBtn.hidden = false; refBtn.disabled = false; refBtn.textContent = 'Tekrar yorumla';
 }
 function runVerdict(force){ if(force) verdictVariant++; paintVerdict(); }

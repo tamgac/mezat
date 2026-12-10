@@ -416,13 +416,14 @@ function nm(i){ return ON ? cleanName(ON.room.names && ON.room.names[i], DEFAULT
 function levelName(g){ var v = normLevel(g.level), i; for(i=0;i<LEVELS.length;i++) if(LEVELS[i].n===v) return LEVELS[i].label; return ''; }
 function saleText(s){ return '🔨 '+s.n+' → '+nm(s.to)+' ('+s.price+' TL)'; }
 function render(){
-  var key;
+  var key, fa = document.activeElement, keepAda = fa && fa.id === 'adaTxt' ? [fa.selectionStart, fa.selectionEnd] : null;
   app.textContent = '';
   if(ON && !game){ app.appendChild(viewLobby()); key = 'lobby'; }
   else if(!game){ app.appendChild(viewHome()); key = 'home'; }
   else if(game.done){ app.appendChild(viewResults()); key = 'res'; }
   else { app.appendChild(viewGame()); key = 'lot'+game.lotNo+(game.lot ? game.lot.phase : ''); }
   if(key !== lastKey){ window.scrollTo(0,0); lastKey = key; }
+  if(keepAda){ var ta = document.getElementById('adaTxt'); if(ta){ ta.focus(); try{ ta.setSelectionRange(keepAda[0], keepAda[1]); }catch(e){} } }
 }
 
 /* ---------- online oda ---------- */
@@ -560,7 +561,7 @@ function schedulePoll(mine, ms){
 }
 function leaveRoom(){
   if(ON){ try{ if(ON.unsub) ON.unsub(); }catch(e){} clearTimeout(ON.timer); clearTimeout(ON.poll); }
-  ON = null; Store.del('online');
+  ON = null; adaMode = false; Store.del('online');
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){ try{ location.hash = ''; }catch(e2){} }
   game = Store.get('game', null); verdictRun++; verdictState = 'idle'; verdictLive = ''; quitArmed = false;
   render();
@@ -637,6 +638,7 @@ function startOnlineGame(catId){
   saveGame(); render();
 }
 function viewLobby(){
+  if(adaMode && ON.seat === 0) return viewAda();
   var r = ON.room, host = ON.seat === 0, N = 4, devs = seatDevs(r), full = roomFull(r), filled = filledCount(r), ready = filled >= 2,
       played = r.played || {}, lv = normLevel(r.level), sc = r.score || {w:[0,0,0,0],d:0}, i;
   function chip(i){
@@ -681,13 +683,13 @@ function viewLobby(){
     })));
     wrap.appendChild(h('h2',{class:'sect',text: ready ? 'Kategori seç ('+filled+' kişi oynayacak)' : 'Kategoriler (en az 1 arkadaşın gelince açılır)'}));
     var grid = h('div',{class:'cats'});
-    CATS.forEach(function(c){
-      var pl = !!played[c.id];
+    CATS.concat([ADA]).forEach(function(c){
+      var pl = !!played[c.id], isAda = c.id===ADA.id;
       grid.appendChild(h('button',{class:'cat'+(pl?' played':''), type:'button', disabled: !ready,
-        onclick:function(){ startOnlineGame(c.id); }},
+        onclick:function(){ if(isAda){ adaMode = true; render(); return; } startOnlineGame(c.id); }},
         h('span',{class:'emo','aria-hidden':'true',text:c.emoji}),
         h('span',null, h('span',{text:c.label})),
-        h('span',{class:'cnt',text:Math.min(lv,c.items.length)+' seçenek'}),
+        h('span',{class:'cnt',text: isAda ? 'kendi listen' : Math.min(lv,c.items.length)+' seçenek'}),
         pl && h('span',{class:'tick',text:'✓ oynandı'})));
     });
     wrap.appendChild(grid);
@@ -954,9 +956,9 @@ function viewResults(){
       rs = ON.room.score || (ON.room.score = {w:[0,0],d:0});
       if(N === 2){
         if(kind==='d') rs.d++; else rs.w[kind]++;
-        (ON.room.played || (ON.room.played = {}))[g.cat] = true;
+        if(!ada) (ON.room.played || (ON.room.played = {}))[g.cat] = true;
       }
-      game = null; verdictRun++; verdictState='idle'; push(); saveGame(); render();
+      game = null; verdictRun++; verdictState='idle'; saveGame(); render();
       return;
     }
     if(rec){
@@ -1166,16 +1168,17 @@ function adaItems(raw){
 function startAda(items){
   var g, i, k, t, q;
   if(Store.get('adaCelebs', false)) items = items.concat(pickCelebs(items));
-  g = newGame(ADA.id, level, playerCount); q = items.map(function(n){ return {n:n, c:ADA.id}; });
+  if(ON && (ON.seat !== 0 || ON.writing || !roomReady(ON.room))) return;
+  g = ON ? newGame(ADA.id, ON.room.level, filledCount(ON.room)) : newGame(ADA.id, level, playerCount); q = items.map(function(n){ return {n:n, c:ADA.id}; });
   for(i=q.length-1;i>0;i--){ k = Math.floor(Math.random()*(i+1)); t = q[i]; q[i] = q[k]; q[k] = t; }
   g.queue = q;
   startLot(g);
-  game = g; adaMode = false; verdictState = 'idle'; quitArmed = false;
+  game = g; adaMode = false; verdictRun++; verdictState = 'idle'; verdictLive = ''; quitArmed = false;
   Store.del('adaDraft');
   saveGame(); render();
 }
 function viewAda(){
-  var txt = h('textarea',{rows:'12', placeholder:'Her satıra bir isim yaz', 'aria-label':'Adaya götürülecek isimler',
+  var txt = h('textarea',{id:'adaTxt', rows:'12', placeholder:'Her satıra bir isim yaz', 'aria-label':'Adaya götürülecek isimler',
     oninput:function(){ Store.set('adaDraft', txt.value); cnt.textContent = adaItems(txt.value).length+' isim'; err.textContent = ''; }});
   txt.value = Store.get('adaDraft', '');
   var cnt = h('div',{class:'small muted', text: adaItems(txt.value).length+' isim'});
@@ -1184,6 +1187,7 @@ function viewAda(){
     h('header',{class:'mast'},
       h('span',{class:'gavel','aria-hidden':'true',text:'🏝️'}),
       h('h1',{text:'Adaya düşsen'}),
+      ON && h('p',{class:'small',text:'Oda '+ON.code+' · '+filledCount(ON.room)+' kişi oynayacak'}),
       h('p',{text:'Her satıra bir isim yaz. Her oyuncu en fazla 5 isim alabilir; fazla isimler mezada çıkmaz.'})),
     h('section',{class:'ada-box'}, txt, cnt, err,
       h('h2',{class:'sect',text:'Random ünlüler'}),
@@ -1198,6 +1202,8 @@ function viewAda(){
       h('button',{class:'btn main',type:'button',text:'Mezadı başlat',onclick:function(){
         var items = adaItems(txt.value);
         if(items.length < 2){ err.textContent = 'En az 2 isim yaz.'; return; }
+        if(ON && !roomReady(ON.room)){ err.textContent = 'Odada en az 2 kişi olmalı.'; return; }
+        if(ON && ON.writing){ err.textContent = 'Bir saniye, oda güncelleniyor.'; return; }
         startAda(items);
       }}),
       h('button',{class:'btn quiet',type:'button',text:'Geri',onclick:function(){ adaMode = false; render(); }})));

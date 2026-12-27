@@ -156,6 +156,15 @@ input.code{font-family:var(--head);font-size:24px;letter-spacing:6px;text-transf
 .stats3 b{font-family:var(--head);font-size:19px}
 .stats3 b:last-child{text-align:right}
 .stats3 span{color:var(--dim)}
+.slot .pr{font-size:10.5px;color:#ffe9a8;font-weight:800;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.slot.sm .pr{font-size:9.5px}
+.bench .slot .pr{color:var(--gold)}
+.slot.off .bx{box-shadow:0 0 0 2px #ff6b6b,0 3px 8px rgba(0,0,0,.4)}
+.slot.off .pr{color:#ffb3a8}
+.slot.sel .bx{box-shadow:0 0 0 3px #fff}
+.slot.nat .bx{border-color:#7be0a0;background:rgba(123,224,160,.28)}
+.row.own{margin:0 0 8px;flex-wrap:nowrap}
+.row.own .t{font-family:var(--head);font-size:20px;text-align:center}
 @media (max-width:360px){.slot{width:56px}.slot .bx{width:46px}.card{width:200px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -700,22 +709,24 @@ function slotsOf(f){ var r = FORMS[f], o = [], i; for(i=0;i<r.length;i++) o = o.
 var ST_OUT = ['HIZ','ŞUT','PAS','DRİ','DEF','FİZ'], ST_GK = ['ATL','ELK','DEG','REF','HIZ','POZ'];
 
 /* ---------- saf oyun mantığı ---------- */
-var BUDGETS = [100,200,300], STAR_MIN = 87, STAR_LOTS = 5, XI = 11, SQ = 18;
+var VER = 3, BUDGETS = [100,200,300], PASSES = [5,10,20], STAR_MIN = 87, STAR_LOTS = 5, XI = 11, SQ = 18;
 function newRoom(name, device){
-  return {v:2, rev:0, phase:'lobby', budget:200, names:[name,''], devices:[device,''], forms:['4-3-3','4-3-3'],
+  return {v:VER, rev:0, phase:'lobby', budget:200, passes:10, passLeft:[10,10], paid:[[],[]], names:[name,''], devices:[device,''], forms:['4-3-3','4-3-3'],
     squads:[[],[]], money:[200,200], lot:null, place:null, used:[], lotNo:0, starAt:[], nextOpen:0, last:null, games:0, match:null};
 }
 function emptySquad(){ var a = [], i; for(i=0;i<SQ;i++) a.push(0); return a; }
 function empties(r, s){ var n = 0, i; for(i=0;i<SQ;i++) if(!r.squads[s][i]) n++; return n; }
 function countOf(r, s){ return r.squads[s].length ? SQ - empties(r, s) : 0; }
-function xiFits(r, s, id){
-  var p = P[id], sl = slotsOf(r.forms[s]), sq = r.squads[s], o = [], i;
-  if(!p) return o;
-  for(i=0;i<XI;i++) if(!sq[i] && p.all.indexOf(sl[i]) >= 0) o.push(i);
-  return o;
+function natural(id, pos){ return P[id].all.indexOf(pos) >= 0; }
+/* Mevki sınırı yok: kart boş olan her yere konabilir. */
+function placeOpts(r, s, id){ var o = [], i; if(!P[id]) return o; for(i=0;i<SQ;i++) if(!r.squads[s][i]) o.push(i); return o; }
+/* Mevkisi dışında oynayan oyuncunun maçtaki gücü düşer: aynı hat -3, farklı hat -8, kaleci/saha karışırsa -25. */
+function posPenalty(id, pos){
+  var p = P[id]; if(p.all.indexOf(pos) >= 0) return 0;
+  if((p.pos === 'KL') !== (pos === 'KL')) return 25;
+  return LINE[p.pos] === LINE[pos] ? 3 : 8;
 }
-function benchFree(r, s){ var i; for(i=XI;i<SQ;i++) if(!r.squads[s][i]) return i; return -1; }
-function placeOpts(r, s, id){ var o = xiFits(r, s, id), b = benchFree(r, s); if(b >= 0) o.push(b); return o; }
+function effOvr(id, pos){ return P[id].ovr - posPenalty(id, pos); }
 /* Kalan her boş yer için en az 1 TL ayrılır; kimse kadrosunu dolduramayacak hale düşmez. */
 function maxBid(r, s){ return r.money[s] - (empties(r, s) - 1); }
 function taken(r){
@@ -727,7 +738,8 @@ function taken(r){
 }
 function lotCandidates(r){
   var t = taken(r), o = [], i, id;
-  for(i=0;i<PIDS.length;i++){ id = PIDS[i]; if(!t[id] && (placeOpts(r, 0, id).length || placeOpts(r, 1, id).length)) o.push(id); }
+  if(empties(r, 0) + empties(r, 1) === 0) return o;
+  for(i=0;i<PIDS.length;i++){ id = PIDS[i]; if(!t[id]) o.push(id); }
   return o;
 }
 /* Kart seçimi: süperstar turunda 87+ arasından; diğer turlarda önce reyting, sonra oyuncu çekilir.
@@ -749,14 +761,14 @@ function drawLot(r, rnd){
   if(!c.length){ finish(r, rnd); return; }
   r.lotNo++; star = r.starAt.indexOf(r.lotNo) >= 0;
   id = pickCard(c, star, rnd);
-  can = [placeOpts(r, 0, id).length > 0, placeOpts(r, 1, id).length > 0];
+  can = [empties(r, 0) > 0, empties(r, 1) > 0];
   op = r.nextOpen; r.nextOpen = 1 - r.nextOpen; if(!can[op]) op = 1 - op;
-  r.lot = {id:id, bid:0, by:-1, turn:op, opener:op, passed:[false,false], can:can, star:star && P[id].ovr >= STAR_MIN};
+  r.lot = {id:id, bid:0, by:-1, turn:op, opener:op, passed:[false,false], prev:null, can:can, star:star && P[id].ovr >= STAR_MIN};
 }
 function startGame(r, rnd){
   rnd = rnd || Math.random;
   var i, n, a = [];
-  r.phase = 'draft'; r.squads = [emptySquad(), emptySquad()]; r.money = [r.budget, r.budget];
+  r.phase = 'draft'; r.squads = [emptySquad(), emptySquad()]; r.paid = [emptySquad(), emptySquad()]; r.money = [r.budget, r.budget]; r.passLeft = [r.passes, r.passes];
   r.used = []; r.lot = null; r.place = null; r.last = null; r.match = null; r.lotNo = 0;
   while(a.length < STAR_LOTS){ n = 1 + Math.floor(rnd() * 30); if(a.indexOf(n) < 0) a.push(n); }
   r.starAt = a; r.nextOpen = r.games ? 1 - (r.games % 2) : (rnd() < .5 ? 0 : 1); r.games = (r.games||0) + 1;
@@ -778,23 +790,36 @@ function actBid(r, s, amt, rnd){
   if(soleBidder(r, s)) amt = 1;
   amt = Math.floor(amt);
   if(!(amt > l.bid) || amt > maxBid(r, s)) return false;
-  l.bid = amt; l.by = s;
-  if(l.can[o] && !l.passed[o] && maxBid(r, o) > amt) l.turn = o; else sell(r, rnd);
+  l.prev = {bid:l.bid, by:l.by}; l.bid = amt; l.by = s;
+  if(l.can[o] && !l.passed[o]) l.turn = o; else sell(r, rnd);
+}
+/* Rakip cevap vermeden önce son teklif geri alınabilir. */
+function actUndo(r, s){
+  var l = r.lot;
+  if(r.phase !== 'draft' || !l || r.place || l.by !== s || l.turn !== 1 - s || !l.prev) return false;
+  l.bid = l.prev.bid; l.by = l.prev.by; l.prev = null; l.turn = s;
+}
+/* Kendi kadronda iki yerin oyuncularını değiştir (ya da oyuncuyu boş yere taşı). */
+function actSwap(r, s, a, b){
+  var sq = r.squads[s], pd = r.paid[s], t;
+  if(r.phase !== 'draft' || a === b || !(a >= 0 && a < SQ && b >= 0 && b < SQ) || !sq[a]) return false;
+  t = sq[a]; sq[a] = sq[b]; sq[b] = t; t = pd[a]; pd[a] = pd[b]; pd[b] = t;
 }
 function actPass(r, s, rnd){
   var l = r.lot, o = 1 - s;
   if(r.phase !== 'draft' || !l || r.place || l.turn !== s) return false;
   if(l.by >= 0){ sell(r, rnd); return; }
-  l.passed[s] = true;
+  if(r.passLeft[s] < 1) return false;
+  r.passLeft[s]--; l.passed[s] = true;
   if(l.can[o] && !l.passed[o]){ l.turn = o; return; }
   r.used.push(l.id); r.last = {t:'yan', id:l.id}; r.lot = null; next(r, rnd);
 }
 function actPlace(r, s, slot, rnd){
   var pl = r.place;
   if(r.phase !== 'draft' || !pl || pl.s !== s || placeOpts(r, s, pl.id).indexOf(slot) < 0) return false;
-  r.squads[s][slot] = pl.id; r.place = null; next(r, rnd);
+  r.squads[s][slot] = pl.id; r.paid[s][slot] = pl.price; r.place = null; next(r, rnd);
 }
-function sumOvr(r, s){ var t = 0, i; for(i=0;i<XI;i++) if(r.squads[s][i]) t += P[r.squads[s][i]].ovr; return t; }
+function sumOvr(r, s){ var t = 0, i, sl = slotsOf(r.forms[s]); for(i=0;i<XI;i++) if(r.squads[s][i]) t += effOvr(r.squads[s][i], sl[i]); return t; }
 /* Kimya (ilk 11): her oyuncu 0–3. Aynı kulüpten her takım arkadaşı 2, (kulüp farklıysa) aynı ligden 1, aynı ülkeden 1 puan; her 2 puan 1 kimya. */
 function chem(r, s){
   var sq = r.squads[s], tot = 0, i, j, a, b, pts;
@@ -825,7 +850,7 @@ function wpick(items, wf, rnd){
 }
 function power(r, s, lu){
   var sum = {A:0,M:0,D:0,G:0}, n = {A:0,M:0,D:0,G:0}, i, k, c = chem(r, s) / 33 * 2;
-  for(i=0;i<lu.length;i++){ k = LINE[lu[i].pos]; sum[k] += P[lu[i].id].ovr; n[k]++; }
+  for(i=0;i<lu.length;i++){ k = LINE[lu[i].pos]; sum[k] += effOvr(lu[i].id, lu[i].pos); n[k]++; }
   for(k in sum) sum[k] = n[k] ? sum[k] / n[k] : 78;
   return {att:(2*sum.A + sum.M) / 3 + c, def:(2*sum.D + sum.M + 1.2*sum.G) / 4.2 + c, mid:sum.M};
 }
@@ -948,12 +973,12 @@ function newCode(){ var A = 'ABCDEFGHJKLMNPRSTUVYZ23456789', c = '', i; for(i=0;
 
 /* ---------- oturum ---------- */
 var S = null;          // {mode:'online'|'local', code, seat, room, ref, stop, busy, err}
-var ui = {view:null, viewAuto:-1, modal:null, homeErr:'', homeBusy:false, code:'', lastCard:null, toast:'', mKey:'', mm:0, mTimer:null};
+var ui = {view:null, viewAuto:-1, modal:null, swap:null, bidText:'', homeErr:'', homeBusy:false, code:'', lastCard:null, toast:'', mKey:'', mm:0, mTimer:null};
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function actor(r){ return r.place ? r.place.s : r.lot ? r.lot.turn : 0; }
 function mySeat(){ return S.mode === 'local' ? actor(S.room) : S.seat; }
 function applyRoom(d){
-  if(!S || !d || d.v !== 2) return;
+  if(!S || !d || d.v !== VER) return;
   if((d.rev||0) < (S.room.rev||0)) return;
   if((d.rev||0) === (S.room.rev||0) && S.room.stamp === d.stamp) return;
   S.room = d; render();
@@ -968,7 +993,7 @@ function mutate(fn){
   }
   me.busy = true; me.err = ''; render();
   me.ref.get().then(function(latest){
-    var r = latest && latest.v === 2 && (latest.rev||0) >= (me.room.rev||0) ? latest : clone(me.room);
+    var r = latest && latest.v === VER && (latest.rev||0) >= (me.room.rev||0) ? latest : clone(me.room);
     if(fn(r) === false){ me.busy = false; if(S === me){ me.room = r; render(); } return; }
     r.rev = (r.rev||0) + 1; r.stamp = device+'-'+Date.now().toString(36);
     return me.ref.set(r).then(function(){ me.busy = false; if(S === me){ me.room = r; render(); } });
@@ -985,7 +1010,7 @@ function attach(code, seat, room, ref){
 function leave(){
   if(S && S.stop) S.stop();
   if(S && S.mode === 'local') Store.del('local'); else Store.del('online');
-  S = null; ui.modal = null; clearInterval(ui.mTimer);
+  S = null; ui.modal = null; ui.swap = null; clearInterval(ui.mTimer);
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   render();
 }
@@ -1005,7 +1030,7 @@ function joinRoom(code, silent){
   ui.homeBusy = true; ui.homeErr = ''; render();
   var ref = fbDoc(ROOM_PREFIX+code);
   ref.get().then(function(room){
-    if(!room || room.v !== 2){ ui.homeBusy = false; ui.homeErr = silent ? '' : 'Bu kodla bir oda bulunamadı.'; if(silent) Store.del('online'); render(); return; }
+    if(!room || room.v !== VER){ ui.homeBusy = false; ui.homeErr = silent ? '' : 'Bu kodla bir oda bulunamadı.'; if(silent) Store.del('online'); render(); return; }
     var seat = room.devices.indexOf(device);
     if(seat >= 0){ attach(code, seat, room, ref); return; }
     if(room.devices[1]){ ui.homeBusy = false; ui.homeErr = 'Bu oda dolu.'; render(); return; }
@@ -1044,13 +1069,19 @@ function cardEl(id, anim, star){
 }
 function toast(t){ ui.toast = t; render(); setTimeout(function(){ if(ui.toast === t){ ui.toast = ''; render(); } }, 1800); }
 function slotEl(r, seat, i, pos, pickable, small){
-  var id = r.squads[seat][i], can = pickable && pickable.indexOf(i) >= 0, p;
-  if(id){ p = P[id];
-    return h('button', {class:'slot full'+(small ? ' sm' : ''), title:p.name, onclick:function(){ ui.modal = id; render(); }}, [
-      h('div', {class:'bx'}, [h('b', {text:String(p.ovr)}), h('i', {text:small ? p.pos : pos})]), h('div', {class:'n', lang:'en', text:shortName(p.name)})]); }
-  return h('button', {class:'slot'+(small ? ' sm' : '')+(can ? ' pick' : ''), disabled:!can, onclick:can ? function(){ mutate(function(x){ return actPlace(x, mySeat(), i); }); } : null},
+  var id = r.squads[seat][i], can = pickable && pickable.indexOf(i) >= 0, p, pen, sw = ui.swap && ui.swap.s === seat, pid;
+  if(id){ p = P[id]; pen = small ? 0 : posPenalty(id, pos);
+    return h('button', {class:'slot full'+(small ? ' sm' : '')+(pen ? ' off' : '')+(sw && ui.swap.i === i ? ' sel' : '')+(sw && ui.swap.i !== i ? ' pick' : ''), title:p.name,
+      onclick:function(){ if(sw){ doSwap(i); return; } ui.modal = {id:id, s:seat, i:i}; render(); }}, [
+      h('div', {class:'bx'}, [h('b', {text:String(small ? p.ovr : p.ovr - pen)}), h('i', {text:small ? p.pos : pos})]),
+      h('div', {class:'n', lang:'en', text:shortName(p.name)}),
+      r.phase !== 'lobby' && r.paid[seat] ? h('div', {class:'pr', text:(r.paid[seat][i]||0)+' TL'+(pen ? ' · -'+pen : '')}) : null]); }
+  if(sw) return h('button', {class:'slot pick'+(small ? ' sm' : ''), onclick:function(){ doSwap(i); }}, [h('div', {class:'bx', text:pos}), h('div', {class:'n', text:'buraya'})]);
+  pid = can && r.place ? r.place.id : null;
+  return h('button', {class:'slot'+(small ? ' sm' : '')+(can ? ' pick' : '')+(pid && !small && natural(pid, pos) ? ' nat' : ''), disabled:!can, onclick:can ? function(){ mutate(function(x){ return actPlace(x, mySeat(), i); }); } : null},
     [h('div', {class:'bx', text:pos}), h('div', {class:'n', text:can ? 'buraya' : ''})]);
 }
+function doSwap(i){ var sw = ui.swap; ui.swap = null; if(!sw || sw.i === i){ render(); return; } mutate(function(x){ return actSwap(x, sw.s, sw.i, i); }); }
 function pitchEl(r, seat, pickable){
   var rows = FORMS[r.forms[seat]], idx = 0, b = [], i;
   for(i=XI;i<SQ;i++) b.push(slotEl(r, seat, i, 'YDK', pickable, true));
@@ -1072,7 +1103,7 @@ function viewHome(){
     oninput:function(){ myName = nameInp.value; Store.set('name', myName); }});
   var codeInp = h('input', {class:'t code', id:'cd', maxlength:'4', placeholder:'KOD', value:ui.code, autocomplete:'off', autocapitalize:'characters',
     oninput:function(){ ui.code = codeInp.value.toUpperCase(); }, onkeydown:function(ev){ if(ev.key === 'Enter') joinRoom(ui.code); }});
-  var saved = Store.get('local', null); if(saved && saved.v !== 2) saved = null;
+  var saved = Store.get('local', null); if(saved && saved.v !== VER) saved = null;
   return h('div', null, [
     h('h1', null, ['FC 27 ', h('span', {text:'Draft'})]),
     h('p', {class:'sub', text:'İki kişilik açık artırmalı kadro kurma. '+PIDS.length+' altın kart, hepsi 80 ve üstü.'}),
@@ -1093,9 +1124,10 @@ function viewHome(){
     h('div', {class:'panel'}, [h('h2', {text:'Nasıl oynanır'}), h('ul', {class:'rules'}, [
       h('li', {text:'Herkesin aynı parası var (varsayılan 200 TL). 11 as ve 7 yedek, toplam 18 oyuncu alacaksın.'}),
       h('li', {text:'Kartlar tamamen rastgele sırayla tek tek çıkar. Hepsi 80 ve üstü; her oyunda en az '+STAR_LOTS+' süperstar ('+STAR_MIN+'+) gelir, şansa göre daha fazlası da çıkar.'}),
-      h('li', {text:'Çıkan kart açık artırmayla satılır: sırayla teklif yükseltir ya da pas geçersiniz. Pas geçen kartı rakibe bırakır.'}),
-      h('li', {text:'İkiniz de pas geçerseniz kart yanar. Rakip pas geçtiyse ya da karta yeri yoksa kartı 1 TL\'ye alırsın.'}),
-      h('li', {text:'As oyuncular yalnızca kendi mevkisine oynar; yedek kulübesine her mevki girer.'}),
+      h('li', {text:'Çıkan kart açık artırmayla satılır: sırayla teklif verirsiniz. Hazır tuşlara basabilir ya da istediğin rakamı yazabilirsin. Rakip cevap vermeden son teklifini geri alabilirsin.'}),
+      h('li', {text:'Pas hakkın sınırlı: teklif yokken karta pas geçmek bir hak harcar, hakkın bitince en az 1 TL vermek zorundasın. Rakibin teklifini bırakmak hak harcamaz.'}),
+      h('li', {text:'İkiniz de pas geçerseniz kart yanar. Rakip pas geçtiyse kartı 1 TL\'ye alırsın.'}),
+      h('li', {text:'Mevki sınırı yok: oyuncuyu istediğin yere koyar, sonra yerini değiştirebilirsin. Ama mevkisi dışında oynayan oyuncunun maçtaki gücü düşer (aynı hat -3, farklı hat -8, kaleye saha oyuncusu -25).'}),
       h('li', {text:'Kadrolar dolunca maç oynanır: skor, dakika dakika anlatım ve maç yorumu.'})])]),
     h('p', {class:'note', text:'Reytingler EA SPORTS FC 27 resmi veritabanındaki temel altın kartlardır (erkek, 80+). EA ile bağlantılı değildir.'})
   ]);
@@ -1128,7 +1160,10 @@ function viewLobby(){
       h('label', {class:'f', text:'Bütçe (kişi başı, TL)'}),
       h('div', {class:'chips'}, BUDGETS.map(function(n){
         return h('button', {class:'chip'+(r.budget === n ? ' on' : ''), disabled:!host, onclick:function(){ if(r.budget !== n) mutate(function(x){ if(x.phase !== 'lobby') return false; x.budget = n; }); }, text:String(n)}); })),
-      host ? null : h('p', {class:'note', style:'margin:8px 0 0', text:'Bütçeyi odayı kuran belirler.'})
+      h('label', {class:'f', style:'margin-top:12px', text:'Pas hakkı (kişi başı)'}),
+      h('div', {class:'chips'}, PASSES.map(function(n){
+        return h('button', {class:'chip'+(r.passes === n ? ' on' : ''), disabled:!host, onclick:function(){ if(r.passes !== n) mutate(function(x){ if(x.phase !== 'lobby') return false; x.passes = n; }); }, text:String(n)}); })),
+      host ? null : h('p', {class:'note', style:'margin:8px 0 0', text:'Bütçeyi ve pas hakkını odayı kuran belirler.'})
     ]),
     host ? h('button', {class:'btn gold wide', disabled:!two || S.busy, onclick:function(){ mutate(function(x){ if(x.phase !== 'lobby' || !x.devices[1]) return false; startGame(x); }); }, text: two ? 'Açık artırmayı başlat' : 'Rakip bekleniyor…'})
          : h('p', {class:'note', style:'text-align:center', text:'Odayı kuran oyuncu başlatacak.'}),
@@ -1141,12 +1176,20 @@ function barEl(r){
   function side(s, right){
     return h('div', {class:'side'+(right ? ' r' : '')+(act === s ? ' turn' : '')}, [
       h('div', {class:'nm'}, [right ? null : h('span', {class:'dot'+(s ? ' o' : '')}), r.names[s], right ? h('span', {class:'dot'+(s ? ' o' : ''), style:'margin:0 0 0 8px'}) : null]),
-      h('div', {class:'st'}, [h('b', {class:'mon', text:r.money[s]+' TL'}), '  ·  ', h('b', {text:countOf(r, s)+'/'+SQ})])]);
+      h('div', {class:'st'}, [h('b', {class:'mon', text:r.money[s]+' TL'}), ' · ', h('b', {text:countOf(r, s)+'/'+SQ}), ' · pas ', h('b', {text:String(r.passLeft[s])})])]);
   }
   return h('div', {class:'bar'}, [side(me, false), h('div', {class:'mid'}, S.mode === 'online' ? ['ODA', h('b', {text:S.code})] : [h('b', {text:'VS'})]), side(1 - me, true)]);
 }
 function bidBtn(r, seat, amt, label, gold){
   return h('button', {class:'btn'+(gold ? ' gold' : ''), disabled:S.busy || amt > maxBid(r, seat), onclick:function(){ mutate(function(x){ return actBid(x, mySeat(), amt); }); }, text:label});
+}
+function sendTyped(){
+  var r = S.room, l = r.lot, n = parseInt(ui.bidText, 10), mb;
+  if(!l) return; mb = maxBid(r, l.turn);
+  if(!(n > l.bid)){ ui.bidErr = 'Teklif '+(l.bid + 1)+' TL ya da üstü olmalı.'; render(); return; }
+  if(n > mb){ ui.bidErr = 'En fazla '+mb+' TL verebilirsin.'; render(); return; }
+  ui.bidErr = ''; ui.bidText = '';
+  mutate(function(x){ return actBid(x, mySeat(), n); });
 }
 function viewDraft(){
   var r = S.room, seat = mySeat(), l = r.lot, pl = r.place, kids = [], pickable = null, local = S.mode === 'local';
@@ -1155,29 +1198,39 @@ function viewDraft(){
   if(pl){
     mine = local || pl.s === S.seat; id = pl.id;
     if(mine){ pickable = placeOpts(r, pl.s, id);
-      kids = [h('p', {class:'who', text:(local ? r.names[pl.s]+', ' : '')+pl.price+' TL\'ye aldın'}), h('p', {class:'hint', text:'Nereye koyacaksın? Sahada ya da yedeklerde yanıp sönen yere dokun.'}), cardEl(id, false)];
+      kids = [h('p', {class:'who', text:(local ? r.names[pl.s]+', ' : '')+pl.price+' TL\'ye aldın'}), h('p', {class:'hint', text:'Nereye koyacaksın? Boş olan her yere koyabilirsin; yeşil yanan yerler kendi mevkisi.'}), cardEl(id, false)];
     } else kids = [h('p', {class:'who', text:r.names[pl.s]+' aldı · '+pl.price+' TL'}), h('p', {class:'hint', text:'Kartı kadrosuna yerleştiriyor…'}), cardEl(id, false)];
   } else if(l){
     id = l.id; o = 1 - l.turn; mine = local || l.turn === S.seat; who = r.names[l.turn];
-    anim = ui.lastCard !== r.lotNo; ui.lastCard = r.lotNo;
+    anim = ui.lastCard !== r.lotNo; if(anim){ ui.bidText = ''; ui.bidErr = ''; } ui.lastCard = r.lotNo;
     kids = [l.star ? h('div', {class:'badge', text:'Süperstar'}) : null,
       h('p', {class:'who', text:'Kart '+r.lotNo}),
       cardEl(id, anim, l.star),
       h('div', {class:'bidline'}, l.by >= 0 ? ['Teklif ', h('b', {text:l.bid+' TL'}), ' · ', h('span', {text:r.names[l.by]})] : (l.passed[o] ? [h('span', {text:r.names[o]}), ' pas geçti'] : 'Henüz teklif yok'))];
+    var passBtn = h('button', {class:'btn', disabled:S.busy || (l.by < 0 && r.passLeft[l.turn] < 1), onclick:function(){ ui.bidText = ''; mutate(function(x){ return actPass(x, mySeat()); }); },
+      text: l.by >= 0 ? 'Bırak (rakip alır)' : 'Pas ('+r.passLeft[l.turn]+' hak)'});
     if(mine){
       mb = maxBid(r, l.turn);
       if(soleBidder(r, l.turn)){
-        kids.push(h('p', {class:'hint', text:(local ? who+': ' : '')+(l.can[o] ? 'Rakip pas geçti. ' : 'Rakibin bu karta yeri yok. ')+'İstersen 1 TL\'ye senin.'}));
-        kids.push(h('div', {class:'acts'}, [bidBtn(r, l.turn, 1, '1 TL\'ye al', true),
-          h('button', {class:'btn', disabled:S.busy, onclick:function(){ mutate(function(x){ return actPass(x, mySeat()); }); }, text:'Pas'})]));
+        kids.push(h('p', {class:'hint', text:(local ? who+': ' : '')+(l.can[o] ? 'Rakip pas geçti. ' : 'Rakibin kadrosu dolu. ')+'İstersen 1 TL\'ye senin.'+(r.passLeft[l.turn] < 1 ? ' Pas hakkın bitti.' : '')}));
+        kids.push(h('div', {class:'acts'}, [bidBtn(r, l.turn, 1, '1 TL\'ye al', true), passBtn]));
+      } else if(mb <= l.bid){
+        kids.push(h('p', {class:'hint', text:(local ? who+': ' : '')+'Bu teklifin üstüne çıkacak paran yok.'}));
+        kids.push(h('div', {class:'acts'}, passBtn));
       } else {
-        kids.push(h('p', {class:'hint', text:(local ? 'Sıra: '+who+'. ' : 'Sıra sende. ')+'En fazla '+mb+' TL verebilirsin.'}));
+        kids.push(h('p', {class:'hint', text:(local ? 'Sıra: '+who+'. ' : 'Sıra sende. ')+'En fazla '+mb+' TL verebilirsin.'+(l.by < 0 && r.passLeft[l.turn] < 1 ? ' Pas hakkın bitti, teklif vermelisin.' : '')}));
         kids.push(h('div', {class:'bids'}, [1,5,10,25].map(function(d){ return bidBtn(r, l.turn, l.bid + d, String(l.bid + d), d === 1); })));
-        kids.push(h('div', {class:'acts'}, [
-          h('button', {class:'btn', disabled:S.busy || mb <= l.bid, onclick:function(){ mutate(function(x){ return actBid(x, mySeat(), mb); }); }, text:'Hepsi: '+mb}),
-          h('button', {class:'btn', disabled:S.busy, onclick:function(){ mutate(function(x){ return actPass(x, mySeat()); }); }, text: l.by >= 0 ? 'Pas (rakip alır)' : 'Pas'})]));
+        var inp = h('input', {class:'t', id:'bd', type:'text', inputmode:'numeric', maxlength:'3', placeholder:'Kendi teklifin', value:ui.bidText, autocomplete:'off',
+          oninput:function(){ ui.bidText = inp.value.replace(/[^0-9]/g, ''); if(inp.value !== ui.bidText) inp.value = ui.bidText; },
+          onkeydown:function(ev){ if(ev.key === 'Enter') sendTyped(); }});
+        kids.push(h('div', {class:'row own'}, [h('div', {class:'grow'}, inp), h('button', {class:'btn gold', disabled:S.busy, onclick:sendTyped, text:'Teklif ver'})]));
+        if(ui.bidErr) kids.push(h('div', {class:'err', style:'margin:0 0 8px', text:ui.bidErr}));
+        kids.push(h('div', {class:'acts'}, passBtn));
       }
-    } else kids.push(h('p', {class:'hint', text: l.can[S.seat] ? who+' düşünüyor…' : 'Bu karta yerin yok. '+who+' karar veriyor…'}));
+    } else kids.push(h('p', {class:'hint', text:who+' düşünüyor…'}));
+    if(l.prev && l.by >= 0 && l.turn === 1 - l.by && (local || S.seat === l.by))
+      kids.push(h('div', {class:'acts', style:'margin-top:8px'}, h('button', {class:'btn sm', disabled:S.busy, onclick:function(){ var who2 = l.by; mutate(function(x){ return actUndo(x, who2); }); },
+        text:(local ? r.names[l.by]+': ' : '')+l.bid+' TL teklifini geri al'})));
   }
   var v = pl && pickable ? pl.s : ui.view, lt = lastText(r), me = S.mode === 'online' ? S.seat : 0;
   return h('div', null, [
@@ -1187,7 +1240,8 @@ function viewDraft(){
       return h('button', {class:'tab'+(v === s ? ' on' : ''), onclick:function(){ ui.view = s; ui.viewAuto = r.rev; render(); },
         text:(S.mode === 'online' && s === S.seat ? 'Kadron' : r.names[s])+' · '+r.forms[s]}); })),
     pitchEl(r, v, pickable),
-    h('div', {class:'totals'}, [h('span', null, ['İlk 11 reyting ', h('b', {text:String(sumOvr(r, v))})]), h('span', null, ['Kimya ', h('b', {text:String(chem(r, v))})])]),
+    h('div', {class:'totals'}, [h('span', null, ['İlk 11 gücü ', h('b', {text:String(sumOvr(r, v))})]), h('span', null, ['Kimya ', h('b', {text:String(chem(r, v))})]), h('span', null, ['Harcanan ', h('b', {text:(r.budget - r.money[v])+' TL'})])]),
+    ui.swap ? h('p', {class:'note', style:'text-align:center;margin-top:8px', text:'Değiştirmek istediğin yere dokun. Vazgeçmek için aynı oyuncuya dokun.'}) : null,
     h('button', {class:'btn ghost wide sm', style:'margin-top:16px', onclick:function(){ ui.modal = 'quit'; render(); }, text: S.mode === 'online' ? 'Odadan çık' : 'Oyundan çık'})
   ]);
 }
@@ -1230,7 +1284,7 @@ function viewMatch(){
       h('div', null, [h('b', {text:'%'+m.poss}), h('span', {text:'Topla oynama'}), h('b', {text:'%'+(100 - m.poss)})]),
       h('div', null, [h('b', {text:String(m.shots[0])}), h('span', {text:'Şut'}), h('b', {text:String(m.shots[1])})]),
       h('div', null, [h('b', {text:String(m.onT[0])}), h('span', {text:'İsabetli şut'}), h('b', {text:String(m.onT[1])})]),
-      h('div', null, [h('b', {text:String(sumOvr(r, 0))}), h('span', {text:'İlk 11 reyting'}), h('b', {text:String(sumOvr(r, 1))})]),
+      h('div', null, [h('b', {text:String(sumOvr(r, 0))}), h('span', {text:'İlk 11 gücü'}), h('b', {text:String(sumOvr(r, 1))})]),
       h('div', null, [h('b', {text:String(chem(r, 0))}), h('span', {text:'Kimya'}), h('b', {text:String(chem(r, 1))})]),
       h('div', null, [h('b', {text:r.money[0]+' TL'}), h('span', {text:'Artan para'}), h('b', {text:r.money[1]+' TL'})])]));
     kids.push(h('div', {class:'panel'}, [h('h2', {text:'Dakika dakika'}), h('div', {class:'feed all'}, m.ev.map(evEl))]));
@@ -1238,7 +1292,7 @@ function viewMatch(){
     kids.push(pitchEl(r, ui.view, null));
     kids.push(h('p', {class:'note', style:'margin-top:10px', text:'Maç, kadroların reyting, mevki ve kimyasına göre oyunun kendi simülasyonuyla oynanır. Gerçek bir yapay zekâya yorumlatmak istersen kadroları kopyalayıp ona yapıştır.'}));
     kids.push(h('button', {class:'btn wide', onclick:function(){ var t = aiPrompt(r); try{ navigator.clipboard.writeText(t).then(function(){ toast('Kadrolar kopyalandı'); }, function(){ toast('Kopyalanamadı'); }); }catch(e){ toast('Kopyalanamadı'); } }, text:'Kadroları yapay zekâ için kopyala'}));
-    kids.push(host ? h('button', {class:'btn gold wide', style:'margin-top:10px', disabled:S.busy, onclick:function(){ mutate(function(x){ if(x.phase !== 'match') return false; x.phase = 'lobby'; x.squads = [[],[]]; x.lot = null; x.place = null; x.match = null; x.last = null; x.used = []; x.money = [x.budget, x.budget]; }); }, text:'Rövanş'})
+    kids.push(host ? h('button', {class:'btn gold wide', style:'margin-top:10px', disabled:S.busy, onclick:function(){ mutate(function(x){ if(x.phase !== 'match') return false; x.phase = 'lobby'; x.squads = [[],[]]; x.lot = null; x.place = null; x.match = null; x.last = null; x.used = []; x.money = [x.budget, x.budget]; x.paid = [[],[]]; x.passLeft = [x.passes, x.passes]; }); }, text:'Rövanş'})
       : h('p', {class:'note', style:'text-align:center', text:'Rövanşı odayı kuran başlatır.'}));
     kids.push(h('button', {class:'btn ghost wide', style:'margin-top:10px', onclick:leave, text:'Ana ekrana dön'}));
   }
@@ -1250,14 +1304,22 @@ function modalEl(){
   if(ui.modal === 'quit') return h('div', {class:'modal', onclick:function(ev){ if(ev.target === ev.currentTarget) close(); }}, h('div', {class:'panel in2', style:'max-width:320px'}, [
     h('h2', {text:'Çıkmak istiyor musun?'}), h('p', {class:'note', text: S.mode === 'online' ? 'Oda açık kalır; aynı kodla geri dönebilirsin.' : 'Bu oyun silinir.'}),
     h('div', {class:'row'}, [h('button', {class:'btn grow', onclick:close, text:'Devam et'}), h('button', {class:'btn grow', onclick:leave, text:'Çık'})])]));
-  if(!P[ui.modal]) return null;
-  return h('div', {class:'modal', onclick:close}, h('div', {class:'in2'}, [cardEl(ui.modal, true), h('button', {class:'btn', onclick:close, text:'Kapat'})]));
+  var md = ui.modal, r = S.room, own, pen;
+  if(!md || !P[md.id] || r.squads[md.s][md.i] !== md.id) return null;
+  own = r.phase === 'draft' && (S.mode === 'local' || md.s === S.seat);
+  pen = md.i < XI ? posPenalty(md.id, slotsOf(r.forms[md.s])[md.i]) : 0;
+  return h('div', {class:'modal', onclick:function(ev){ if(ev.target === ev.currentTarget) close(); }}, h('div', {class:'in2'}, [cardEl(md.id, true),
+    h('p', {class:'note', style:'margin:0 0 10px;color:#fff', text:r.names[md.s]+' · '+(r.paid[md.s][md.i]||0)+' TL'+(pen ? ' · mevki dışı -'+pen : '')}),
+    h('div', {class:'row', style:'justify-content:center'}, [
+      own ? h('button', {class:'btn gold', onclick:function(){ ui.swap = {s:md.s, i:md.i}; ui.view = md.s; ui.viewAuto = r.rev; ui.modal = null; render(); }, text:'Yerini değiştir'}) : null,
+      h('button', {class:'btn', onclick:close, text:'Kapat'})])]));
 }
 var lastScreen = '';
 function render(){
-  var app = document.getElementById('app'), act = document.activeElement, keep = act && act.id && (act.id === 'nm' || act.id === 'cd') ? [act.id, act.selectionStart, act.selectionEnd] : null;
+  var app = document.getElementById('app'), act = document.activeElement, keep = act && act.id && (act.id === 'nm' || act.id === 'cd' || act.id === 'bd') ? [act.id, act.selectionStart, act.selectionEnd] : null;
   var screen = !S ? 'home' : S.room.phase, y = window.scrollY;
   if(S && screen === 'lobby') ui.view = null;
+  if(!S || screen !== 'draft') ui.swap = null;
   app.textContent = '';
   app.appendChild(!S ? viewHome() : screen === 'lobby' ? viewLobby() : screen === 'draft' ? viewDraft() : viewMatch());
   var m = modalEl(); if(m) app.appendChild(m);

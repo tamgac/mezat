@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FC 27 Draft — İki Kişilik Kadro Kurma</title>
-<meta name="description" content="İki kişilik sıralı kadro kurma oyunu: 75+ altın kartlar rastgele çıkar, al ya da pas geç.">
+<meta name="description" content="İki kişilik sıralı kadro kurma oyunu: 80+ altın kartlar rastgele çıkar, açık artırmayla al, sonunda maçı izle.">
 <meta name="theme-color" content="#0b1512">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,6 +118,44 @@ input.code{font-family:var(--head);font-size:24px;letter-spacing:6px;text-transf
 .modal{position:fixed;inset:0;background:rgba(3,8,6,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
 .modal .in2{text-align:center}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000;color:#fff;border-radius:10px;padding:9px 14px;font-size:14px;z-index:9}
+
+/* açık artırma, yedekler, maç */
+.side .st .mon{color:var(--gold)}
+.stage.star{border-color:var(--gold);background:radial-gradient(120% 90% at 50% 0%,#4a3d14 0%,var(--panel) 72%)}
+.badge{display:inline-block;font-family:var(--head);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:14px;color:var(--goldink);background:var(--gold);border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.card.star{background:linear-gradient(145deg,#fff6cf 0%,#f6d77a 30%,#d9a531 62%,#fbe7a0 100%);box-shadow:0 0 0 2px #fff3c4 inset,0 0 26px rgba(233,196,106,.55),0 10px 28px rgba(0,0,0,.5)}
+.bidline{font-size:15px;color:var(--dim);margin:-2px 0 8px}
+.bidline b{font-family:var(--head);font-size:26px;color:var(--gold)}
+.bidline span{color:var(--ink);font-weight:800}
+.bids{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
+.bids .btn{padding:8px 4px;font-family:var(--head);font-size:22px;font-weight:700}
+.bench{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 6px 6px;margin-top:8px}
+.bench .bl{font-size:12px;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:0 0 6px 6px}
+.brow{display:flex;justify-content:space-between;gap:2px}
+.slot.sm{width:14%;min-width:0}
+.slot.sm .bx{width:40px;height:48px;font-size:12px;border-radius:8px}
+.slot.sm.full .bx b{font-size:20px}
+.slot.sm.full .bx i{font-size:10px}
+.slot.sm .n{font-size:10px}
+.board{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:4px 0 12px}
+.board .tn{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .tn.r{text-align:right}
+.board .scr{text-align:center;line-height:1}
+.board .scr b{display:block;font-family:var(--head);font-weight:800;font-size:46px;color:var(--gold)}
+.board .scr span{font-size:13px;color:var(--dim)}
+.feed{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;min-height:260px}
+.feed.all{min-height:0;margin:0}
+.ev{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.feed.all .ev{background:#0d1a16}
+.ev .min{font-family:var(--head);font-weight:700;color:var(--dim);min-width:30px}
+.ev.s0{border-left-color:var(--me)} .ev.s1{border-left-color:var(--opp)}
+.ev.gol{font-weight:800} .ev.gol .min{color:var(--gold)}
+.ev.bilgi{color:var(--dim)}
+.stats3 div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.stats3 div:first-child{border-top:0}
+.stats3 b{font-family:var(--head);font-size:19px}
+.stats3 b:last-child{text-align:right}
+.stats3 span{color:var(--dim)}
 @media (max-width:360px){.slot{width:56px}.slot .bx{width:46px}.card{width:200px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -635,1378 +673,10 @@ input.code{font-family:var(--head);font-size:24px;letter-spacing:6px;text-transf
 240277|Matteo Gabbia|80|STP||Milano FC|Serie A Enilive|İtalya|0|55|35|59|66|82|81
 250954|Chris Richards|80|STP||Crystal Palace|Premier League|Amerika Birleşik Devletleri|0|65|27|60|66|81|78
 202695|James Tarkowski|80|STP||Everton|Premier League|İngiltere|0|41|47|64|59|81|84
-213666|Ruben Loftus-Cheek|79|MOO|MO|Milano FC|Serie A Enilive|İngiltere|0|80|76|77|79|76|79
-251806|Quinten Timber|79|MO|MDO/MOO|OM|Ligue 1 McDonald's|Hollanda|0|76|77|75|79|74|83
-240709|Ridle Baku|79|SĞB|SĞO/SĞK/MO|RB Leipzig|Bundesliga|Almanya|0|83|72|75|80|75|76
-279604|Jauregizar|79|MO|MDO|Athletic Club|LALIGA EA SPORTS|İspanya|0|75|72|76|77|78|80
-253727|Lukáš Provod|79|MOO|SLK/SĞK/MO|Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|77|75|79|78|65|83
-258371|Pep Chavarría|79|SLB|SLO|Chelsea|Premier League|İspanya|0|86|70|74|75|74|77
-224158|Sofyan Amrabat|79|MDO|MO|Fenerbahçe|Trendyol Süper Lig|Fas|0|73|70|74|76|76|84
-251804|Sergiño Dest|79|SĞB|SLB/SĞO/SLO|PSV|Eredivisie|Amerika Birleşik Devletleri|0|87|60|75|83|72|75
-259583|Destiny Udogie|79|SLB|SLO|Spurs|Premier League|İtalya|0|88|64|73|77|75|75
-183512|Yuri Berchiche|79|SLB|SLO|Athletic Club|LALIGA EA SPORTS|İspanya|0|77|68|75|74|77|81
-222227|Patrick Berg|79|MDO|MO|FK Bodø/Glimt|Eliteserien|Norveç|0|74|69|78|73|74|83
-225201|Berenguer|79|SĞK|SLO/MOO/SĞO|Athletic Club|LALIGA EA SPORTS|İspanya|0|81|78|77|80|67|68
-255125|Azzedine Ounahi|79|MO|MOO/SLO/MDO|Girona FC|LALIGA HYPERMOTION|Fas|0|77|73|78|82|68|72
-239342|Hervé Koffi|79|KL||R. Union St.-G.|1A Pro League|Burkina Faso|0|79|80|74|82|56|76
-224196|Ramy Bensebaini|79|STP|SLB/SLO|Borussia Dortmund|Bundesliga|Cezayir|0|73|70|70|77|79|78
-206511|Maximilian Arnold|79|MDO|MO|VfL Wolfsburg|Bundesliga 2|Almanya|0|62|80|79|76|75|75
-234505|Evander|79|MOO|MO/SNT/MDO|FC Cincinnati|MLS|Brezilya|0|72|78|79|81|66|71
-224656|Ola Aina|79|SĞB|SLB|Nott. Forest|Premier League|Nijerya|0|87|62|71|74|77|75
-252552|Konstantinos Tzolakis|79|KL||Hull City|Premier League|Yunanistan|0|78|76|76|83|54|78
-232711|Jens Stage|79|MO|MDO|SV Werder Bremen|Bundesliga|Danimarka|0|61|76|74|77|77|80
-239810|Nicolas Raskin|79|MDO|MO|Rangers|Scottish Premiership|Belçika|0|73|69|76|78|75|74
-199005|Mathew Ryan|79|KL||Levante UD|LALIGA EA SPORTS|Avustralya|0|78|78|79|80|52|78
-234153|Carlos Soler|79|MO|MOO/MDO|Real Sociedad|LALIGA EA SPORTS|İspanya|0|70|76|80|78|71|70
-248465|Ian Maatsen|79|SLB|SLO|Aston Villa|Premier League|Hollanda|0|87|65|75|81|73|63
-256853|Malik Tillman|79|MOO|MO/SLK/MDO|Leverkusen|Bundesliga|Amerika Birleşik Devletleri|0|67|77|77|80|67|76
-270039|Diego Moreira|79|SĞO|SLO/SĞB/SLB|Milano FC|Serie A Enilive|Belçika|0|89|69|70|83|64|69
-262659|Noah Atubolu|79|KL||SC Freiburg|Bundesliga|Almanya|0|79|74|79|80|55|76
-216150|Davide Zappacosta|79|SĞO|SLO/SĞB/SLB|Bergamo Calcio|Serie A Enilive|İtalya|0|73|73|78|77|75|67
-228413|Emil Audero|79|KL||Como|Serie A Enilive|Endonezya|0|81|76|74|81|53|78
-235522|Aleix Febas|79|MO|MDO|Celta|LALIGA EA SPORTS|İspanya|0|74|68|78|82|70|71
-266097|Geny Catamo|79|SĞO|SLO/SĞK/SLK|Sporting CP|Liga Portugal|Mozambik|0|92|74|69|82|64|62
-237477|Marcus Tavernier|79|SLO|SĞO/MOO/SLK|AFC Bournemouth|Premier League|İngiltere|0|80|78|77|79|60|67
-232999|Tyler Adams|79|MDO|MO|AFC Bournemouth|Premier League|Amerika Birleşik Devletleri|0|77|60|73|76|79|75
-257400|Yasin Ayari|79|MDO|MO|Brighton|Premier League|İsveç|0|69|76|77|80|74|64
-259868|Pape Matar Sarr|79|MO|MDO|Spurs|Premier League|Senegal|0|66|66|77|79|78|74
-263063|James Trafford|79|KL||Leeds United|Premier League|İngiltere|0|79|77|78|80|48|78
-212197|Daniel Heuer Fernandes|79|KL||Hamburger SV|Bundesliga|Portekiz|0|79|77|84|80|41|79
-192638|Marcos Alonso|79|STP|SLB|Celta|LALIGA EA SPORTS|İspanya|0|54|74|81|74|80|77
-248793|Mats Wieffer|79|SĞB|MDO/MO/SĞO|Brighton|Premier League|Hollanda|0|67|67|76|75|78|76
-259307|Malo Gusto|79|SĞB|MO|Chelsea|Premier League|Fransa|0|82|55|75|79|75|73
-262402|Sergi Cardona|79|SLB|SLO|Villarreal CF|LALIGA EA SPORTS|İspanya|0|82|56|75|76|75|75
-192563|Bernd Leno|79|KL||Fulham|Premier League|Almanya|0|78|79|75|79|47|80
-269626|Đorđe Petrović|79|KL||AFC Bournemouth|Premier League|Sırbistan|0|80|78|73|81|49|77
-259716|Daniel Svensson|79|SLB|SLO/SLK|Borussia Dortmund|Bundesliga|İsveç|0|75|60|76|77|75|75
-227186|Augusto Batalla|79|KL||Rayo Vallecano|LALIGA EA SPORTS|Arjantin|0|78|78|81|81|43|77
-237034|Cucho Hernández|79|SNT|MOO|Real Betis|LALIGA EA SPORTS|Kolombiya|0|81|78|75|81|45|78
-224003|Sergio Herrera|79|KL||CA Osasuna|LALIGA EA SPORTS|İspanya|0|79|79|75|80|47|77
-233301|Rasmus Kristensen|79|SĞB|STP/SĞO|FC Midtjylland|Metropolitan Division|Danimarka|0|68|67|70|72|79|80
-205988|Luke Shaw|79|SLB|MDO|Man Utd|Premier League|İngiltere|0|66|58|78|75|79|80
-206085|Jacob Murphy|79|SĞK|SĞO|Newcastle Utd|Premier League|İngiltere|0|76|77|78|79|60|66
-264298|Conor Bradley|79|SĞB|SĞO|Liverpool|Premier League|Kuzey İrlanda|0|79|62|71|75|76|73
-232730|Daichi Kamada|79|MO|MDO|Crystal Palace|Premier League|Japonya|0|68|75|79|80|67|66
-265459|Tyler Morton|79|MDO|MO|OL|Ligue 1 McDonald's|İngiltere|0|65|65|80|77|74|74
-223273|Mario Pašalić|79|MO|MOO/MDO|Bergamo Calcio|Serie A Enilive|Hırvatistan|0|63|76|78|77|66|75
-240690|Nico González|79|SLO|SĞO/MOO/SLK|Juventus|Serie A Enilive|Arjantin|0|85|76|74|79|54|67
-225951|Denis Bouanga|79|SLK|SNT/SLO/MOO|LAFC|MLS|Gabon|0|85|81|71|81|38|79
-276969|Leon Avdullahu|79|MDO|MO|TSG Hoffenheim|Bundesliga|Kosova|0|69|61|79|78|72|75
-235781|Santi Comesaña|79|MO|MDO|Villarreal CF|LALIGA EA SPORTS|İspanya|0|59|72|74|75|77|77
-254551|Georges Mikautadze|79|SNT||Villarreal CF|LALIGA EA SPORTS|Gürcistan|0|83|80|74|82|41|74
-76042|Víctor Muñoz|79|SLO|SLK/SĞK/SĞO|Liverpool|Premier League|İspanya|0|94|74|70|80|50|65
-229659|Bryan Heynen|79|MDO|MO|KRC Genk|1A Pro League|Belçika|0|55|73|76|76|74|78
-265552|Dango Ouattara|79|SĞO|SLO/SNT/SĞK|Brentford|Premier League|Burkina Faso|0|85|74|73|80|54|66
-264697|Mohamed Amoura|79|SNT|SLK/SLO/MOO|VfL Wolfsburg|Bundesliga 2|Cezayir|0|87|81|71|86|47|60
-239380|Noa Lang|79|SLO|SLK|SSC Napoli|Serie A Enilive|Hollanda|0|80|77|73|84|50|68
-211990|Odysseas Vlachodimos|79|KL||Sevilla FC|LALIGA EA SPORTS|Yunanistan|0|78|78|74|80|44|78
-224490|Zeki Çelik|79|SĞB|STP/SĞO|Juventus|Serie A Enilive|Türkiye|0|74|59|72|73|76|77
-74462|Gerard Martín|79|STP|SLB/SLO|FC Barcelona|LALIGA EA SPORTS|İspanya|0|74|53|75|70|80|79
-255971|Santiago Hezze|79|MDO|MO|Olympiacos FC|Hellas Liga|Arjantin|0|71|59|68|73|78|82
-227535|Rodrigo Bentancur|79|MDO|MO|Spurs|Premier League|Uruguay|0|59|68|77|76|78|72
-70004|Senny Mayulu|79|MO|SNT/MDO/MOO|PSG|Ligue 1 McDonald's|Fransa|0|75|75|75|79|64|62
-239254|Berke Özer|79|KL||LOSC Lille|Ligue 1 McDonald's|Türkiye|0|79|74|72|82|44|79
-262842|Martin Baturina|79|MOO|SLO/MO/SLK|Como|Serie A Enilive|Hırvatistan|0|76|72|79|83|62|58
-227290|Marko Dmitrović|79|KL||RCD Espanyol|LALIGA EA SPORTS|Sırbistan|0|78|79|78|80|37|78
-278928|Álex Jiménez|79|SĞB|SĞO|Fiorentina|Serie A Enilive|İspanya|0|85|55|71|78|76|64
-263887|Jonas Urbig|79|KL||FC Bayern München|Bundesliga|Almanya|0|79|76|85|79|32|77
-234200|Aschraf El Mahdioui|79|MDO|MO|Al Taawoun|ROSHN Saudi League|Fas|0|67|55|76|75|73|81
-262925|Adem Zorgane|79|MDO|MO|R. Union St.-G.|1A Pro League|Cezayir|0|43|71|78|77|73|84
-83494|Rayan|79|SĞO|SĞK|AFC Bournemouth|Premier League|Brezilya|0|85|78|74|80|35|74
-263370|Valentín Barco|79|MO|MDO|Chelsea|Premier League|Arjantin|0|77|52|81|80|73|63
-236920|Justin Kluivert|79|MOO|SLO/SLK|AFC Bournemouth|Premier League|Hollanda|0|86|78|77|81|42|60
-247050|Pavel Šulc|79|MOO|SNT|OL|Ligue 1 McDonald's|Çek Cumhuriyeti|0|74|77|75|78|47|73
-263765|Tom Bischof|79|MO|MDO/SLB|FC Bayern München|Bundesliga|Almanya|0|57|72|80|80|67|68
-228092|Sander Berge|79|MDO|MO|Fulham|Premier League|Norveç|0|55|64|75|70|75|84
-198141|Bartra|79|STP||Real Betis|LALIGA EA SPORTS|İspanya|0|67|59|70|71|80|76
-216594|Nabil Fekir|79|MOO|SNT/MO|Abha Club|ROSHN Saudi League|Fransa|0|73|77|79|81|39|74
-230666|Gabriel Jesus|79|SNT|MOO|Arsenal|Premier League|Brezilya|0|78|79|74|84|39|68
-240947|Tyrick Mitchell|79|SLB|SLO|Crystal Palace|Premier League|İngiltere|0|75|54|69|74|77|73
-254088|Amad|79|SĞO|SĞB/SĞK|Man Utd|Premier League|Fildişi Sahili|0|83|75|74|83|54|53
-257470|Anthony Elanga|79|SĞK|SĞO|Newcastle Utd|Premier League|İsveç|0|94|70|74|80|39|65
-190941|Lukáš Hrádecký|79|KL||AS Monaco|Ligue 1 McDonald's|Finlandiya|0|81|77|64|81|40|79
-271400|Igor Paixão|79|SLO|SLK|OM|Ligue 1 McDonald's|Brezilya|0|87|78|75|80|32|70
-246672|Barrenetxea|79|SLK|SLO/SĞO/SĞK|Real Sociedad|LALIGA EA SPORTS|İspanya|0|84|75|74|81|36|72
-233230|Kevin Mac Allister|79|STP||R. Union St.-G.|1A Pro League|Arjantin|0|76|49|61|73|79|83
-236918|Anders Dreyer|79|SĞK|SLK/SĞO/SLO|San Diego FC|MLS|Danimarka|0|80|80|76|79|41|65
-239892|Yunus Akgün|79|MOO|SĞO/SLO/SĞK|Galatasaray|Trendyol Süper Lig|Türkiye|0|85|75|75|81|46|58
-260926|Kevin Schade|79|SLO|SNT/SLK|Brentford|Premier League|Almanya|0|92|75|71|78|30|73
-235018|Moritz Nicolas|79|KL||M'gladbach|Bundesliga|Almanya|0|84|80|77|79|21|78
-236804|Facundo Medina|79|STP|SLB|Leverkusen|Bundesliga|Arjantin|0|73|44|70|72|79|81
-205157|Ruiz de Galarreta|79|MDO|MO|Athletic Club|LALIGA EA SPORTS|İspanya|0|50|65|79|80|75|70
-259197|Nicolas Jackson|79|SNT||Chelsea|Premier League|Senegal|0|76|77|69|79|40|76
-272505|Endrick|79|SNT|SĞK/MOO/SĞO|Real Madrid|LALIGA EA SPORTS|Brezilya|0|87|81|66|80|30|73
-197948|Florian Lejeune|79|STP||Rayo Vallecano|LALIGA EA SPORTS|Fransa|0|53|65|72|66|79|81
-258580|Kerem Aktürkoğlu|79|SLO|SNT/SLK/MOO|Fenerbahçe|Trendyol Süper Lig|Türkiye|0|86|76|75|79|42|58
-222028|Julian Weigl|79|MDO|MO|Al Qadsiah|ROSHN Saudi League|Almanya|0|55|64|75|73|75|74
-190765|Pascal Groß|79|MDO|MO|Brighton|Premier League|Almanya|0|37|74|84|78|71|71
-216531|Paulinho|79|SNT|SLK|Toluca FC|Liga BBVA MX|Portekiz|0|67|78|70|74|44|82
-242835|Leonardo Balerdi|79|STP||OM|Ligue 1 McDonald's|Arjantin|0|74|46|65|69|80|79
-242458|Artem Dovbyk|79|SNT||Bologna|Serie A Enilive|Ukrayna|0|80|79|67|75|33|79
-199434|Dušan Tadić|79|MOO|SLO/SNT/MO|N.E.C. Nijmegen|Eredivisie|Sırbistan|0|56|75|84|80|43|74
-237221|Juan Foyth|79|STP|SĞB|Villarreal CF|LALIGA EA SPORTS|Arjantin|0|66|47|72|71|80|76
-227562|Lukáš Haraslín|79|SLK|SĞK/SNT/SLO|Al Fateh|ROSHN Saudi League|Slovakya|0|80|77|73|82|40|60
-256612|Evanilson|79|SNT||AFC Bournemouth|Premier League|Brezilya|0|75|78|69|77|37|75
-188567|Pierre-Emerick Aubameyang|79|SNT||RC Deportivo|LALIGA EA SPORTS|Gabon|0|82|81|71|78|36|63
-193474|Idrissa Gueye|79|MDO|MO|Al Diriyah|ROSHN Saudi League|Senegal|0|58|60|72|72|80|69
-221479|Dominic Calvert-Lewin|79|SNT||Leeds United|Premier League|İngiltere|0|73|77|65|73|39|83
-212096|Vincenzo Grifo|79|SLO|SLK|SC Freiburg|Bundesliga|İtalya|0|66|74|81|80|43|66
-259633|Giannis Konstantelias|79|MOO|SLK/SLO/MO|Borussia Dortmund|Bundesliga|Yunanistan|0|80|69|76|84|38|63
-246565|Bafodé Diakité|79|STP||AFC Bournemouth|Premier League|Fransa|0|69|46|66|70|80|78
-210697|Christian Nørgaard|79|MDO|MO|Everton|Premier League|Danimarka|0|44|65|75|71|77|76
-225539|Dominic Solanke|79|SNT||Spurs|Premier League|İngiltere|0|70|79|66|76|42|75
-248695|Wesley Fofana|79|STP||Chelsea|Premier League|Fransa|0|77|41|62|71|80|77
-229905|Abdülkerim Bardakcı|79|STP||Galatasaray|Trendyol Süper Lig|Türkiye|0|55|50|70|69|79|85
-266872|Federico Gatti|79|STP||Juventus|Serie A Enilive|İtalya|0|77|42|56|67|80|82
-279709|Lucas Beraldo|79|MDO|STP/MO|PSG|Ligue 1 McDonald's|Brezilya|0|64|45|71|68|80|75
-215333|Duván Zapata|79|SNT||Torino|Serie A Enilive|Kolombiya|0|70|79|63|76|35|79
-210930|Carles Gil|79|MOO|SNT/MO|New England|MLS|İspanya|0|70|71|79|80|38|62
-259377|Yeremy Pino|79|SLK|SĞK/SLO/SĞO|Crystal Palace|Premier League|İspanya|0|75|74|80|81|38|51
-246875|Odilon Kossounou|79|STP||Bergamo Calcio|Serie A Enilive|Fildişi Sahili|0|77|35|62|65|80|79
-235454|Malang Sarr|79|STP||Neom|ROSHN Saudi League|Fransa|0|61|46|68|65|81|76
-273748|Joaquín Panichelli|79|SNT||Strasbourg|Ligue 1 McDonald's|Arjantin|0|69|81|63|73|28|82
-236532|Robin Koch|79|STP||Frankfurt|Bundesliga|Almanya|0|63|44|62|65|80|82
-224221|Joachim Andersen|79|STP||Fulham|Premier League|Danimarka|0|39|57|71|65|80|83
-201143|Aïssa Mandi|79|STP|SĞB|Levante UD|LALIGA EA SPORTS|Cezayir|0|55|46|71|68|80|75
-259066|Enzo Boyomo|79|STP||CA Osasuna|LALIGA EA SPORTS|Kamerun|0|77|38|59|57|78|86
-225100|Joe Gomez|79|STP|SĞB/SLB|Liverpool|Premier League|İngiltere|0|70|29|70|71|80|73
-265577|Fisnik Asllani|79|SNT|MOO|TSG Hoffenheim|Bundesliga|Kosova|0|65|80|65|78|29|76
-213661|Andreas Christensen|79|STP|MO/MDO|FC Barcelona|LALIGA EA SPORTS|Danimarka|0|72|32|67|69|81|71
-265188|Giorgio Scalvini|79|STP||Bergamo Calcio|Serie A Enilive|İtalya|0|73|36|59|62|80|80
-232658|Danilho Doekhi|79|STP||Latium|Serie A Enilive|Hollanda|0|63|42|58|61|80|85
-247649|Jarrad Branthwaite|79|STP||Everton|Premier League|İngiltere|0|71|40|62|59|80|76
-212602|Diego Llorente|79|STP||Real Betis|LALIGA EA SPORTS|İspanya|0|59|41|63|68|81|76
-277537|Natan|79|STP||Real Betis|LALIGA EA SPORTS|Brezilya|0|66|33|59|66|79|80
-237985|Kevin Danso|79|STP||Spurs|Premier League|Avusturya|0|69|32|57|62|78|81
-208165|Berat Djimsiti|79|STP||Al Diriyah|ROSHN Saudi League|Arnavutluk|0|58|39|62|54|81|80
-231366|Philipp Lienhart|79|STP||SC Freiburg|Bundesliga|Avusturya|0|65|28|59|64|80|77
-260697|Isak Hien|79|STP||Bergamo Calcio|Serie A Enilive|İsveç|0|65|37|49|59|80|83
-198032|Dan Burn|79|STP|SLB|Newcastle Utd|Premier League|İngiltere|0|42|36|66|63|79|84
-248484|Nathan Collins|79|STP||Brentford|Premier League|İrlanda Cumhuriyeti|0|54|31|58|64|80|81
-210044|Christian Burgess|79|STP||KAA Gent|1A Pro League|İngiltere|0|30|34|55|54|82|82
-262881|Richard Ríos|78|MO|MDO/MOO|SL Benfica|Liga Portugal|Kolombiya|0|81|69|76|81|72|85
-230965|Nahitan Nández|78|MO|SĞO/SĞB/MOO|Al Qadsiah|ROSHN Saudi League|Uruguay|0|82|69|75|79|74|83
-246321|Daizen Maeda|78|SLO|SLK/SNT/MOO|Ipswich|Premier League|Japonya|0|92|77|70|76|64|77
-278339|Marco Palestra|78|SĞB|SĞO|Chelsea|Premier League|İtalya|0|90|65|69|80|70|81
-224574|Orbelín Pineda|78|MOO|MO|Monterrey|Liga BBVA MX|Meksika|0|81|73|74|82|73|71
-277432|Patrick Dorgu|78|SLO|SLB|Man Utd|Premier League|Danimarka|0|86|73|72|77|72|73
-234060|Yangel Herrera|78|MO|MDO|Real Sociedad|LALIGA EA SPORTS|Venezuela|0|68|75|75|77|78|80
-245235|Alexander Bah|78|SĞB|SĞO|SL Benfica|Liga Portugal|Danimarka|0|88|65|72|75|73|80
-241811|Sergio Gómez|78|SLB|SLO/MO|Real Sociedad|LALIGA EA SPORTS|İspanya|0|79|75|79|81|71|67
-238216|Conor Gallagher|78|MO|MDO/MOO|Spurs|Premier League|İngiltere|0|68|73|77|76|78|79
-251479|Maxim De Cuyper|78|SLB|SLO|Brighton|Premier League|Belçika|0|76|73|80|77|73|72
-245055|Aníbal Moreno|78|MDO|MO|River Plate|LPF|Arjantin|0|81|68|73|76|76|77
-246923|Jacob Ramsey|78|MO|SLK/MOO/SLO|Newcastle Utd|Premier League|İngiltere|0|78|75|76|81|69|71
-244050|Wouter Burger|78|MO|MDO|TSG Hoffenheim|Bundesliga|Hollanda|0|71|68|77|75|76|83
-205214|Zlatko Tripić|78|SĞO|SLO/SĞK/SLK|Viking FK|Eliteserien|Norveç|0|84|76|74|76|57|83
-212811|Mario Lemina|78|MDO|MO/STP|Galatasaray|Trendyol Süper Lig|Gabon|0|73|67|74|74|78|84
-234171|Roland Sallai|78|SĞB|SĞO|Galatasaray|Trendyol Süper Lig|Macaristan|0|80|70|72|76|75|77
-236822|Gabriel Gudmundsson|78|SLB|SLO|Leeds United|Premier League|İsveç|0|87|64|73|77|72|75
-269278|Diego Gómez|78|MO|MOO/SĞO/MDO|Brighton|Premier League|Paraguay|0|70|76|76|77|73|76
-242879|Maarten Vandevoordt|78|KL||RB Leipzig|Bundesliga|Belçika|0|80|77|82|78|55|76
-228251|Lorenzo Pellegrini|78|MOO|MO|AS Roma|Serie A Enilive|İtalya|0|72|77|79|78|71|71
-259233|Ilaix Moriba|78|MO|MDO|Celta|LALIGA EA SPORTS|Gine|0|72|71|73|76|76|79
-244374|Mykola Shaparenko|78|MO|MOO/MDO|Dynamo Kyiv|Ukrayina Liha|Ukrayna|0|79|71|79|79|68|71
-241496|Timothy Weah|78|SĞO|SĞB|OM|Ligue 1 McDonald's|Amerika Birleşik Devletleri|0|87|75|72|77|68|67
-226753|André Onana|78|KL||Trabzonspor|Trendyol Süper Lig|Kamerun|0|80|74|80|80|56|76
-252802|Wilfried Singo|78|STP|SĞB|Galatasaray|Trendyol Süper Lig|Fildişi Sahili|0|82|61|68|74|77|84
-235663|Guus Til|78|MOO|SNT/MO/MDO|PSV|Eredivisie|Hollanda|0|79|77|74|74|65|76
-70888|Anan Khalaili|78|SĞO|SĞB/SĞK|Crystal Palace|Premier League|İsrail|0|84|72|71|80|66|72
-200159|Stefan Ortega|78|KL||Olympiacos FC|Hellas Liga|Almanya|0|78|76|85|79|51|76
-259913|Georgiy Sudakov|78|MOO|SLO/SLK|SL Benfica|Liga Portugal|Ukrayna|0|80|76|77|80|60|72
-231318|Romain Perraud|78|SLB|SLO|LOSC Lille|Ligue 1 McDonald's|Fransa|0|71|75|78|76|72|72
-240679|Teun Koopmeiners|78|MOO|MDO/STP/MO|Juventus|Serie A Enilive|Hollanda|0|66|74|82|77|74|71
-276278|Petar Sučić|78|MO|MDO|Lombardia FC|Serie A Enilive|Hırvatistan|0|73|71|77|81|64|78
-243686|Chiquinho|78|MO|MOO/SĞO/MDO|Olympiacos FC|Hellas Liga|Portekiz|0|74|75|78|78|69|70
-236699|Saša Lukić|78|MDO|MO|Ipswich|Premier League|Sırbistan|0|75|65|76|73|75|79
-274915|El Hadji Malick Diouf|78|SLB||West Ham|EFL Championship|Senegal|0|79|67|73|75|74|75
-190286|Sergio Canales|78|SĞO|MOO/SLO/SĞK|R. Racing Club|LALIGA EA SPORTS|İspanya|0|77|76|80|77|63|70
-242087|Hidemasa Morita|78|MO|MDO|Hull City|Premier League|Japonya|0|68|71|75|78|72|78
-235944|Brais Méndez|78|MO|MOO/SNT|Columbus Crew|MLS|İspanya|0|68|78|79|79|66|72
-273906|Renato Veiga|78|STP||Villarreal CF|LALIGA EA SPORTS|Portekiz|0|78|60|73|72|77|82
-202648|Sergi Darder|78|MO|MOO/SLO/MDO|RCD Mallorca|LALIGA HYPERMOTION|İspanya|0|69|72|80|79|69|73
-225149|Jean Butez|78|KL||Como|Serie A Enilive|Fransa|0|74|79|84|79|49|76
-234574|Diogo Dalot|78|SĞB|SLB/SĞO/SLO|Man Utd|Premier League|Portekiz|0|78|63|73|74|74|78
-272926|Lucas Bergvall|78|MO|MOO/MDO|Spurs|Premier League|İsveç|0|74|68|77|78|72|71
-236499|Douglas Luiz|78|MDO|MO|Juventus|Serie A Enilive|Brezilya|0|62|75|81|79|75|68
-254579|Lucas Da Cunha|78|MDO|MO|Como|Serie A Enilive|Fransa|0|77|72|76|81|75|59
-255009|Kenneth Taylor|78|MO|MDO|Latium|Serie A Enilive|Hollanda|0|69|77|78|80|67|69
-234102|Ionuț Andrei Radu|78|KL||Celta|LALIGA EA SPORTS|Romanya|0|79|77|75|80|53|76
-234730|Valentin Rosier|78|SĞB|SĞO/SĞK|CA Osasuna|LALIGA EA SPORTS|Fransa|0|80|60|72|77|75|76
-206585|Kepa|78|KL||Arsenal|Premier League|İspanya|0|77|77|82|80|47|76
-276048|Matias Fernandez-Pardo|78|SNT|SLO/SLK|LOSC Lille|Ligue 1 McDonald's|Belçika|0|91|77|70|82|43|76
-256107|Alistair Johnston|78|SĞB|SĞO|Celtic|Scottish Premiership|Kanada|0|82|59|73|72|73|80
-270674|Alberto Costa|78|SĞB|SĞO|FC Porto|Liga Portugal|Portekiz|0|83|63|73|70|74|76
-273106|Danilo Santos|78|MO|MDO|Botafogo|CONMEBOL Sudamericana|Brezilya|0|72|70|75|77|74|71
-275353|Zakaria El Ouahdi|78|SĞB|SĞO/MO/SĞK|KRC Genk|1A Pro League|Fas|0|82|66|71|78|69|72
-223697|Robin Gosens|78|SLB||FC Schalke 04|Bundesliga|Almanya|0|68|73|72|74|76|75
-224031|Adam Marušić|78|SĞB|SLB/SĞO/SLO|Latium|Serie A Enilive|Karadağ|0|79|66|67|74|74|78
-220651|Angeliño|78|SLB|SLO|RC Deportivo|LALIGA EA SPORTS|İspanya|0|70|70|79|80|74|65
-202371|Thomas Meunier|78|SĞB|SĞO|Sunderland|Premier League|Belçika|0|59|74|73|71|78|82
-213884|Ryan Christie|78|MDO|MO|AFC Bournemouth|Premier League|İskoçya|0|66|71|76|77|73|74
-262880|Raphael Onyedika|78|MDO|MO|Frankfurt|Bundesliga|Nijerya|0|73|64|69|72|75|84
-253473|Samuele Ricci|78|MO|MDO|Milano FC|Serie A Enilive|İtalya|0|75|62|74|80|74|72
-241671|Dominik Livaković|78|KL||Fenerbahçe|Trendyol Süper Lig|Hırvatistan|0|78|75|70|80|56|78
-237043|Roberto Alvarado|78|SĞO|SLO/MOO/SĞK|Club Guadalajara|Liga BBVA MX|Meksika|0|81|70|78|75|65|68
-214997|Ángel Correa|78|MOO|SLK/SNT/SLO|River Plate|LPF|Arjantin|0|81|79|74|81|50|72
-278773|Myles Lewis-Skelly|78|SLB|MDO/MO|Arsenal|Premier League|İngiltere|0|71|60|75|77|76|77
-259356|Carney Chukwuemeka|78|MOO|MO/MDO|Borussia Dortmund|Bundesliga|Avusturya|0|74|69|75|83|65|70
-263824|Musab Al Juwair|78|MO|MOO/MDO|Al Qadsiah|ROSHN Saudi League|Suudi Arabistan|0|76|69|82|76|58|75
-235467|Marcelino Moreno|78|MOO|SNT|Lanús|LPF|Arjantin|0|87|73|75|81|53|67
-233195|Xaver Schlager|78|MDO|MO|Nott. Forest|Premier League|Avusturya|0|66|69|72|76|74|78
-252064|Ladislav Krejčí|78|STP||Wolves|EFL Championship|Çek Cumhuriyeti|0|71|68|68|68|76|84
-247229|Raoul Bellanova|78|SĞB|SĞO|Bergamo Calcio|Serie A Enilive|İtalya|0|85|54|71|75|73|77
-262113|Nicola Zalewski|78|SLO|MOO/SLK/MO|Bergamo Calcio|Serie A Enilive|Polonya|0|88|66|74|78|65|64
-74463|Marc Bernal|78|MDO|MO|FC Barcelona|LALIGA EA SPORTS|İspanya|0|71|62|73|77|73|79
-238581|Rubén Vargas|78|SLK|MOO/SĞK/SLO|Sevilla FC|LALIGA EA SPORTS|İsviçre|0|87|72|73|80|56|67
-220383|Aarón Escandell|78|KL||Real Oviedo|LALIGA HYPERMOTION|İspanya|0|78|77|73|80|52|75
-209989|Thomas Partey|78|MDO|MO|Al Shabab|ROSHN Saudi League|Gana|0|59|71|76|74|77|78
-234112|Dodô|78|SĞB|SĞO|Fiorentina|Serie A Enilive|Brezilya|0|85|59|75|79|71|65
-246646|Maxence Caqueret|78|MDO|MO/MOO|Como|Serie A Enilive|Fransa|0|72|67|77|80|75|63
-245597|Víctor Gómez|78|SĞB|SĞO/SĞK|SC Braga|Liga Portugal|İspanya|0|83|51|75|78|72|75
-237819|Nicolás Domínguez|78|MDO|MO/SLO/SLK|Nott. Forest|Premier League|Arjantin|0|67|65|75|76|76|74
-224041|Marvin Schwäbe|78|KL||1. FC Köln|Bundesliga|Almanya|0|76|74|77|81|47|78
-255001|Nicolò Rovella|78|MDO|MO|Latium|Serie A Enilive|İtalya|0|73|63|77|79|75|66
-241187|Lutsharel Geertruida|78|STP|SĞB/MDO/SĞO|PSV|Eredivisie|Hollanda|0|70|62|70|75|78|77
-259584|Matteo Ruggeri|78|SLB|SLO|Aston Villa|Premier League|İtalya|0|78|61|74|71|73|75
-225663|Alexandr Golovin|78|MOO|SLO/MO/SLK|AS Monaco|Ligue 1 McDonald's|Rusya|0|72|75|78|82|59|66
-265526|Guillaume Restes|78|KL||Toulouse FC|Ligue 1 McDonald's|Fransa|0|79|75|80|80|40|78
-211361|Danilo Cataldi|78|MO|MDO|Latium|Serie A Enilive|İtalya|0|65|72|78|78|73|66
-231184|Guruzeta|78|SNT||Athletic Club|LALIGA EA SPORTS|İspanya|0|71|78|73|78|52|79
-254262|Zeno Debast|78|STP|MDO/MO|Sporting CP|Liga Portugal|Belçika|0|70|56|76|74|78|77
-224422|Jérémie Boga|78|MOO|SNT|Juventus|Serie A Enilive|Fildişi Sahili|0|85|72|73|84|48|68
-252144|Eduardo Quaresma|78|STP|SĞB|Sporting CP|Liga Portugal|Portekiz|0|81|54|68|74|78|75
-234906|Houssem Aouar|78|MOO|MO/MDO/SNT|Al Ittihad|ROSHN Saudi League|Cezayir|0|68|74|75|81|65|67
-224294|Lewis Cook|78|MDO|SĞB/MO|AFC Bournemouth|Premier League|İngiltere|0|68|63|76|77|75|70
-270608|Yehor Yarmoliuk|78|MDO|MO|Brentford|Premier League|Ukrayna|0|66|65|75|76|74|73
-188943|Kevin Trapp|78|KL||Paris FC|Ligue 1 McDonald's|Almanya|0|78|77|70|81|46|77
-245211|Jordan Teze|78|SĞB|SĞO/MO/SĞK|AS Monaco|Ligue 1 McDonald's|Hollanda|0|76|55|71|73|76|78
-212242|Robert Andrich|78|STP|MDO/MO|Leverkusen|Bundesliga|Almanya|0|57|72|75|67|77|81
-235134|Pablo Rosario|78|MDO|MO/STP|FC Porto|Liga Portugal|Dominik Cumhuriyeti|0|63|64|70|74|76|82
-231943|Richarlison|78|SNT|SLK/SLO|Spurs|Premier League|Brezilya|0|71|78|72|78|53|76
-235173|Ibrahim Sangaré|78|MDO|MO|Nott. Forest|Premier League|Fildişi Sahili|0|58|66|73|72|77|82
-201269|Frederik Rønnow|78|KL||Union Berlin|Bundesliga|Danimarka|0|78|78|69|79|47|77
-276901|Afonso Moreira|78|SLO|SLK|Leverkusen|Bundesliga|Portekiz|0|89|71|70|78|50|70
-189908|Łukasz Skorupski|78|KL||Bologna|Serie A Enilive|Polonya|0|78|74|68|79|51|78
-241736|Yann Aurel Bisseck|78|STP||Lombardia FC|Serie A Enilive|Almanya|0|78|57|64|72|77|80
-226579|Alejandro Zendejas|78|SĞK|SLK/MOO/SĞO|Club América|Liga BBVA MX|Amerika Birleşik Devletleri|0|83|73|75|82|52|63
-262088|Hákon Arnar Haraldsson|78|MOO|SLO/MO/SLK|LOSC Lille|Ligue 1 McDonald's|İzlanda|0|77|67|75|81|57|70
-71178|Saïd El Mala|78|SLO|SNT/SLK/MOO|1. FC Köln|Bundesliga|Almanya|0|89|78|68|84|41|67
-220876|Franck Honorat|78|SĞO|SNT/SĞK/MOO|M'gladbach|Bundesliga|Fransa|0|82|75|77|76|54|63
-252448|Jamie Leweling|78|SĞO|SLO/MOO/SĞK|VfB Stuttgart|Bundesliga|Almanya|0|83|73|68|81|46|76
-74091|Gorrotxa|78|MDO|MO|Real Sociedad|LALIGA EA SPORTS|İspanya|0|70|60|70|72|75|80
-208777|Óliver Torres|78|MO|SLO/MOO/SLK|Monterrey|Liga BBVA MX|İspanya|0|68|72|79|80|65|63
-234205|Hiroki Ito|78|STP|SLB|FC Bayern München|Bundesliga|Japonya|0|74|57|71|72|80|72
-225953|Steven Bergwijn|78|MOO|SLO/SLK/MO|Al Ittihad|ROSHN Saudi League|Hollanda|0|81|76|75|82|41|71
-182494|Fernando Muslera|78|KL||Estudiantes|LPF|Uruguay|0|79|74|71|79|43|80
-227055|Gelson Martins|78|SĞO|SLO/SĞK|Olympiacos FC|Hellas Liga|Portekiz|0|87|69|71|83|51|64
-255566|Samú Costa|78|MDO|MO|Al Nassr|ROSHN Saudi League|Portekiz|0|63|66|69|70|77|80
-183711|Jordan Henderson|78|MDO|MO|Chelsea|Premier League|İngiltere|0|53|71|80|74|75|71
-215223|Walter Benítez|78|KL||Crystal Palace|Premier League|Arjantin|0|78|77|72|79|40|78
-233064|Mason Mount|78|MOO|SLO/MO/SLK|Man Utd|Premier League|İngiltere|0|66|76|80|79|62|61
-259265|Mourad Batna|78|SNT|SĞO/SĞK/MOO|Al Fateh|ROSHN Saudi League|Fas|0|78|79|75|78|36|78
-245371|Thiago Almada|78|MOO|SLO/SĞO/MO|River Plate|LPF|Arjantin|0|79|75|78|81|53|58
-270821|Mike Penders|78|KL||Chelsea|Premier League|Belçika|0|80|77|80|78|33|75
-237942|Pervis Estupiñán|78|SLB|SLO|Milano FC|Serie A Enilive|Ekvador|0|73|57|76|78|74|65
-235167|Vitaly Janelt|78|MDO|MO|Brentford|Premier League|Almanya|0|53|70|74|73|76|76
-211256|Nicolás Tagliafico|78|SLB|SLO|OL|Ligue 1 McDonald's|Arjantin|0|68|56|70|75|77|76
-207993|Sead Kolašinac|78|STP||Bergamo Calcio|Serie A Enilive|Bosna Hersek|0|65|62|68|69|78|80
-239701|Romano Schmid|78|MOO|SLO/MO/SLK|Frosinone|Serie A Enilive|Avusturya|0|81|66|78|83|56|58
-259565|Yoan Bonny|78|SNT||Lombardia FC|Serie A Enilive|Fildişi Sahili|0|87|76|73|78|33|75
-256958|Fábio Vieira|78|MOO|SĞK/MO/SĞO|Arsenal|Premier League|Portekiz|0|75|74|79|79|57|57
-272978|Jorrel Hato|78|SLB|STP/MDO|Chelsea|Premier League|Hollanda|0|85|42|70|74|76|74
-273463|João Gomes|78|MDO|MO|Aston Villa|Premier League|Brezilya|0|54|66|74|75|76|76
-275208|Guéla Doué|78|SĞB|STP/MDO|Strasbourg|Ligue 1 McDonald's|Fildişi Sahili|0|72|52|71|72|76|78
-237328|Nathan Tella|78|SĞO|SNT/MOO/SĞK|Leverkusen|Bundesliga|Nijerya|0|90|74|71|80|46|60
-241925|Chris Führich|78|SLO|MOO/SLK/MO|VfB Stuttgart|Bundesliga|Almanya|0|86|72|72|82|51|58
-264348|Soufiane Rahimi|78|SNT|SLK/SĞK/SLO|Al Ain FC|United Emirates League|Fas|0|87|78|71|79|38|68
-229880|Aaron Wan-Bissaka|78|SĞB|SĞO|Aston Villa|Premier League|Congo DR|0|79|51|68|73|76|73
-240740|Callum Hudson-Odoi|78|SLO|SLK|Nott. Forest|Premier League|İngiltere|0|77|75|75|80|50|63
-228579|Benjamin Henrichs|78|SĞB|SĞO/SLB/MO|RB Leipzig|Bundesliga|Almanya|0|68|54|75|76|77|70
-259399|Rasmus Højlund|78|SNT||SSC Napoli|Serie A Enilive|Danimarka|0|83|78|65|73|42|79
-219732|Georges-Kévin Nkoudou|78|SLO|SLK|Al Diriyah|ROSHN Saudi League|Kamerun|0|92|79|71|81|34|63
-243830|Mailson|78|KL||Al Taawoun|ROSHN Saudi League|Brezilya|0|76|78|75|79|35|77
-203841|Nick Pope|78|KL||Newcastle Utd|Premier League|İngiltere|0|78|77|64|80|44|76
-263620|Roméo Lavia|78|MDO|MO|Chelsea|Premier League|Belçika|0|66|52|74|78|77|72
-262863|Antonio Nusa|78|SLK|SLO/MOO/MO|RB Leipzig|Bundesliga|Norveç|0|85|73|70|85|42|64
-210021|Hany Mukhtar|78|MOO|SNT/MO/MDO|Nashville SC|MLS|Almanya|0|82|74|77|80|44|62
-235945|Marc Roca|78|MDO|MO|Real Betis|LALIGA EA SPORTS|İspanya|0|55|66|75|74|76|73
-186942|İlkay Gündoğan|78|MO|MDO/MOO|Galatasaray|Trendyol Süper Lig|Almanya|0|52|77|80|77|69|64
-228819|Matías Vargas|78|SLO|SNT/MOO/SLK|Club Atlético Gimnasia y Esgrima|LPF|Arjantin|0|87|73|71|80|40|68
-232487|Wataru Endo|78|MDO|MO|Liverpool|Premier League|Japonya|0|56|68|71|74|78|71
-276493|Santiago Mouriño|78|SĞB|STP|Villarreal CF|LALIGA EA SPORTS|Uruguay|0|78|41|65|73|79|82
-185422|Joshua King|78|SNT|SLO/SLK|Al Khaleej|ROSHN Saudi League|Norveç|0|78|79|70|77|38|76
-209519|Gaëtan Laborde|78|SNT|SĞK/SĞO|Al Diriyah|ROSHN Saudi League|Fransa|0|68|78|76|78|40|78
-258378|Mika Godts|78|SLK|SLO|PSG|Ligue 1 McDonald's|Belçika|0|83|72|71|84|42|65
-256115|Lazar Samardžić|78|MOO|MO|Bergamo Calcio|Serie A Enilive|Sırbistan|0|71|74|75|79|61|57
-235947|Juan Brunetta|78|MOO|SLK/SNT/MO|Club Tigres|Liga BBVA MX|Arjantin|0|71|75|82|75|50|64
-216266|Kenny Tete|78|SĞB|SĞO|Fulham|Premier League|Hollanda|0|73|48|69|73|78|75
-266400|Trai Hume|78|SĞB|SLB/SĞO|Sunderland|Premier League|Kuzey İrlanda|0|75|52|67|70|76|76
-237712|Taty Castellanos|78|SNT||West Ham|EFL Championship|Arjantin|0|72|78|71|77|45|73
-75605|Asencio|78|STP|SĞB|Real Madrid|LALIGA EA SPORTS|İspanya|0|84|43|61|72|77|79
-242238|Oumar Solet|78|STP||Udinese|Serie A Enilive|Fransa|0|84|43|62|68|77|81
-246242|Boulaye Dia|78|SNT|MOO|Latium|Serie A Enilive|Senegal|0|83|79|66|78|43|66
-225863|Olivier Boscagli|78|STP||Brighton|Premier League|Fransa|0|60|53|75|75|78|73
-241436|Calvin Bassey|78|STP||Fulham|Premier League|Nijerya|0|77|44|63|68|77|85
-73398|Rômulo|78|SNT|MOO|RB Leipzig|Bundesliga|Brezilya|0|72|78|69|77|37|81
-245152|Santiago Giménez|78|SNT||Milano FC|Serie A Enilive|Meksika|0|76|79|70|76|45|68
-254840|Strahinja Pavlović|78|STP||Milano FC|Serie A Enilive|Sırbistan|0|72|50|60|70|76|86
-245902|Troy Parrott|78|SNT|MOO|Real Betis|LALIGA EA SPORTS|İrlanda Cumhuriyeti|0|74|78|66|77|45|74
-244369|Viktor Tsygankov|78|SĞK|SĞO/SNT|Girona FC|LALIGA HYPERMOTION|Ukrayna|0|78|77|77|78|43|61
-233630|Hugo Cuypers|78|SNT||Monterrey|Liga BBVA MX|Belçika|0|75|78|68|71|44|78
-258444|Evann Guessand|78|SĞK|SĞO/SNT|Crystal Palace|Premier League|Fildişi Sahili|0|78|76|73|78|36|72
-264220|Youri Baas|78|STP|SLB/MO|Ajax|Eredivisie|Hollanda|0|73|41|72|74|79|73
-251421|Brennan Johnson|78|SĞK|SĞO/SLK/SLO|Everton|Premier League|Galler|0|85|76|73|77|43|58
-74866|André|78|MDO|MO|Wolves|EFL Championship|Brezilya|0|57|58|74|77|74|72
-247172|Jhon Durán|78|SNT||SL Benfica|Liga Portugal|Kolombiya|0|80|81|62|75|34|80
-242374|Musa Barrow|78|SLK|SLO/SNT/MOO|Al Khaleej|ROSHN Saudi League|Gambiya|0|84|81|71|78|32|66
-252935|Leonardo Fernández|78|MOO|MO|Peñarol|CONMEBOL Libertadores|Uruguay|0|77|80|79|76|40|60
-241985|Pep Biel|78|MOO|SNT/SĞO/MO|Charlotte FC|MLS|İspanya|0|70|74|77|79|48|63
-258885|Luiz Júnior|78|KL||Villarreal CF|LALIGA EA SPORTS|Brezilya|0|78|77|70|78|30|78
-272600|Marc Casadó|78|MDO|MO|FC Barcelona|LALIGA EA SPORTS|İspanya|0|59|64|72|77|76|63
-264846|Cristhian Mosquera|78|STP|SĞB|Arsenal|Premier League|İspanya|0|74|48|65|66|79|77
-275328|Can Uzun|78|MOO|SNT/MO|Frankfurt|Bundesliga|Türkiye|0|73|81|72|81|38|64
-266096|Tomás Araújo|78|STP|SĞB|SL Benfica|Liga Portugal|Portekiz|0|82|30|69|72|77|79
-253444|Arnaud Kalimuendo|78|SNT|SLO/SĞO/MOO|Nott. Forest|Premier League|Fransa|0|79|79|65|79|34|72
-268421|Mathys Tel|78|SLO|SLK/SNT/MOO|Spurs|Premier League|Fransa|0|86|80|70|79|29|64
-252037|Fábio Silva|78|SNT|MOO/SLK/SLO|Borussia Dortmund|Bundesliga|Portekiz|0|76|75|67|81|33|76
-201153|Morata|78|SNT||Como|Serie A Enilive|İspanya|0|77|77|72|76|32|74
-246172|Samuel Chukwueze|78|SĞO|SLO/SĞK/SLK|Milano FC|Serie A Enilive|Nijerya|0|87|73|73|82|36|57
-251810|Brian Brobbey|78|SNT||Sunderland|Premier League|Hollanda|0|83|75|61|73|30|85
-267991|Máximo Perrone|78|MDO|MO|Como|Serie A Enilive|Arjantin|0|68|55|70|77|75|62
-188350|Marco Reus|78|MOO|MO/MDO|LA Galaxy|MLS|Almanya|0|53|81|81|79|52|61
-226515|Andrei Girotto|78|STP||Al Faisaly|ROSHN Saudi League|Brezilya|0|47|65|68|68|78|80
-233866|Odsonne Édouard|78|SNT||RC Lens|Ligue 1 McDonald's|Fransa|0|68|77|66|76|45|73
-257278|Arthur Theate|78|STP|SLB|Frankfurt|Bundesliga|Belçika|0|67|40|70|70|78|80
-261478|Tasos Douvikas|78|SNT||Como|Serie A Enilive|Yunanistan|0|77|78|67|76|37|70
-251954|Crysencio Summerville|78|SLO|SĞK/SLK/SĞO|Al Hilal|ROSHN Saudi League|Hollanda|0|89|74|70|82|36|54
-251223|Ricardo Pepi|78|SNT||PSV|Eredivisie|Amerika Birleşik Devletleri|0|71|80|61|73|46|73
-258437|Emanuel Emegha|78|SNT||Chelsea|Premier League|Hollanda|0|88|76|60|69|31|78
-253002|Giacomo Raspadori|78|SNT|MOO/SLK/SLO|Bergamo Calcio|Serie A Enilive|İtalya|0|79|78|72|83|28|61
-228174|Cameron Carter-Vickers|78|STP||Celtic|Scottish Premiership|Amerika Birleşik Devletleri|0|77|33|59|71|77|84
-204838|Raúl Jiménez|78|SNT||Wolves|EFL Championship|Meksika|0|54|79|73|73|46|75
-257504|Bilal El Khannouss|78|MOO|SLO/MO/SLK|VfB Stuttgart|Bundesliga|Fas|0|81|66|76|83|38|56
-239763|Edon Zhegrova|78|SĞO|SĞK|Juventus|Serie A Enilive|Kosova|0|82|67|75|84|34|58
-234826|Toni Martínez|78|SNT||D. Alavés|LALIGA EA SPORTS|İspanya|0|75|80|62|72|31|79
-261987|Antonio Blanco|78|MDO|MO|D. Alavés|LALIGA EA SPORTS|İspanya|0|49|59|74|73|76|68
-176580|Luis Suárez|78|SNT|MOO|Inter Miami CF|MLS|Uruguay|0|51|81|74|76|41|75
-242453|Sepp van den Berg|78|STP||Brentford|Premier League|Hollanda|0|72|38|64|67|79|76
-242000|Konstantinos Mavropanos|78|STP||West Ham|EFL Championship|Yunanistan|0|71|56|54|58|78|79
-71418|Bazoumana Touré|78|SLK|SLO/MOO/MO|Newcastle Utd|Premier League|Fildişi Sahili|0|91|70|71|82|29|52
-225659|Guido Rodríguez|78|MDO|MO|Valencia CF|LALIGA EA SPORTS|Arjantin|0|42|62|71|69|78|73
-234986|Panagiotis Retsos|78|STP||Olympiacos FC|Hellas Liga|Yunanistan|0|73|38|64|64|77|78
-248492|James Hill|78|STP|SĞB|AFC Bournemouth|Premier League|İngiltere|0|71|40|62|67|78|75
-255434|Julio César Enciso|78|MOO|SNT|Ipswich|Premier League|Paraguay|0|78|74|72|83|33|53
-221491|Nico Elvedi|78|STP||Leeds United|Premier League|İsviçre|0|70|39|62|64|79|78
-270579|Wilson Odobert|78|SLO|SLK/SĞO/SĞK|Spurs|Premier League|Fransa|0|86|73|72|80|30|51
-180930|Edin Džeko|78|SNT||FC Schalke 04|Bundesliga|Bosna Hersek|0|47|81|73|76|40|75
-219693|Diego Carlos|78|STP||Fenerbahçe|Trendyol Süper Lig|Brezilya|0|68|46|63|67|79|69
-252162|Ayase Ueda|78|SNT||Feyenoord|Eredivisie|Japonya|0|74|78|62|73|30|73
-226710|Gianluca Scamacca|78|SNT||Bergamo Calcio|Serie A Enilive|İtalya|0|60|80|66|73|38|72
-214092|Aleksey Miranchuk|78|MOO|MO/SĞO/MDO|Atlanta United|MLS|Rusya|0|71|69|77|81|31|60
-220821|Carl Starfelt|78|STP||Celta|LALIGA EA SPORTS|İsveç|0|73|31|58|69|78|80
-269087|Leny Yoro|78|STP||Man Utd|Premier League|Fransa|0|69|41|60|65|79|73
-239890|Ozan Kabak|78|STP||TSG Hoffenheim|Bundesliga|Türkiye|0|68|37|59|66|76|80
-246826|Tsuyoshi Watanabe|78|STP||Feyenoord|Eredivisie|Japonya|0|74|39|53|61|79|78
-269493|Alexsandro|78|STP||LOSC Lille|Ligue 1 McDonald's|Brezilya|0|62|40|63|58|78|81
-262394|Sam Beukema|78|STP||SSC Napoli|Serie A Enilive|Hollanda|0|41|55|64|65|80|77
-243908|Daniel Ballard|78|STP||Sunderland|Premier League|Kuzey İrlanda|0|60|43|58|60|78|82
-192366|Nicolás Otamendi|78|STP||River Plate|LPF|Arjantin|0|35|57|65|61|79|84
-277797|Marcos Leonardo|78|SNT|MOO|Ajax|Eredivisie|Brezilya|0|77|77|60|73|27|66
-277225|Jon Martín|78|STP||Real Sociedad|LALIGA EA SPORTS|İspanya|0|68|31|57|67|78|77
-271384|Dion Drena Beljo|78|SNT||Dinamo Zagreb|Liga Hrvatska|Hırvatistan|0|63|80|55|72|31|76
-270997|Samson Baidoo|78|STP||RC Lens|Ligue 1 McDonald's|Avusturya|0|74|26|54|65|77|79
-197655|Sebastián Coates|78|STP||Nacional|CONMEBOL Libertadores|Uruguay|0|54|49|49|61|82|79
-259524|Aitor Paredes|78|STP||Athletic Club|LALIGA EA SPORTS|İspanya|0|64|42|53|57|79|77
-212204|Brandon Mechele|78|STP||Club Brugge|1A Pro League|Belçika|0|39|40|57|59|81|79
-228805|Raíllo|78|STP||RCD Mallorca|LALIGA HYPERMOTION|İspanya|0|35|37|60|61|80|82
-254121|Charlie Cresswell|78|STP||Stade Rennais FC|Ligue 1 McDonald's|İngiltere|0|56|31|52|59|79|77
-256632|Luis Henrique|77|SĞB|SĞO|Lombardia FC|Serie A Enilive|Brezilya|0|90|74|72|78|70|76
-270964|Jobe Bellingham|77|MO|MDO|Borussia Dortmund|Bundesliga|İngiltere|0|70|69|73|76|80|83
-211093|Callum McGregor|77|MDO|MO|Celtic|Scottish Premiership|İskoçya|0|74|75|75|79|71|77
-232244|Santiago Ascacíbar|77|MDO|MO/SĞO/SĞK|Boca Juniors|LPF|Arjantin|0|81|74|72|75|73|76
-208574|Filip Kostić|77|SLB|SLO|PSV|Eredivisie|Sırbistan|0|80|71|80|76|71|70
-231340|Gonzalo Montiel|77|SĞB|SĞO|River Plate|LPF|Arjantin|0|78|72|71|74|73|80
-242280|Lewis Ferguson|77|MDO|MO|Bologna|Serie A Enilive|İskoçya|0|68|79|74|77|73|76
-266436|Javi Guerra|77|MO|MDO/MOO|Valencia CF|LALIGA EA SPORTS|İspanya|0|74|73|75|76|74|75
-243631|Mahdi Camara|77|MO|MDO/MOO|Stade Rennais FC|Ligue 1 McDonald's|Fransa|0|74|67|73|77|76|78
-226045|Jesús Gallardo|77|SLB|SLO/SLK|Toluca FC|Liga BBVA MX|Meksika|0|83|68|71|76|72|74
-239093|Jonathan Clauss|77|SĞB|SĞO|OGC Nice|Ligue 1 McDonald's|Fransa|0|83|68|75|77|71|69
-224841|Kevin Diks|77|STP|SLB/SĞB/MO|M'gladbach|Bundesliga|Endonezya|0|79|67|70|72|77|78
-257919|Rocco Reitz|77|MO|MDO|RB Leipzig|Bundesliga|Almanya|0|72|70|74|78|77|72
-222464|Sivera|77|KL||D. Alavés|LALIGA EA SPORTS|İspanya|0|77|76|77|80|57|76
-241867|Aitor Ruibal|77|SĞO|SĞB/SLO/SLB|Real Betis|LALIGA EA SPORTS|İspanya|0|80|76|73|75|69|70
-264172|Carmona|77|SĞB|STP/SLB|Sevilla FC|LALIGA EA SPORTS|İspanya|0|85|66|70|71|74|77
-233084|Nahuel Molina|77|SĞB|SĞO|AS Roma|Serie A Enilive|Arjantin|0|80|72|73|74|73|70
-226807|Cristian Roldan|77|MDO|SĞO/MO/SĞK|Sounders FC|MLS|Amerika Birleşik Devletleri|0|76|64|69|73|77|83
-212091|Rodinei|77|SĞO|SĞB/SĞK|Olympiacos FC|Hellas Liga|Brezilya|0|78|66|73|79|70|76
-251217|Jean Lucas|77|MO|MDO|Bahia|Liga do Brasil|Brezilya|0|72|71|74|77|73|75
-205186|Paulo Gazzaniga|77|KL||Girona FC|LALIGA HYPERMOTION|Arjantin|0|77|76|78|78|57|75
-233934|Aaron Ramsdale|77|KL||Southampton|EFL Championship|İngiltere|0|77|76|80|79|54|74
-225782|Ainsley Maitland-Niles|77|SĞB|SĞO/MO/SĞK|OL|Ligue 1 McDonald's|İngiltere|0|79|65|74|76|72|74
-228595|Grischa Prömel|77|MO|MDO|VfB Stuttgart|Bundesliga|Almanya|0|65|75|72|74|75|79
-245253|Leandro Barreiro|77|MO|MDO/MOO|SL Benfica|Liga Portugal|Lüksemburg|0|80|70|69|79|73|69
-236830|Zaydou Youssouf|77|MDO|MO|Al Fateh|ROSHN Saudi League|Komorlar|0|71|65|73|79|70|82
-268896|Hugo Larsson|77|MO|MDO|Frankfurt|Bundesliga|İsveç|0|72|72|71|77|71|76
-229862|Edu Expósito|77|MOO|MO/MDO|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|65|74|80|78|73|69
-253072|Darwin Núñez|77|SNT|SLK/SLO|Al Diriyah|ROSHN Saudi League|Uruguay|0|86|76|72|74|49|82
-220714|Philip Billing|77|MO|MDO|FC Midtjylland|Metropolitan Division|Danimarka|0|63|75|74|74|72|80
-257866|Nicolás Fernández|77|MOO|SNT/SĞO/MO|New York City FC|MLS|Arjantin|0|85|72|74|78|60|69
-227928|Nélson Semedo|77|SĞB|SĞO|Fenerbahçe|Trendyol Süper Lig|Portekiz|0|80|63|71|78|73|73
-205377|Donovan Léon|77|KL||Abha Club|ROSHN Saudi League|Fransa|0|77|76|84|79|47|75
-208364|Clinton Mata|77|STP||OL|Ligue 1 McDonald's|Angola|0|79|61|68|74|77|78
-236477|Alexis Claude-Maurice|77|MOO|SNT|FC Augsburg|Bundesliga|Fransa|0|75|73|73|82|68|66
-233738|Zubeldia|77|STP||Real Sociedad|LALIGA EA SPORTS|İspanya|0|72|63|73|71|77|81
-81947|Luciano Juba|77|SLB|SLO/SLK|Bahia|Liga do Brasil|Brezilya|0|84|70|73|78|70|62
-245637|Georginio Rutter|77|MOO|SNT|Brighton|Premier League|Fransa|0|75|75|75|79|61|71
-257980|Dan Ndoye|77|SLO|SĞO/SLK/SĞK|Nott. Forest|Premier League|İsviçre|0|88|72|70|79|62|65
-272350|Alan Lescano|77|MO|SĞK/MOO/SĞO|Argentinos Jrs.|LPF|Arjantin|0|71|72|74|78|66|75
-235883|Ryan Sessegnon|77|SLB|SLO|Fulham|Premier League|İngiltere|0|78|68|74|78|73|64
-243606|Keane Lewis-Potter|77|SLB|SLO/SĞO/SLK|Brentford|Premier League|İngiltere|0|77|70|74|78|72|64
-277283|Jack Hinshelwood|77|MDO|MOO/SĞB/MO|Brighton|Premier League|İngiltere|0|66|71|76|76|74|72
-72100|Arsène Kouassi|77|SLB|SLO|FC Lorient|Ligue 1 McDonald's|Burkina Faso|0|88|56|73|74|70|74
-259191|Mousa Al Tamari|77|SLO|SĞO/SLK/SĞK|Stade Rennais FC|Ligue 1 McDonald's|Ürdün|0|89|71|68|81|56|70
-264293|Habib Diarra|77|MO|MOO|Sunderland|Premier League|Senegal|0|70|70|75|77|71|71
-263781|Vanderson|77|SĞB|SĞO/MO/SĞK|AS Monaco|Ligue 1 McDonald's|Brezilya|0|78|62|74|77|72|71
-226491|Kieran Tierney|77|SLB|STP/SLO|Celtic|Scottish Premiership|İskoçya|0|76|61|75|75|75|72
-247495|Moncayola|77|MO|MDO/SĞO/MOO|CA Osasuna|LALIGA EA SPORTS|İspanya|0|63|70|76|76|73|76
-254909|Oscar Dorley|77|MDO|MO/SLO|Al Taawoun|ROSHN Saudi League|Liberya|0|76|57|75|79|75|72
-235973|Sebastian Szymański|77|MO|MOO/SĞO/MDO|Stade Rennais FC|Ligue 1 McDonald's|Polonya|0|77|74|79|76|61|66
-260466|İsmail Yüksek|77|MDO|MO|Fenerbahçe|Trendyol Süper Lig|Türkiye|0|74|59|70|75|76|79
-262221|Luciano Valente|77|MO|MOO/MDO|Feyenoord|Eredivisie|Hollanda|0|71|67|78|79|62|75
-220407|Martin Dúbravka|77|KL||Spurs|Premier League|Slovakya|0|77|76|76|77|49|77
-231591|Javi Galán|77|SLB|SLO|Celta|LALIGA EA SPORTS|İspanya|0|77|57|75|77|74|72
-184167|Anthony Moris|77|KL||Al Khaleej|ROSHN Saudi League|Lüksemburg|0|77|74|81|76|47|77
-193314|Aitor Fernández|77|KL||CA Osasuna|LALIGA EA SPORTS|İspanya|0|77|74|68|80|56|76
-211688|Gayà|77|SLB|SLO|Valencia CF|LALIGA EA SPORTS|İspanya|0|76|61|74|75|74|71
-213565|Thomas Lemar|77|MO|MOO/SLO/MDO|Atlético de Madrid|LALIGA EA SPORTS|Fransa|0|72|74|78|79|67|61
-221087|Pau López|77|KL||FC Andorra|LALIGA HYPERMOTION|İspanya|0|76|76|77|77|48|77
-252143|Daniel Bragança|77|MO|MOO/MDO|Sporting CP|Liga Portugal|Portekiz|0|76|71|76|79|66|63
-276471|Altimira|77|MDO|MO|Sporting CP|Liga Portugal|İspanya|0|69|65|71|73|76|77
-244791|Patrik Hrošovský|77|MO|MOO/MDO/STP|Viktoria Plzeň|Česká Liga|Slovakya|0|60|76|76|77|71|71
-253054|Hayden Hackney|77|MO|MDO/MOO|Everton|Premier League|İngiltere|0|67|68|74|77|70|74
-274246|Lewis Miley|77|MO|SĞB/MDO/SĞO|Newcastle Utd|Premier League|İngiltere|0|68|66|76|75|76|69
-210736|Emerson Palmieri|77|SLB|SLO|OM|Ligue 1 McDonald's|İtalya|0|71|63|75|76|74|71
-259075|Yan Couto|77|SĞB|SĞO/SĞK|Como|Serie A Enilive|Brezilya|0|76|62|78|84|71|59
-221342|Maffeo|77|SĞB||Valencia CF|LALIGA EA SPORTS|Arjantin|0|78|58|70|77|74|73
-240734|Matt O'Riley|77|MOO|MO/MDO|Brighton|Premier League|Danimarka|0|61|77|79|76|67|69
-206591|Mitchell Weiser|77|SĞB|SĞO/MO/SĞK|SV Werder Bremen|Bundesliga|Almanya|0|72|63|74|80|72|68
-246928|Iván Martín|77|MO|MDO/MOO|R. Racing Club|LALIGA EA SPORTS|İspanya|0|70|71|78|78|69|63
-220746|Andrija Živković|77|SĞO|SĞK/SLK|PAOK FC|Hellas Liga|Sırbistan|0|80|73|74|80|56|66
-229528|Mykola Matviienko|77|STP|SLB/SĞB|Shakhtar Don.|Ukrayina Liha|Ukrayna|0|77|58|71|69|78|76
-239978|Dennis Man|77|SĞK|SĞO|PSV|Eredivisie|Romanya|0|88|74|71|78|45|72
-73580|Antonín Kinský|77|KL||Spurs|Premier League|Çek Cumhuriyeti|0|77|76|76|78|45|76
-241928|Albert Sambi Lokonga|77|MO|MDO|Hamburger SV|Bundesliga|Belçika|0|67|67|75|77|70|72
-244622|Puado|77|SLK|SNT/MOO/SLO|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|78|77|71|77|51|74
-244973|Marcel Ruiz|77|MO|MOO/MDO|Toluca FC|Liga BBVA MX|Meksika|0|76|66|76|76|66|68
-257784|Erik Lira|77|MDO|MO/STP|CF Cruz Azul|Liga BBVA MX|Meksika|0|79|60|65|70|78|76
-205211|Milan Borjan|77|KL||Al Riyadh|ROSHN Saudi League|Kanada|0|74|77|75|75|46|81
-233959|Sebastián Villa|77|SNT|SLO/SLK/MOO|Boca Juniors|LPF|Kolombiya|0|91|78|74|79|34|72
-232440|Caio Henrique|77|SLB|SLO|Ajax|Eredivisie|Brezilya|0|77|58|77|77|72|66
-258485|Filip Jörgensen|77|KL||Strasbourg|Ligue 1 McDonald's|Danimarka|0|77|76|72|78|47|77
-224251|Robin Zentner|77|KL||1. FSV Mainz 05|Bundesliga|Almanya|0|80|72|59|82|62|72
-246657|Álvaro Valles|77|KL||Real Betis|LALIGA EA SPORTS|İspanya|0|77|76|77|79|41|77
-258466|Leo Román|77|KL||RC Deportivo|LALIGA EA SPORTS|İspanya|0|78|74|73|78|49|75
-262745|Neil El Aynaoui|77|MO|MDO|AS Roma|Serie A Enilive|Fas|0|64|63|76|76|72|75
-246606|Fran García|77|SLB|SLO|Real Betis|LALIGA EA SPORTS|İspanya|0|87|50|69|75|71|74
-246608|Fidalgo|77|MO|MOO/MDO|Real Betis|LALIGA EA SPORTS|Meksika|0|77|67|77|80|60|65
-263617|Beñat Prados|77|MDO|MO/STP|Athletic Club|LALIGA EA SPORTS|İspanya|0|67|62|71|75|76|75
-219797|Roger Martínez|77|SNT|MOO|Al Shabab|ROSHN Saudi League|Kolombiya|0|79|79|68|78|41|81
-215443|Philip Zinckernagel|77|SĞK|SĞO/SLK/SLO|Chicago Fire FC|MLS|Danimarka|0|82|74|75|77|50|67
-222041|Lucas Boyé|77|SNT|MOO|D. Alavés|LALIGA EA SPORTS|Arjantin|0|69|76|67|78|54|81
-259848|Jon Mikel Aramburu|77|SĞB||Real Sociedad|LALIGA EA SPORTS|Venezuela|0|76|55|71|71|77|75
-229153|Levi García|77|SNT|SĞK/SĞO|Panathinaikos|Hellas Liga|Trinidad ve Tobago|0|87|74|70|80|35|79
-255074|Artem Bondarenko|77|MOO|MO/MDO|Al Ahli|ROSHN Saudi League|Ukrayna|0|75|71|76|76|63|64
-270208|Archie Gray|77|MDO|STP/SĞB/MO|Spurs|Premier League|İngiltere|0|68|61|73|75|75|72
-235844|Edson Álvarez|77|MDO|MO/STP|West Ham|EFL Championship|Meksika|0|66|58|68|72|78|82
-206003|Yvon Mvogo|77|KL||FC Lorient|Ligue 1 McDonald's|İsviçre|0|78|77|74|80|42|73
-229984|Ben Chilwell|77|SLB|SLO|Strasbourg|Ligue 1 McDonald's|İngiltere|0|68|60|77|74|76|69
-239364|Philipp Köhn|77|KL||AS Monaco|Ligue 1 McDonald's|İsviçre|0|77|79|69|78|46|75
-222389|Nikita Haikin|77|KL||FK Bodø/Glimt|Eliteserien|Rusya|0|77|72|73|80|48|74
-260815|Arnau Martínez|77|SĞB|SLB/MDO|Girona FC|LALIGA HYPERMOTION|İspanya|0|78|55|72|72|75|72
-225289|Nicolás Fernández|77|SNT||Belgrano|LPF|Arjantin|0|86|76|67|79|40|76
-277809|Kodai Sano|77|MO|MDO|PSV|Eredivisie|Japonya|0|67|62|75|81|70|68
-213296|Nabil Bentaleb|77|MDO|MO|LOSC Lille|Ligue 1 McDonald's|Cezayir|0|50|72|77|79|71|73
-230020|Pierre Lees-Melou|77|MDO|MO|Paris FC|Ligue 1 McDonald's|Fransa|0|56|71|77|76|72|70
-261616|Quentin Merlin|77|SLB|SLO|Stade Rennais FC|Ligue 1 McDonald's|Fransa|0|74|59|75|76|72|66
-240451|Jan-Niklas Beste|77|SĞO|SLO/SĞB/SLB|SC Freiburg|Bundesliga|Almanya|0|76|67|78|78|61|62
-254566|Patrick Wimmer|77|SLO|MOO/SLK/SLB|TSG Hoffenheim|Bundesliga|Avusturya|0|80|69|71|81|49|72
-233092|Joaquín Pereyra|77|MO|SLO/SĞK/MOO|Minnesota United|MLS|Arjantin|0|67|70|77|75|64|69
-212151|Thomas Strakosha|77|KL||AEK Athens|Hellas Liga|Arnavutluk|0|79|76|70|79|43|75
-200110|Marco Bizot|77|KL||Aston Villa|Premier League|Hollanda|0|77|74|71|77|44|78
-255223|Amine Adli|77|SLO|SNT/SLK/MOO|AFC Bournemouth|Premier League|Fas|0|78|75|72|81|46|69
-261659|Senne Lynen|77|MDO|MO/STP|SV Werder Bremen|Bundesliga|Belçika|0|67|62|72|67|75|78
-243792|Iñigo Vicente|77|SLO|MOO/SLK/MO|R. Racing Club|LALIGA EA SPORTS|İspanya|0|79|71|77|77|47|70
-252495|Jakub Kamiński|77|SLO|MOO/SĞO/SLB|SL Benfica|Liga Portugal|Polonya|0|84|70|69|79|57|62
-246688|Saud Abdulhamid|77|SĞB|SĞO/MO/SĞK|RC Lens|Ligue 1 McDonald's|Suudi Arabistan|0|86|50|67|75|71|71
-236636|Anthony Caci|77|SĞB|SĞO/SĞK|1. FSV Mainz 05|Bundesliga|Fransa|0|71|56|72|72|74|75
-238004|Albert Guðmundsson|77|SNT|SLK/MOO/SLO|Fiorentina|Serie A Enilive|İzlanda|0|86|77|71|81|37|68
-243032|Hugo Duro|77|SNT||Valencia CF|LALIGA EA SPORTS|İspanya|0|73|78|69|74|50|76
-258923|Arribas|77|MOO|SĞO/MO/SĞK|UD Almería|LALIGA HYPERMOTION|İspanya|0|84|76|74|79|43|64
-234439|Raphael Veiga|77|MOO|MO|Club América|Liga BBVA MX|Brezilya|0|78|80|76|78|44|64
-211738|Mark Flekken|77|KL||Leverkusen|Bundesliga|Hollanda|0|78|75|81|77|32|76
-246044|Andrés Martín|77|SĞK|SĞO|R. Racing Club|LALIGA EA SPORTS|İspanya|0|84|76|74|77|35|73
-212476|Medrán|77|MO|MDO/MOO|Al Ettifaq|ROSHN Saudi League|İspanya|0|56|71|80|76|63|73
-253306|Manuel Ugarte|77|MDO|MO|Man Utd|Premier League|Uruguay|0|59|64|71|73|76|75
-251170|Lassine Sinayoko|77|SNT|SLK/MOO/SLO|Paris FC|Ligue 1 McDonald's|Mali|0|76|78|68|76|43|77
-235997|Fran Beltrán|77|MO|MDO|Girona FC|LALIGA HYPERMOTION|İspanya|0|55|67|76|76|75|69
-228881|Davide Calabria|77|SĞB|MO|Panathinaikos|Hellas Liga|İtalya|0|77|57|70|73|75|66
-238896|Pepê|77|SĞK|SĞO/SLK/SLO|FC Porto|Liga Portugal|Brezilya|0|86|67|70|82|52|61
-245209|Michal Sadílek|77|MDO|MO|Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|58|61|75|72|73|79
-206467|Alassane Pléa|77|SNT|MOO/SLK/SLO|PSV|Eredivisie|Fransa|0|73|78|80|79|38|69
-275048|Chemsdine Talbi|77|SĞO|SLO/SĞK/SLK|Sunderland|Premier League|Fas|0|88|72|71|80|51|55
-186345|Kieran Trippier|77|SĞB|SĞO|Wolves|EFL Championship|İngiltere|0|54|63|82|74|78|66
-262071|Nathan Ngoy|77|STP||LOSC Lille|Ligue 1 McDonald's|Belçika|0|79|49|63|71|77|78
-246871|Enzo Barrenechea|77|MDO|MO|SL Benfica|Liga Portugal|Arjantin|0|57|69|72|74|72|73
-245354|José Paradela|77|MOO|SĞK/SĞO/MO|CF Cruz Azul|Liga BBVA MX|Arjantin|0|73|67|78|77|59|63
-226671|Federico Fattori|77|MDO|MO|Talleres|LPF|Arjantin|0|64|54|69|71|73|86
-199189|Ross Barkley|77|MO|MOO/MDO|Aston Villa|Premier League|İngiltere|0|53|77|78|77|65|66
-244380|Vitaliy Mykolenko|77|SLB|SLO|Everton|Premier League|Ukrayna|0|73|55|70|71|75|72
-231512|Lloyd Kelly|77|STP||Juventus|Serie A Enilive|İngiltere|0|76|48|67|70|77|78
-228941|André Silva|77|SNT||FC Porto|Liga Portugal|Portekiz|0|71|77|70|77|46|75
-205855|Marko Livaja|77|SNT|MOO|Hajduk Split|Liga Hrvatska|Hırvatistan|0|63|78|76|76|43|80
-254789|Sven Mijnans|77|MOO|MO/MDO|PSV|Eredivisie|Hollanda|0|52|71|77|77|65|73
-271574|Rico Lewis|77|SĞB|SLB/MO/MDO|Manchester City|Premier League|İngiltere|0|75|55|74|79|74|58
-256564|Tim Lemperle|77|SNT|SĞK/SĞO|TSG Hoffenheim|Bundesliga|Almanya|0|81|75|67|76|40|76
-224415|Luis Rioja|77|SĞO|SLO/SĞK/SLK|Valencia CF|LALIGA EA SPORTS|İspanya|0|81|73|74|76|53|58
-235662|Abdul Mumin|77|STP||Girona FC|LALIGA HYPERMOTION|Gana|0|76|56|61|69|77|76
-258575|Emmanuel Agbadou|77|STP||Beşiktaş|Trendyol Süper Lig|Fildişi Sahili|0|80|50|63|65|76|81
-252259|Enzo Millot|77|MOO|MO/MDO|Al Diriyah|ROSHN Saudi League|Fransa|0|74|69|75|81|61|55
-242948|Matěj Kovář|77|KL||PSV|Eredivisie|Çek Cumhuriyeti|0|76|76|78|77|30|77
-75320|Ismaëlo Ganiou|77|STP||RC Lens|Ligue 1 McDonald's|Fransa|0|73|56|61|67|77|80
-225439|Rolando Mandragora|77|MO|MDO|Fiorentina|Serie A Enilive|İtalya|0|46|74|75|74|76|69
-228336|Florian Grillitsch|77|MO|STP/MDO|Frosinone|Serie A Enilive|Avusturya|0|59|61|75|74|73|72
-279173|Franco Mastantuono|77|SĞO|SĞK/MOO|Fiorentina|Serie A Enilive|Arjantin|0|74|71|75|79|50|65
-244797|Petar Musa|77|SNT|MOO|FC Dallas|MLS|Hırvatistan|0|82|76|63|71|41|81
-264325|Martín Satriano|77|SNT|SLK/SLO|Getafe CF|LALIGA EA SPORTS|Uruguay|0|74|76|66|74|45|79
-250961|Joshua Zirkzee|77|SNT||Man Utd|Premier League|Hollanda|0|67|76|73|80|42|75
-223671|Stefan Posch|77|STP|SĞB/SĞO|1. FSV Mainz 05|Bundesliga|Avusturya|0|70|55|68|67|79|74
-267861|Santiago Castro|77|SNT||AS Roma|Serie A Enilive|Arjantin|0|78|77|64|77|43|74
-211348|Stole Dimitrievski|77|KL||Valencia CF|LALIGA EA SPORTS|Kuzey Makedonya|0|76|76|73|76|36|76
-73325|Raúl Rangel|77|KL||Club Guadalajara|Liga BBVA MX|Meksika|0|75|74|75|79|32|78
-244728|Sem Steijn|77|MOO|MO/MDO|Feyenoord|Eredivisie|Hollanda|0|67|82|74|76|43|70
-242530|Noah Okafor|77|SLK|SNT/SLO/MOO|Leeds United|Premier League|İsviçre|0|88|76|70|78|32|68
-273651|Jarell Quansah|77|STP|SĞB|Leverkusen|Bundesliga|İngiltere|0|80|48|62|69|77|76
-240716|Mathías Olivera|77|SLB|STP/SLO|SSC Napoli|Serie A Enilive|Uruguay|0|73|51|69|72|77|70
-220621|Saïd Benrahma|77|SLO|SLK/MOO/MO|Neom|ROSHN Saudi League|Cezayir|0|77|76|74|80|42|63
-224258|Kristoffer Ajer|77|STP|SĞB/SLB|Brentford|Premier League|Norveç|0|67|56|65|68|76|79
-223597|Ruben Aguilar|77|SĞB|SĞO|RC Lens|Ligue 1 McDonald's|Fransa|0|64|53|70|74|75|75
-257075|Paul Nebel|77|MOO|MO|1. FSV Mainz 05|Bundesliga|Almanya|0|75|74|72|81|49|60
-226093|Ché Adams|77|SNT||Torino|Serie A Enilive|İskoçya|0|79|80|64|79|43|66
-237679|Randal Kolo Muani|77|SNT|SĞO/MOO/SĞK|Juventus|Serie A Enilive|Fransa|0|88|77|68|77|38|63
-229906|Leon Bailey|77|SĞO|SĞK|Aston Villa|Premier League|Jamaika|0|86|73|73|82|38|58
-236786|Martin Terrier|77|MOO|SLO/SNT/SLK|Leverkusen|Bundesliga|Fransa|0|73|77|75|78|36|71
-73456|Štěpán Chaloupek|77|STP||Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|74|52|59|69|76|80
-233260|Alexis Vega|77|SLK|SNT/SLO/MOO|Toluca FC|Liga BBVA MX|Meksika|0|76|77|75|78|32|72
-240273|Emile Smith Rowe|77|MOO|SLO/MO/SLK|Fulham|Premier League|İngiltere|0|67|73|76|80|53|60
-240744|Martín Ojeda|77|MOO|SNT/SLO/MO|Orlando City|MLS|Arjantin|0|83|75|76|76|34|65
-240953|Nahuel Tenaglia|77|STP|SĞB|D. Alavés|LALIGA EA SPORTS|Arjantin|0|69|44|65|74|78|79
-216860|Václav Černý|77|SĞO|MOO/MO/SĞK|Beşiktaş|Trendyol Süper Lig|Çek Cumhuriyeti|0|85|72|71|77|39|65
-241727|Predrag Rajković|77|KL||Al Ittihad|ROSHN Saudi League|Sırbistan|0|77|75|72|79|29|77
-278661|Yarek|77|STP|SLB|PSV|Eredivisie|İspanya|0|70|52|65|68|77|76
-258936|Lukáš Horníček|77|KL||Newcastle Utd|Premier League|Çek Cumhuriyeti|0|76|76|74|78|28|76
-228151|Josh Cullen|77|MDO|MO|Burnley|EFL Championship|İrlanda Cumhuriyeti|0|53|63|75|74|74|69
-226627|Takumi Minamino|77|SLO|MOO/SLK/SNT|AS Monaco|Ligue 1 McDonald's|Japonya|0|75|73|75|81|40|64
-255185|Yuito Suzuki|77|MOO|SNT|SC Freiburg|Bundesliga|Japonya|0|85|68|71|79|48|57
-250858|Pathé Ciss|77|MDO|MO/STP|Rayo Vallecano|LALIGA EA SPORTS|Senegal|0|63|57|64|65|76|83
-238186|Marcin Bułka|77|KL||Neom|ROSHN Saudi League|Polonya|0|78|76|71|77|27|79
-244391|Fashion Sakala|77|SLO|SLK/SNT/MOO|Al Fayha|ROSHN Saudi League|Zambiya|0|90|77|65|77|32|67
-221610|Dénes Dibusz|77|KL||Ferencvárosi TC|Magyar Liga|Macaristan|0|78|75|74|80|27|74
-244238|Jaka Bijol|77|STP||Leeds United|Premier League|Slovenya|0|63|59|64|62|78|81
-272612|Brajan Gruda|77|MOO|SĞO/MO/SĞK|RB Leipzig|Bundesliga|Almanya|0|83|72|74|82|32|64
-262956|Nikola Vasilj|77|KL||Al Diriyah|ROSHN Saudi League|Bosna Hersek|0|78|73|65|81|34|76
-208004|Joël Veltman|77|SĞB|SĞO|West Ham|EFL Championship|Hollanda|0|63|50|68|71|79|75
-192318|Mario Götze|77|MO|MOO/SĞO/SĞK|Frankfurt|Bundesliga|Almanya|0|52|73|82|82|53|64
-237595|Marco Friedl|77|STP|SLB|SV Werder Bremen|Bundesliga|Avusturya|0|73|44|64|69|79|77
-237248|Germán Berterame|77|SNT|SĞK/SLK|Inter Miami CF|MLS|Meksika|0|76|77|69|76|34|73
-243558|Óscar Valentín|77|MDO|MO|Rayo Vallecano|LALIGA EA SPORTS|İspanya|0|64|53|68|68|76|76
-268438|Alejandro Garnacho|77|SLO|SLK|Aston Villa|Premier League|Arjantin|0|86|77|72|79|37|53
-270086|António Silva|77|STP||AFC Bournemouth|Premier League|Portekiz|0|77|37|64|69|77|80
-211022|Rubén García|77|SĞO|SĞK|CA Osasuna|LALIGA EA SPORTS|İspanya|0|73|75|79|77|47|53
-264238|Diego López|77|SLK|SĞO/SNT/SLO|Valencia CF|LALIGA EA SPORTS|İspanya|0|83|74|72|76|37|62
-252937|Yann Gboho|77|SLK|MOO/SLO/SNT|Toulouse FC|Ligue 1 McDonald's|Fransa|0|79|70|71|82|36|65
-274209|Carlos Álvarez|77|SĞO|MOO/SĞK/MO|Levante UD|LALIGA EA SPORTS|İspanya|0|76|73|75|81|40|58
-219733|Ludovic Ajorque|77|SNT||Stade Brestois|Ligue 1 McDonald's|Fransa|0|64|76|62|68|46|85
-268428|Mio Backhaus|77|KL||SC Freiburg|Bundesliga|Almanya|0|78|71|71|82|23|76
-190460|Christian Eriksen|77|MOO|MDO/MO|VfL Wolfsburg|Bundesliga 2|Danimarka|0|60|74|82|76|53|56
-70967|Carlos Espí|77|SNT||Real Madrid|LALIGA EA SPORTS|İspanya|0|77|77|60|69|38|80
-232432|Luka Jović|77|SNT||AEK Athens|Hellas Liga|Sırbistan|0|73|78|68|76|33|73
-241788|Mehdi Taremi|77|SNT||Olympiacos FC|Hellas Liga|İran|0|70|77|72|75|39|67
-226229|Thilo Kehrer|77|STP||AS Monaco|Ligue 1 McDonald's|Almanya|0|69|44|65|65|79|77
-76416|Christian Kofane|77|SNT||Leverkusen|Bundesliga|Kamerun|0|81|76|62|73|33|74
-277565|Albion Rrahmani|77|SNT||Venezia|Serie A Enilive|Kosova|0|74|78|65|74|34|74
-271541|Vladyslav Vanat|77|SNT||Girona FC|LALIGA HYPERMOTION|Ukrayna|0|78|77|64|75|34|71
-70726|Anis Hadj Moussa|77|SĞK|SĞO|Feyenoord|Eredivisie|Cezayir|0|79|74|69|84|31|61
-199422|Jordy Clasie|77|MDO|MO|AZ|Eredivisie|Hollanda|0|43|63|79|75|70|67
-223689|Wout Weghorst|77|SNT||FC Twente|Eredivisie|Hollanda|0|54|78|61|62|57|85
-259031|Liam Delap|77|SNT||Chelsea|Premier League|İngiltere|0|76|77|60|75|30|79
-239367|Robin Hack|77|SLO|SNT/SLK/MOO|M'gladbach|Bundesliga|Almanya|0|77|76|71|80|33|60
-216816|Giovanni Simeone|77|SNT||Torino|Serie A Enilive|Arjantin|0|67|80|63|74|41|72
-238756|Jørgen Strand Larsen|77|SNT||Crystal Palace|Premier League|Norveç|0|73|79|62|70|32|80
-217940|Dakonam Djené|77|STP|SĞB/MDO/MO|Getafe CF|LALIGA EA SPORTS|Togo|0|64|43|67|68|77|77
-253242|Adrián Martínez|77|SNT||Racing Club|LPF|Arjantin|0|61|78|59|72|42|84
-257368|Lorenzo Pirola|77|STP|SLB|Olympiacos FC|Hellas Liga|İtalya|0|69|45|61|67|77|76
-77033|William Gomes|77|SĞK|SLK/SĞO/SLO|FC Porto|Liga Portugal|Brezilya|0|84|73|73|79|30|56
-253061|Brian Rodríguez|77|SLK|SNT/SLO/MOO|Club América|Liga BBVA MX|Uruguay|0|85|71|71|79|33|56
-79402|Igor Jesus|77|SNT||Nott. Forest|Premier League|Brezilya|0|68|77|65|72|36|76
-222104|Tosin Adarabioyo|77|STP||Chelsea|Premier League|İngiltere|0|67|46|63|63|77|78
-246174|Harvey Elliott|77|MOO|MO/SĞK|Liverpool|Premier League|İngiltere|0|72|71|76|81|50|44
-266032|Jamie Gittens|77|SLO|SLK|Chelsea|Premier League|İngiltere|0|92|72|66|82|27|55
-191202|Nemanja Matić|77|MDO|MO|Sassuolo|Serie A Enilive|Sırbistan|0|30|66|74|72|76|76
-277327|Francesco Pio Esposito|77|SNT||Lombardia FC|Serie A Enilive|İtalya|0|59|78|71|73|38|75
-212382|Paul Onuachu|77|SNT||Trabzonspor|Trendyol Süper Lig|Nijerya|0|59|78|61|67|45|84
-231352|Tammy Abraham|77|SNT||Aston Villa|Premier League|İngiltere|0|72|76|65|72|36|72
-234569|Florentino|77|MDO|MO|Ipswich|Premier League|Portekiz|0|48|53|68|72|78|74
-202335|Eric Dier|77|STP||AS Monaco|Ligue 1 McDonald's|İngiltere|0|46|62|66|62|77|80
-256420|Malick Fofana|77|SLO|SLK|OL|Ligue 1 McDonald's|Belçika|0|85|69|70|83|40|46
-216218|Lawrence Shankland|77|SNT|MOO|Rangers|Scottish Premiership|İskoçya|0|63|78|69|75|28|80
-162347|João Moutinho|77|MO|MDO|SC Braga|Liga Portugal|Portekiz|0|36|67|80|75|70|65
-253004|Ansu Fati|77|SLO|MOO/SLK/SNT|AS Monaco|Ligue 1 McDonald's|İspanya|0|81|75|73|80|30|53
-264492|Yeremay|77|SLO|SNT/MOO/SLK|RC Deportivo|LALIGA EA SPORTS|İspanya|0|86|74|73|80|22|55
-206516|Will Hughes|77|MDO|MO|Crystal Palace|Premier League|İngiltere|0|36|62|76|75|73|67
-229266|Joe Rodon|77|STP||Leeds United|Premier League|Galler|0|76|40|58|59|77|79
-221660|Victor Lindelöf|77|STP||Aston Villa|Premier League|İsveç|0|50|51|71|68|77|71
-251892|Beto|77|SNT||Everton|Premier League|Gine-Bissau|0|74|77|60|69|25|83
-257090|Ismaël Doukouré|77|STP|MDO/MO|Strasbourg|Ligue 1 McDonald's|Fransa|0|62|42|63|66|77|77
-255106|Loïc Badé|77|STP||Leverkusen|Bundesliga|Fransa|0|61|45|57|67|77|78
-220440|Clément Lenglet|77|STP||SL Benfica|Liga Portugal|Fransa|0|53|45|69|66|77|75
-228687|Kasper Dolberg|77|SNT||Ajax|Eredivisie|Danimarka|0|68|78|66|75|30|67
-274288|Oscar Gloukh|77|MOO|SLK/MO/SLO|Ajax|Eredivisie|İsrail|0|72|74|73|82|34|49
-178509|Olivier Giroud|77|SNT||LOSC Lille|Ligue 1 McDonald's|Fransa|0|47|78|70|72|41|76
-259750|Igor Matanović|77|SNT||SC Freiburg|Bundesliga|Hırvatistan|0|67|74|56|68|35|84
-260404|Zaid Romero|77|STP|SLB|Getafe CF|LALIGA EA SPORTS|Arjantin|0|74|30|53|62|77|87
-236510|Barnabás Varga|77|SNT||AEK Athens|Hellas Liga|Macaristan|0|71|75|59|72|32|74
-212419|Tyrone Mings|77|STP||Aston Villa|Premier League|İngiltere|0|57|44|67|61|76|77
-257118|Ilan Kebbal|77|SĞO|SĞK/MOO/MO|Paris FC|Ligue 1 McDonald's|Cezayir|0|76|73|74|82|24|53
-271916|Bryan Zaragoza|77|SLO|SLK/MOO/MO|FC Bayern München|Bundesliga|İspanya|0|82|72|72|82|30|44
-258432|Chrislain Matsima|77|STP||FC Augsburg|Bundesliga|Fransa|0|80|34|52|58|79|78
-78063|Lennart Karl|77|SĞO|MOO/SĞK/MO|FC Bayern München|Bundesliga|Almanya|0|73|73|73|84|34|43
-278903|Jérémy Jacquet|77|STP||Liverpool|Premier League|Fransa|0|64|38|61|62|77|77
-221284|Jonathan Gradit|77|STP||RC Lens|Ligue 1 McDonald's|Fransa|0|64|29|63|69|77|77
-265576|Leopold Querfeld|77|STP||Union Berlin|Bundesliga|Avusturya|0|57|50|58|57|78|78
-72997|Rodrigo Mora|77|MOO|MO/SLK/SNT|AS Roma|Serie A Enilive|Portekiz|0|76|66|75|80|40|41
-219585|Martin Valjent|77|STP||RCD Mallorca|LALIGA HYPERMOTION|Slovakya|0|58|36|59|64|78|83
-199915|Lewis Dunk|77|STP||Brighton|Premier League|İngiltere|0|36|52|66|64|78|79
-273752|Wouter Goes|77|STP||AZ|Eredivisie|Hollanda|0|60|31|58|67|77|81
-275507|Mamadou Sarr|77|STP||Chelsea|Premier League|Senegal|0|68|38|58|57|78|75
-229942|Axel Disasi|77|STP|SĞB|Chelsea|Premier League|Fransa|0|52|48|60|58|77|78
-245810|Willer Ditta|77|STP||CF Cruz Azul|Liga BBVA MX|Kolombiya|0|65|32|51|61|76|84
-243976|Catena|77|STP||CA Osasuna|LALIGA EA SPORTS|İspanya|0|58|39|61|54|77|78
-228732|Harold Moukoudi|77|STP|MDO/MO|AEK Athens|Hellas Liga|Kamerun|0|50|35|57|61|77|87
-224334|Marcos Acuña|76|SLB|SLO|River Plate|LPF|Arjantin|0|72|71|77|80|69|85
-229752|Djibril Sow|76|MO|MDO|Genoa|Serie A Enilive|İsviçre|0|76|73|73|75|74|78
-260521|Jordan Bos|76|SLB|SLK/SLO|Feyenoord|Eredivisie|Avustralya|0|90|65|68|75|69|80
-256688|Puertas|76|MOO|MO/SĞO/MDO|Al Qadsiah|ROSHN Saudi League|İspanya|0|71|75|77|78|69|77
-212138|Przemysław Frankowski|76|SĞB|SĞO|Stade Rennais FC|Ligue 1 McDonald's|Polonya|0|87|70|74|75|69|71
-246800|Tajon Buchanan|76|SĞO|SĞK|Villarreal CF|LALIGA EA SPORTS|Kanada|0|90|70|68|77|67|73
-253409|Gift Links|76|SLO|SĞO/SLB/SLK|AGF|Metropolitan Division|Güney Afrika|0|94|64|72|74|68|71
-257345|Amar Dedić|76|SĞB||Newcastle Utd|Premier League|Bosna Hersek|0|83|62|72|80|68|78
-258775|Luka Sučić|76|MO|MOO/SNT|Real Sociedad|LALIGA EA SPORTS|Hırvatistan|0|77|74|75|77|68|72
-216320|Seko Fofana|76|MO|MDO|Stade Rennais FC|Ligue 1 McDonald's|Fildişi Sahili|0|68|76|73|75|71|79
-276602|Assan Ouédraogo|76|MO|MOO/MDO|RB Leipzig|Bundesliga|Almanya|0|82|72|76|82|59|71
-251530|Nuno Tavares|76|SLB|SLO|Latium|Serie A Enilive|Portekiz|0|83|67|72|79|68|72
-214026|Johan Mojica|76|SLB|SLO|Getafe CF|LALIGA EA SPORTS|Kolombiya|0|86|65|74|74|70|72
-271057|Gustavo Sá|76|MOO|MO/MDO|Olympiacos FC|Hellas Liga|Portekiz|0|75|70|75|75|70|76
-205632|Lucas Ocampos|76|SLK|SNT/SLO/MOO|Monterrey|Liga BBVA MX|Arjantin|0|75|76|75|77|57|81
-255878|Gastón Martirena|76|SĞO|SĞB|Racing Club|LPF|Uruguay|0|90|73|71|72|70|65
-264174|Juanlu Sánchez|76|SĞB|SĞO/SĞK|AFC Bournemouth|Premier League|İspanya|0|80|68|73|75|71|73
-268534|Andy Diouf|76|MO|MOO|Lombardia FC|Serie A Enilive|Fransa|0|77|71|72|78|67|75
-239028|Aboubakary Koita|76|SLO|SĞO/SNT/SLK|AEK Athens|Hellas Liga|Moritanya|0|85|77|70|80|58|70
-237329|Joe Willock|76|MO|MOO|Newcastle Utd|Premier League|İngiltere|0|75|72|74|78|72|68
-263041|Alexander Prass|76|SLB|SLO/MO/SLK|TSG Hoffenheim|Bundesliga|Avusturya|0|75|67|74|76|71|76
-272783|Arthur Atta|76|MO|MOO|Fiorentina|Serie A Enilive|Fransa|0|78|70|73|78|64|76
-271145|Abel Bretones|76|SLB|SLO/SLK|CA Osasuna|LALIGA EA SPORTS|İspanya|0|77|68|71|71|72|80
-228708|Lucas Martínez Quarta|76|STP||River Plate|LPF|Arjantin|0|74|67|70|70|75|83
-212462|Alex Telles|76|SLB|SLO|Botafogo|CONMEBOL Sudamericana|Brezilya|0|73|73|78|75|72|68
-257186|Ardon Jashari|76|MDO|MO|Milano FC|Serie A Enilive|İsviçre|0|75|67|75|73|72|76
-243627|Yacine Adli|76|MO|MOO/MDO|Al Shabab|ROSHN Saudi League|Fransa|0|72|69|77|75|70|75
-228302|Pedraza|76|SLB|SLO|Latium|Serie A Enilive|İspanya|0|77|71|72|73|73|71
-240471|Fernando Gorriarán|76|MDO|MO|Club Tigres|Liga BBVA MX|Uruguay|0|74|69|74|76|73|71
-223097|Franco Cristaldo|76|MOO|MO/SLO/MDO|Talleres|LPF|Arjantin|0|78|72|73|76|65|73
-188377|Kyle Walker|76|SĞB||Burnley|EFL Championship|İngiltere|0|81|63|72|71|73|76
-242534|Cristian Cásseres Jr|76|MDO|MO|Toulouse FC|Ligue 1 McDonald's|Venezuela|0|77|64|69|73|76|77
-270670|Farès Chaïbi|76|MOO|MO/SLO/MDO|Frankfurt|Bundesliga|Cezayir|0|70|68|79|77|70|72
-252008|Israel Reyes|76|SĞB|STP/MDO|Club América|Liga BBVA MX|Meksika|0|82|65|66|70|76|77
-262240|Tomás Galván|76|MOO|SLO/MO/SLK|River Plate|LPF|Arjantin|0|85|68|73|77|64|69
-228946|Mattias Svanberg|76|MO|MDO|VfL Wolfsburg|Bundesliga 2|İsveç|0|75|70|74|76|66|73
-72426|Javi Rueda|76|SĞB|SĞO/SĞK|Celta|LALIGA EA SPORTS|İspanya|0|88|64|71|74|70|67
-230786|Pepelu|76|MO|MDO/STP|Valencia CF|LALIGA EA SPORTS|İspanya|0|64|70|77|74|73|76
-255981|Zion Suzuki|76|KL||Aston Villa|Premier League|Japonya|0|76|75|76|76|56|74
-263339|Carl Rushworth|76|KL||Coventry City|Premier League|İngiltere|0|76|75|75|77|55|75
-239613|Matteo Pessina|76|MO|MDO|Monza|Serie A Enilive|İtalya|0|67|70|74|75|73|74
-247888|Sebastiano Esposito|76|SNT|MOO|Cagliari|Serie A Enilive|İtalya|0|78|78|78|77|50|72
-260823|Nicolò Fagioli|76|MDO|MO|Fiorentina|Serie A Enilive|İtalya|0|78|65|79|80|71|60
-222390|Unai López|76|MO|MDO|Rayo Vallecano|LALIGA EA SPORTS|İspanya|0|67|72|77|77|70|70
-235813|Răzvan Marin|76|MO|MDO|AEK Athens|Hellas Liga|Romanya|0|65|74|78|75|67|74
-272829|Ângelo|76|MO|SLO/SĞO/MDO|Al Nassr|ROSHN Saudi League|Brezilya|0|85|66|74|82|63|63
-257185|Lautaro Blanco|76|SLB|SLO|Boca Juniors|LPF|Arjantin|0|86|54|74|73|69|77
-266844|Leandro Lozano|76|SĞB|SĞO|Boca Juniors|LPF|Uruguay|0|84|58|70|69|72|80
-242818|Finn Dahmen|76|KL||FC Augsburg|Bundesliga|Almanya|0|76|70|80|79|52|75
-198009|Mattia Perin|76|KL||Juventus|Serie A Enilive|İtalya|0|75|76|71|76|57|77
-251615|Francisco Moura|76|SLB|SLO|FC Porto|Liga Portugal|Portekiz|0|74|63|75|75|71|74
-252929|Borja Sainz|76|SLK|SLO|FC Porto|Liga Portugal|İspanya|0|82|76|73|76|55|70
-269420|Leonardo Lelo|76|SLO|SLB|SC Braga|Liga Portugal|Portekiz|0|81|59|73|75|71|73
-232905|Junya Ito|76|SĞO|SĞK/SLK/SLO|KRC Genk|1A Pro League|Japonya|0|86|69|72|76|58|70
-251988|Andrea Colpani|76|MOO|MO|Monza|Serie A Enilive|İtalya|0|76|75|75|76|66|63
-246683|Lucien Agoumé|76|MDO|MO/MOO|Sevilla FC|LALIGA EA SPORTS|Fransa|0|71|62|71|74|74|79
-254860|Valera|76|SLO|SLB/SĞO/SLK|Elche CF|LALIGA EA SPORTS|İspanya|0|88|67|72|76|66|62
-213991|Jefferson Lerma|76|MDO|MO/STP|Crystal Palace|Premier League|Kolombiya|0|66|70|69|73|76|76
-255205|Sebastian Berhalter|76|MDO|MO|Middlesbrough|EFL Championship|Amerika Birleşik Devletleri|0|71|65|77|70|69|78
-243312|Pablo Martínez|76|MO|SLO/MDO/MOO|Málaga CF|LALIGA EA SPORTS|İspanya|0|69|72|76|76|65|72
-217036|Álex Moreno|76|SLB||Girona FC|LALIGA HYPERMOTION|İspanya|0|78|63|73|75|73|68
-242162|Håkon Evjen|76|SĞO|MO/SĞK/MDO|FK Bodø/Glimt|Eliteserien|Norveç|0|87|66|71|76|63|66
-235389|Carlos Rodríguez|76|MO|MDO/MOO|CF Cruz Azul|Liga BBVA MX|Meksika|0|77|67|73|78|65|69
-261222|Pedro Vite|76|MO|MDO/MOO|Pumas|Liga BBVA MX|Ekvador|0|80|61|73|75|73|67
-236764|Ao Tanaka|76|MO|MDO|Leeds United|Premier League|Japonya|0|67|70|74|77|72|68
-235432|Marshall Munetsi|76|MO|MDO/MOO|Wolves|EFL Championship|Zimbabwe|0|65|71|70|70|74|78
-225126|Ellyes Skhiri|76|MDO|MO|1. FC Köln|Bundesliga|Tunus|0|62|72|71|74|75|74
-254142|Joe Bell|76|MDO|MO|Viking FK|Eliteserien|Yeni Zelanda|0|68|65|73|70|71|81
-222418|Nahuel Losada|76|KL||Lanús|LPF|Arjantin|0|77|74|72|76|53|76
-263815|Abner Vinícius|76|SLB|SLO/MO|OL|Ligue 1 McDonald's|Brezilya|0|80|60|73|74|71|69
-240915|Juan Miranda|76|SLB|SLO|Bologna|Serie A Enilive|İspanya|0|78|62|74|71|72|70
-242725|Kristian Thorstvedt|76|MO|MDO|Sassuolo|Serie A Enilive|Norveç|0|57|72|74|73|68|83
-232223|Kostas Tsimikas|76|SLB|SLO|Liverpool|Premier League|Yunanistan|0|78|56|73|73|74|72
-235633|Yehvann Diouf|76|KL||OGC Nice|Ligue 1 McDonald's|Senegal|0|79|73|74|78|50|72
-257540|Ansgar Knauff|76|SLO|MOO/SĞO/SLK|Frankfurt|Bundesliga|Almanya|0|89|71|69|76|57|64
-219985|Matías Vecino|76|MO|MDO/MOO|Celta|LALIGA EA SPORTS|Uruguay|0|53|73|74|76|77|73
-258937|Aimar Oroz|76|MOO|MO/SLO/SLK|CA Osasuna|LALIGA EA SPORTS|İspanya|0|67|73|76|78|65|67
-262510|Turrientes|76|MDO|MO|Real Sociedad|LALIGA EA SPORTS|İspanya|0|65|67|74|76|73|71
-204549|Davy Roef|76|KL||KAA Gent|1A Pro League|Belçika|0|76|73|73|75|51|77
-239373|Zian Flemming|76|SNT||Burnley|EFL Championship|Hollanda|0|66|79|71|72|55|82
-234678|Joakim Mæhle|76|SLB|SĞB/SLO/MO|VfL Wolfsburg|Bundesliga 2|Danimarka|0|80|56|69|73|72|75
-252794|Adrián Bernabé|76|MO|MOO|Parma|Serie A Enilive|İspanya|0|74|70|75|79|70|57
-244261|Lovro Majer|76|MOO|MO/SĞO/SĞK|AEK Athens|Hellas Liga|Hırvatistan|0|70|71|77|78|60|69
-251116|Tomáš Holeš|76|STP|MDO|Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|74|58|69|69|75|80
-243015|Luis Romo|76|MDO|MO/STP|Club Guadalajara|Liga BBVA MX|Meksika|0|68|66|71|67|71|82
-200059|Colin Coosemans|76|KL||RSC Anderlecht|1A Pro League|Belçika|0|77|74|74|79|44|76
-271266|Givairo Read|76|SĞB|SĞO|Feyenoord|Eredivisie|Hollanda|0|79|56|70|73|71|75
-237936|Aron Dønnum|76|SĞO|SLO/SĞK/SLK|Toulouse FC|Ligue 1 McDonald's|Norveç|0|81|68|72|77|52|74
-241390|Eljif Elmas|76|MOO|MO|Bergamo Calcio|Serie A Enilive|Kuzey Makedonya|0|68|70|73|79|65|69
-220414|Diego Rico|76|SLB|STP|CA Osasuna|LALIGA EA SPORTS|İspanya|0|69|57|76|71|75|76
-262311|Bart van Rooij|76|SĞB|MO|FC Twente|Eredivisie|Hollanda|0|87|51|68|71|69|77
-231102|Ludovic Blas|76|SĞO|MOO/SĞK/MO|Stade Rennais FC|Ligue 1 McDonald's|Fransa|0|70|77|76|79|58|63
-254548|Melvin Bard|76|SLB|SLO/STP/MDO|OGC Nice|Ligue 1 McDonald's|Fransa|0|83|52|68|73|72|75
-210324|Jonas Hofmann|76|MOO|MO|Leverkusen|Bundesliga|Almanya|0|61|75|77|78|64|68
-221125|Sebastián Driussi|76|SNT|MOO|River Plate|LPF|Arjantin|0|82|74|72|78|45|72
-247361|Brenden Aaronson|76|SĞK|MOO/SĞO/MO|Leeds United|Premier League|Amerika Birleşik Devletleri|0|78|71|74|77|60|62
-242914|Keito Nakamura|76|SLO|SLK/SNT/MOO|Stade de Reims|Ligue 2 BKT|Japonya|0|85|74|70|77|41|75
-258168|Jayden Oosterwolde|76|STP|SLB|Fenerbahçe|Trendyol Süper Lig|Hollanda|0|88|42|64|72|75|81
-253385|Federico Viñas|76|SNT|SĞO/SLO/SĞK|Toluca FC|Liga BBVA MX|Uruguay|0|77|73|64|76|47|85
-178562|Éver Banega|76|MO|MDO/MOO/STP|Defensa|LPF|Arjantin|0|52|72|79|77|70|72
-244591|Jayden Bogle|76|SĞB|SĞO|Leeds United|Premier League|İngiltere|0|77|56|70|75|71|72
-201455|Geoffrey Kondogbia|76|MDO|STP/MO|OM|Ligue 1 McDonald's|Central African Republic|0|58|66|70|70|77|80
-272894|Kévin Danois|76|MO|MDO|AJ Auxerre|Ligue 1 McDonald's|Fransa|0|71|63|74|76|69|68
-223686|Timon Wellenreuther|76|KL||VfL Wolfsburg|Bundesliga 2|Almanya|0|77|74|69|76|52|73
-238067|Nicolò Zaniolo|76|SNT|MOO|Udinese|Serie A Enilive|İtalya|0|74|77|73|75|47|75
-242633|Morten Frendrup|76|MDO|MO|Genoa|Serie A Enilive|Danimarka|0|76|61|66|75|74|69
-263227|Williot Swedberg|76|SLK|MO/MOO/SLO|Celta|LALIGA EA SPORTS|İsveç|0|74|71|75|78|61|62
-276745|Álvaro Núñez|76|SĞB|SĞO/STP/MO|Celta|LALIGA EA SPORTS|İspanya|0|75|51|75|74|72|74
-72093|Martim Fernandes|76|SĞB|SLB/SĞO/SLO|FC Porto|Liga Portugal|Portekiz|0|82|56|70|75|71|67
-176919|Nahuel Guzmán|76|KL||Club Tigres|Liga BBVA MX|Arjantin|0|73|75|71|75|47|80
-262473|Souffian El Karouani|76|SLB|SLO|Al Qadsiah|ROSHN Saudi League|Fas|0|70|58|77|74|70|72
-216065|Marco Sportiello|76|KL||Bergamo Calcio|Serie A Enilive|İtalya|0|75|72|74|76|44|79
-278318|Aleksandar Stanković|76|MDO|MO|Lombardia FC|Serie A Enilive|Sırbistan|0|65|67|72|70|74|72
-252866|Carreira|76|SĞB|SĞO/SLO/SLB|Celta|LALIGA EA SPORTS|İspanya|0|76|58|73|76|71|66
-232446|Kaan Kairinen|76|MO|MDO|AEK Athens|Hellas Liga|Finlandiya|0|64|63|77|74|69|73
-267633|Luís Esteves|76|MO|MOO/MDO|Atlas FC|Liga BBVA MX|Portekiz|0|76|70|76|79|59|60
-193331|Karl Darlow|76|KL||Man Utd|Premier League|Galler|0|76|74|70|77|47|75
-221671|Lee Jae Sung|76|MO|MOO/MDO|1. FSV Mainz 05|Bundesliga|Kore Cumhuriyeti|0|65|71|73|78|66|66
-233125|Marcel Hartel|76|MOO|MO/SLK/MDO|Hannover 96|Bundesliga 2|Almanya|0|72|73|74|76|59|65
-205812|Pietro Terracciano|76|KL||Milano FC|Serie A Enilive|İtalya|0|76|74|72|78|41|78
-239977|Nicolas Kühn|76|SĞO|SĞK|Como|Serie A Enilive|Almanya|0|90|71|68|80|47|63
-226537|Vincent Janssen|76|SNT|MOO/MO/MDO|Portland Timbers|MLS|Hollanda|0|67|74|69|72|48|89
-188803|Taison|76|SLO|SLK/MOO|PAOK FC|Hellas Liga|Brezilya|0|82|75|73|81|44|64
-257084|Lesley Ugochukwu|76|MDO|MO/MOO|Galatasaray|Trendyol Süper Lig|Fransa|0|65|62|70|72|74|76
-244373|Vitalii Buialskii|76|MOO|MO/MDO|Dynamo Kyiv|Ukrayina Liha|Ukrayna|0|74|71|74|78|67|55
-212067|Camilo Vargas|76|KL||Atlas FC|Liga BBVA MX|Kolombiya|0|73|74|76|72|46|78
-263603|Oussama Targhalline|76|MDO|MO|Feyenoord|Eredivisie|Fas|0|64|64|72|76|74|68
-234671|Jens Odgaard|76|MOO|MO|Bologna|Serie A Enilive|Danimarka|0|70|78|72|74|50|74
-265650|Saúl Coco|76|STP||Torino|Serie A Enilive|Ekvator Ginesi|0|84|56|58|61|77|82
-243282|Dwight McNeil|76|SĞO|SLO/MOO|Crystal Palace|Premier League|İngiltere|0|67|76|77|77|55|65
-259306|Fabian Rieder|76|MOO|MO/SĞO/MDO|FC Augsburg|Bundesliga|İsviçre|0|75|71|73|76|55|67
-239614|Areso|76|SĞB|SĞO|Athletic Club|LALIGA EA SPORTS|İspanya|0|80|45|71|74|70|77
-230670|Lucas Perri|76|KL||Leeds United|Premier League|Brezilya|0|76|77|70|77|41|75
-243675|Kjell Scherpen|76|KL||Ipswich|Premier League|Hollanda|0|78|72|71|78|42|75
-260145|Omari Hutchinson|76|SĞO|MOO/SĞK|Nott. Forest|Premier League|İngiltere|0|79|73|72|79|55|58
-210455|Jonny|76|SĞB|SLB/STP/SĞO|D. Alavés|LALIGA EA SPORTS|İspanya|0|72|53|72|74|76|69
-236457|Dimitris Giannoulis|76|SLB|SLO|PAOK FC|Hellas Liga|Yunanistan|0|85|55|69|73|70|64
-229541|Álvaro Montero|76|KL||Boca Juniors|LPF|Kolombiya|0|76|74|72|76|43|75
-241854|Perr Schuurs|76|STP||N.E.C. Nijmegen|Eredivisie|Hollanda|0|68|64|71|66|78|68
-231554|James Justin|76|SĞB|SLB/STP|Leeds United|Premier League|İngiltere|0|75|53|70|72|73|72
-243134|Largie Ramazani|76|SLK|SLO/SĞO/SĞK|Leeds United|Premier League|Belçika|0|91|70|69|79|41|65
-231612|Romain Del Castillo|76|SĞO|SĞK|Stade Brestois|Ligue 1 McDonald's|Fransa|0|82|72|75|79|41|66
-226168|Maximilian Eggestein|76|MDO|MO|SC Freiburg|Bundesliga|Almanya|0|61|62|69|71|73|79
-246594|Han-Noah Massengo|76|MDO|MO|FC Augsburg|Bundesliga|Fransa|0|69|53|70|75|73|75
-257290|João Mário|76|SĞB|SĞO|Fiorentina|Serie A Enilive|Portekiz|0|77|63|72|76|72|55
-207935|Matías Dituro|76|KL||Elche CF|LALIGA EA SPORTS|Arjantin|0|75|73|78|77|38|74
-261336|Jaden Philogene|76|SLO|SĞO/SLK/SĞK|Ipswich|Premier League|İngiltere|0|84|73|71|79|41|66
-226385|Cristian Espinoza|76|SĞO|SĞK/MOO/MO|Nashville SC|MLS|Arjantin|0|82|70|73|76|48|65
-233848|Jens Petter Hauge|76|SLK|SĞK/SLO/SĞO|FK Bodø/Glimt|Eliteserien|Norveç|0|84|72|72|77|44|65
-253130|Robert Navarro|76|SĞK|SĞO/SLK/SLO|Athletic Club|LALIGA EA SPORTS|İspanya|0|84|71|70|78|45|66
-263880|Agirrezabala|76|KL||R. Racing Club|LALIGA EA SPORTS|İspanya|0|76|75|77|76|35|75
-279027|Javi Rodríguez|76|STP|SĞB|Celta|LALIGA EA SPORTS|İspanya|0|73|50|68|71|76|76
-237161|Sean Longstaff|76|MO|MDO|Leeds United|Premier League|İngiltere|0|55|69|77|73|72|67
-275324|Assane Diao|76|SĞO|SLO/SĞK/SLK|Como|Serie A Enilive|Senegal|0|90|74|67|77|38|67
-220165|Joel Pohjanpalo|76|SNT||Palermo|Serie BKT|Finlandiya|0|72|77|66|73|42|83
-203747|Héctor Bellerín|76|SĞB|SĞO|Real Betis|LALIGA EA SPORTS|İspanya|0|78|54|70|74|72|65
-206590|Moi Gómez|76|MO|MDO|CA Osasuna|LALIGA EA SPORTS|İspanya|0|59|71|78|77|66|62
-193348|Xherdan Shaqiri|76|MOO|SĞK/SNT/MO|FC Basel 1893|Brack Super League|İsviçre|0|67|79|78|78|40|71
-228010|Hwang In Beom|76|MO|MDO/MOO|FC Porto|Liga Portugal|Kore Cumhuriyeti|0|62|70|76|77|63|65
-266237|Paul Wanner|76|MOO|MO/SĞK/MDO|PSV|Eredivisie|Avusturya|0|72|66|74|77|57|66
-266609|Tim Iroegbunam|76|MDO|MO|Everton|Premier League|İngiltere|0|65|58|68|74|75|72
-257073|Tiago Tomás|76|SLO|SNT/SLK/MOO|VfB Stuttgart|Bundesliga|Portekiz|0|85|74|67|79|39|68
-269728|Jean-Mattéo Bahoya|76|SLO|MOO/SLK/MO|Frankfurt|Bundesliga|Fransa|0|94|67|68|78|46|59
-255541|Lazaros Rota|76|SĞB||AEK Athens|Hellas Liga|Yunanistan|0|81|47|66|70|72|76
-266253|Fresneda|76|SĞB|SĞO|Sporting CP|Liga Portugal|İspanya|0|81|51|61|75|72|72
-215363|Lorenzo Montipò|76|KL||Venezia|Serie A Enilive|İtalya|0|74|72|70|79|42|74
-266500|Jonathan Rowe|76|SLO|SĞO/SLK/SĞK|Bologna|Serie A Enilive|İngiltere|0|83|73|69|78|48|60
-79274|Cláudio Braga|76|SNT|MOO/SLO/SLK|Hearts|Scottish Premiership|Portekiz|0|74|76|68|76|47|70
-238050|Chidera Ejuke|76|SLK|SLO/SĞO/SĞK|Sevilla FC|LALIGA EA SPORTS|Nijerya|0|89|68|69|83|40|62
-241049|Gorosabel|76|SĞB||Athletic Club|LALIGA EA SPORTS|İspanya|0|76|51|70|72|74|68
-258534|Diego Conde|76|KL||Real Betis|LALIGA EA SPORTS|İspanya|0|74|74|68|77|43|75
-256933|Aral Şimşir|76|SLK|SLO/SNT/MOO|Trabzonspor|Trendyol Süper Lig|Türkiye|0|82|69|74|78|36|72
-226286|Gabriel Ávalos|76|SNT||Independiente|LPF|Paraguay|0|68|75|64|74|45|85
-270633|Ryan Flamingo|76|STP||PSV|Eredivisie|Hollanda|0|61|63|66|67|75|78
-212118|Matt Grimes|76|MDO|MO|Coventry City|Premier League|İngiltere|0|56|61|77|75|70|71
-253510|Jake O'Brien|76|SĞB|STP/SĞO|Everton|Premier League|İrlanda Cumhuriyeti|0|75|50|67|62|76|80
-279044|Geovany Quenda|76|SĞO|SLO/MOO/SĞK|Chelsea|Premier League|Portekiz|0|86|64|72|79|41|68
-246618|Adam Hložek|76|SNT|SĞO/MOO/SĞK|TSG Hoffenheim|Bundesliga|Çek Cumhuriyeti|0|76|77|72|77|30|78
-266433|Anton Kade|76|SĞO|SLO/MOO/SĞK|FC Augsburg|Bundesliga|Almanya|0|81|73|71|75|41|69
-228349|Mërgim Vojvoda|76|SĞB|SĞO|Udinese|Serie A Enilive|Kosova|0|62|54|76|76|75|67
-239964|Eldor Shomurodov|76|SNT|MOO|Başakşehir|Trendyol Süper Lig|Özbekistan|0|79|75|68|76|40|72
-228747|Oussama Idrissi|76|SLK|SLO|Club Pachuca|Liga BBVA MX|Fas|0|75|76|74|78|35|72
-244661|Vitinho|76|SĞB|SĞO|Botafogo|CONMEBOL Sudamericana|Brezilya|0|85|45|68|75|69|68
-246107|Matías Palacios|76|MOO|MO/MDO|Al Ain FC|United Emirates League|Birleşik Arap Emirlikleri|0|73|71|77|76|51|62
-203483|Davy Klaassen|76|MO|MDO|Ajax|Eredivisie|Hollanda|0|41|77|72|70|74|75
-201042|Djibril Sidibé|76|SĞB|SĞO/STP|Le Mans FC|Ligue 1 McDonald's|Fransa|0|61|57|71|68|78|74
-244892|Sofiane Diop|76|SLK|SLO/MOO/MO|OGC Nice|Ligue 1 McDonald's|Fas|0|77|71|75|80|54|52
-210423|Albert Rusnák|76|MOO|MDO/MO|Sounders FC|MLS|Slovakya|0|71|74|76|75|49|64
-212188|Timo Werner|76|SLO|SNT/SLK/MOO|SJ Earthquakes|MLS|Almanya|0|91|73|68|76|35|66
-252324|Riquelme|76|SLO|MOO/SĞO/SLK|Real Betis|LALIGA EA SPORTS|İspanya|0|80|72|73|76|50|58
-193301|Alexandre Lacazette|76|SNT|MOO|Neom|ROSHN Saudi League|Fransa|0|64|80|73|75|44|73
-264422|Matthis Abline|76|SNT|SLK/SĞK/SLO|AS Monaco|Ligue 1 McDonald's|Fransa|0|86|76|67|81|33|65
-269859|Arthur Vermeeren|76|MO|MDO|RB Leipzig|Bundesliga|Belçika|0|66|55|78|77|66|66
-237995|Diego Lainez|76|SĞK|MOO/SĞO/MO|Club Tigres|Liga BBVA MX|Meksika|0|86|67|69|81|50|55
-213367|Laurent Abergel|76|MO|MDO|OGC Nice|Ligue 1 McDonald's|Fransa|0|57|56|74|74|71|75
-202201|Jeffrey Gouweleeuw|76|STP||FC Augsburg|Bundesliga|Hollanda|0|68|58|66|64|78|73
-233152|Ko Itakura|76|STP|MDO/MO|M'gladbach|Bundesliga|Japonya|0|65|56|62|73|76|75
-237055|Oleksandr Zubkov|76|SĞO|SLO/SĞK/SLK|AEK Athens|Hellas Liga|Ukrayna|0|83|75|73|76|30|70
-230084|Lukas Nmecha|76|SNT||Leeds United|Premier League|Almanya|0|77|76|66|73|40|74
-264219|Ernest Poku|76|SĞO|SĞK/SLO/SLK|Leverkusen|Bundesliga|Hollanda|0|90|67|68|77|40|64
-216388|Allan Saint-Maximin|76|SLK|SLO|Charlotte FC|MLS|Fransa|0|89|69|69|83|29|67
-205369|Rob Schoofs|76|MO|MDO/MOO|R. Union St.-G.|1A Pro League|Belçika|0|47|72|76|74|67|69
-200260|Steven Berghuis|76|SĞK|MOO/SĞO/MO|Ajax|Eredivisie|Hollanda|0|62|75|84|76|42|66
-216820|Moses Simon|76|SLO|SLK|Paris FC|Ligue 1 McDonald's|Nijerya|0|87|71|69|80|36|62
-262666|Philipp Treu|76|SĞB|SLB/SĞO/MO|SC Freiburg|Bundesliga|Almanya|0|78|46|68|78|68|67
-227927|Kyle Walker-Peters|76|SĞB|SĞO|West Ham|EFL Championship|İngiltere|0|76|47|68|76|73|64
-244767|Carlos Vicente|76|SĞO|SĞK|Birmingham City|EFL Championship|İspanya|0|79|72|74|75|40|64
-73449|Hamza Igamane|76|SNT|MOO|LOSC Lille|Ligue 1 McDonald's|Fas|0|79|74|63|78|34|76
-221714|Alfredo Morelos|76|SNT||Atl. Nacional|Liga Colombia|Kolombiya|0|70|76|66|72|43|77
-199833|Lars Unnerstall|76|KL||FC Twente|Eredivisie|Almanya|0|76|75|65|79|32|76
-236593|Calvin Stengs|76|MOO|MO/SĞK/MDO|AZ|Eredivisie|Hollanda|0|64|68|77|77|50|67
-258015|Fotis Ioannidis|76|SNT||Sporting CP|Liga Portugal|Yunanistan|0|77|75|62|77|35|77
-261015|Tiago Palacios|76|SĞO|MOO/SĞK/SNT|Estudiantes|LPF|Uruguay|0|77|71|73|79|47|56
-181019|Éverton Ribeiro|76|MO|MOO/MDO|Bahia|Liga do Brasil|Brezilya|0|69|75|79|77|52|51
-224252|Patrick Pflücke|76|SĞO|SLO/MOO/SĞK|Sp. Charleroi|1A Pro League|Almanya|0|78|67|74|78|51|54
-235661|Doğucan Haspolat|76|MDO|MO|KVC Westerlo|1A Pro League|Türkiye|0|60|56|73|72|70|71
-220196|David Brooks|76|SĞO|SĞK|AFC Bournemouth|Premier League|Galler|0|70|71|77|78|49|57
-224494|Rico Henry|76|SLB|SLO|Brentford|Premier League|Jamaika|0|80|45|66|75|74|62
-243669|Jaidon Anthony|76|SLO|SĞO/SLK/SĞK|Brentford|Premier League|İngiltere|0|78|72|70|76|39|67
-250789|Dilane Bakwa|76|SĞO|SĞK|Nott. Forest|Premier League|Fransa|0|87|72|72|77|30|64
-259188|Václav Jemelka|76|STP|SLB|Viktoria Plzeň|Česká Liga|Çek Cumhuriyeti|0|66|49|65|68|76|78
-260570|Jarne Steuckers|76|SĞO|SĞK|KRC Genk|1A Pro League|Belçika|0|68|74|77|75|40|67
-256942|Eric Martel|76|MDO|STP/MO|1. FSV Mainz 05|Bundesliga|Almanya|0|58|51|64|70|76|82
-248729|Gustav Isaksen|76|SĞK|SĞO|Latium|Serie A Enilive|Danimarka|0|88|72|69|77|41|54
-268703|Nicolò Cambiaghi|76|SLO|SLK|Bologna|Serie A Enilive|İtalya|0|73|74|72|79|43|60
-234570|Jota|76|SLK|SĞK/SLO/SĞO|Celtic|Scottish Premiership|Portekiz|0|83|72|72|80|37|57
-261264|David Affengruber|76|STP||Elche CF|LALIGA EA SPORTS|Avusturya|0|73|43|57|69|76|83
-245388|Jean-Clair Todibo|76|STP||West Ham|EFL Championship|Fransa|0|74|47|62|66|76|75
-260407|Elye Wahi|76|SNT||Frankfurt|Bundesliga|Fildişi Sahili|0|89|75|64|76|31|65
-231627|Umar Sadiq|76|SNT||Valencia CF|LALIGA EA SPORTS|Nijerya|0|80|76|62|71|36|75
-234472|Mads Bech Sørensen|76|STP||FC Midtjylland|Metropolitan Division|Danimarka|0|76|42|62|60|75|84
-242619|Cheick Doucouré|76|MDO|MO|Crystal Palace|Premier League|Mali|0|54|55|72|74|74|70
-236792|Tomáš Souček|76|MDO|MO|West Ham|EFL Championship|Çek Cumhuriyeti|0|38|72|69|65|77|78
-240988|Denis Vavro|76|STP||VfL Wolfsburg|Bundesliga 2|Slovakya|0|68|59|58|57|76|81
-257288|Maduka Okoye|76|KL||Udinese|Serie A Enilive|Nijerya|0|75|76|72|78|24|74
-252327|Manu Sánchez|76|SLB||Levante UD|LALIGA EA SPORTS|İspanya|0|78|45|67|70|72|67
-240663|Miguel Ángel Merentiel|76|SNT||Boca Juniors|LPF|Uruguay|0|77|75|61|73|37|76
-234239|Gauthier Hein|76|MOO|SĞO/SNT/MO|OGC Nice|Ligue 1 McDonald's|Fransa|0|76|76|74|79|36|57
-267860|Valentín Gómez|76|STP|SLB|Real Betis|LALIGA EA SPORTS|Arjantin|0|78|33|64|71|76|76
-188988|Manuel Lanzini|76|MOO|SLO/MO/SLK|Vélez Sarsfield|LPF|Arjantin|0|70|72|76|79|51|50
-265450|Johan Bakayoko|76|SĞK|SĞO|RB Leipzig|Bundesliga|Belçika|0|80|72|69|80|33|63
-210719|Marc-Oliver Kempf|76|STP||Como|Serie A Enilive|Almanya|0|69|46|61|66|76|79
-243311|Josep Martínez|76|KL||Lombardia FC|Serie A Enilive|İspanya|0|78|72|69|77|26|75
-206222|Bigas|76|STP||Elche CF|LALIGA EA SPORTS|İspanya|0|57|54|66|65|76|79
-260178|Juan Iglesias|76|SĞB|SLB/SĞO/SĞK|Sevilla FC|LALIGA EA SPORTS|İspanya|0|83|39|62|68|73|72
-240834|Lazar Carević|76|KL||FC Famalicão|Liga Portugal|Karadağ|0|75|75|73|75|25|74
-231207|Jhon Lucumí|76|STP||Juventus|Serie A Enilive|Kolombiya|0|74|39|64|61|76|82
-70571|Kevin|76|SLO|SLK|Fulham|Premier League|Brezilya|0|82|70|70|82|33|58
-264337|Rodrigo Muniz|76|SNT||Fulham|Premier League|Brezilya|0|67|77|60|73|42|76
-271940|Martial Godo|76|SLO|SLK|Strasbourg|Ligue 1 McDonald's|Fildişi Sahili|0|85|66|68|81|37|58
-208137|Lucas Torró|76|MDO|MO|CA Osasuna|LALIGA EA SPORTS|İspanya|0|45|64|68|67|75|76
-271755|Kike Salas|76|STP|SLB/MDO|Sevilla FC|LALIGA EA SPORTS|İspanya|0|67|51|62|62|76|77
-195093|Willian José|76|SNT||Bahia|Liga do Brasil|Brezilya|0|63|78|65|70|39|80
-177413|Axel Witsel|76|MDO|MO/STP|OGC Nice|Ligue 1 McDonald's|Belçika|0|34|64|74|73|76|73
-231743|Keinan Davis|76|SNT||Udinese|Serie A Enilive|İngiltere|0|79|76|56|75|40|68
-260546|Urko González|76|MDO|MO|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|63|45|67|68|76|75
-217998|Cristian Arango|76|SNT|MOO/SLK/SLO|Atl. Nacional|Liga Colombia|Kolombiya|0|68|78|69|74|35|70
-251829|Ramon Hendriks|76|STP|SLB/SLO|VfB Stuttgart|Bundesliga|Hollanda|0|82|33|59|66|77|76
-237254|Kévin Denkey|76|SNT||FC Cincinnati|MLS|Togo|0|75|78|55|73|29|83
-238230|Jaminton Campaz|76|SLO|MOO/SLK/MO|Rosario Central|LPF|Kolombiya|0|82|73|73|76|30|59
-262580|Darko Nejašmić|76|MDO|MO|N.E.C. Nijmegen|Eredivisie|Hırvatistan|0|60|49|65|69|71|78
-232938|Takehiro Tomiyasu|76|SLB|SĞB/STP/MO|Crystal Palace|Premier League|Japonya|0|67|33|67|71|78|76
-270050|Mika Biereth|76|SNT||AS Monaco|Ligue 1 McDonald's|Danimarka|0|75|76|63|71|31|76
-80915|Jan Virgili|76|SLK|SLO/SĞO/SĞK|Club Brugge|1A Pro League|İspanya|0|86|67|69|79|39|51
-73070|Promise David|76|SNT||Brighton|Premier League|Kanada|0|71|79|60|67|29|85
-260779|Simon Adingra|76|SLO|SĞO/SLK/SĞK|Sunderland|Premier League|Fildişi Sahili|0|87|70|70|80|30|54
-276295|Thierno Barry|76|SNT||Everton|Premier League|Fransa|0|80|75|65|73|25|73
-246791|Manor Solomon|76|SLO|SLK|West Ham|EFL Championship|İsrail|0|84|72|72|79|43|41
-256325|Josip Šutalo|76|STP||Latium|Serie A Enilive|Hırvatistan|0|72|32|63|71|75|78
-263897|Filipe Relvas|76|STP||AEK Athens|Hellas Liga|Portekiz|0|63|44|68|60|76|80
-244480|Hugo Magnetti|76|MDO|MO|Stade Brestois|Ligue 1 McDonald's|Fransa|0|40|59|69|75|70|77
-266099|Pablo Pagis|76|MOO|SLO/MO/SLK|Paris FC|Ligue 1 McDonald's|Fransa|0|68|78|73|78|32|61
-255687|David Zima|76|STP||Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|76|39|56|67|77|75
-74133|Jaydee Canvot|76|STP||Crystal Palace|Premier League|Fransa|0|75|32|62|68|76|76
-211999|Rani Khedira|76|MDO|MO|Union Berlin|Bundesliga|Tunus|0|63|44|58|62|79|83
-247679|Victor Boniface|76|SNT|MOO|Leverkusen|Bundesliga|Nijerya|0|55|78|65|77|38|76
-262042|Maxime Estève|76|STP||RB Leipzig|Bundesliga|Fransa|0|74|40|57|63|76|79
-224067|Jeppe Tverskov|76|MDO|MO/STP|San Diego FC|MLS|Danimarka|0|49|52|66|68|71|83
-215334|Guido Carrillo|76|SNT||Estudiantes|LPF|Arjantin|0|50|77|65|73|45|79
-196978|Callum Wilson|76|SNT||Brentford|Premier League|İngiltere|0|65|78|66|75|42|62
-251380|Lilian Brassier|76|STP||Stade Rennais FC|Ligue 1 McDonald's|Fransa|0|67|37|63|69|76|76
-74554|Chupe|76|SNT||Málaga CF|LALIGA EA SPORTS|İspanya|0|80|76|60|73|24|75
-208448|Emil Forsberg|76|MOO|MO/MDO|Red Bulls|MLS|İsveç|0|61|75|79|76|35|61
-228635|Borja Mayoral|76|SNT||Getafe CF|LALIGA EA SPORTS|İspanya|0|62|77|70|75|39|64
-260601|Exequiel Zeballos|76|SLK|SĞK/SLO/SĞO|Boca Juniors|LPF|Arjantin|0|85|67|68|80|30|57
-239360|Pascal Struijk|76|STP||Brighton|Premier League|Hollanda|0|60|46|61|64|76|79
-270077|Konstantinos Koulierakis|76|STP||AS Roma|Serie A Enilive|Yunanistan|0|66|44|57|65|76|78
-76624|Vitor Reis|76|STP||Manchester City|Premier League|Brezilya|0|73|33|60|68|76|75
-75055|Jesús Rodríguez|76|SLO|SLK|Como|Serie A Enilive|İspanya|0|79|69|72|78|35|52
-271032|Matte Smets|76|STP||KRC Genk|1A Pro League|Belçika|0|63|33|69|67|77|75
-74449|Ibrahim Mbaye|76|SĞK|SLK/SĞO/SLO|PSG|Ligue 1 McDonald's|Senegal|0|90|70|64|80|28|52
-226766|Daniel Podence|76|SLO|SĞO/SLK/SĞK|Al Shabab|ROSHN Saudi League|Portekiz|0|76|69|73|82|33|51
-199439|Michael Gregoritsch|76|SNT||FC Augsburg|Bundesliga|Avusturya|0|51|78|68|69|42|75
-213761|Abderrazak Hamdallah|76|SNT|MOO|Al Taawoun|ROSHN Saudi League|Fas|0|54|78|70|74|31|76
-205431|Niclas Füllkrug|76|SNT||SV Werder Bremen|Bundesliga|Almanya|0|46|79|70|71|43|73
-74295|Arseniy Batagov|76|STP||Trabzonspor|Trendyol Süper Lig|Ukrayna|0|68|40|60|63|77|74
-235360|Ragnar Ache|76|SNT||1. FC Köln|Bundesliga|Almanya|0|77|75|53|68|29|78
-242578|Benoît Badiashile|76|STP||SSC Napoli|Serie A Enilive|Fransa|0|59|45|64|62|76|74
-239842|Georgios Giakoumakis|76|SNT||Al Ain FC|United Emirates League|Yunanistan|0|74|75|55|68|29|79
-277295|Oscar Bobb|76|SĞO|SLO/SĞK/SLK|Fulham|Premier League|Norveç|0|81|66|73|81|35|43
-235949|Gabriel Strefezza|76|SĞO|SNT/SĞK/MOO|Palermo|Serie BKT|Brezilya|0|84|68|73|77|32|45
-277244|Rafa Marín|76|STP||SSC Napoli|Serie A Enilive|İspanya|0|70|28|63|63|77|76
-234515|Jordan Lefort|76|STP||Angers SCO|Ligue 1 McDonald's|Moritanya|0|65|26|65|66|77|77
-205175|Arkadiusz Milik|76|SNT||Juventus|Serie A Enilive|Polonya|0|51|80|71|72|39|63
-243923|Logan Costa|76|STP||Villarreal CF|LALIGA EA SPORTS|Cape Verde Adaları|0|56|40|59|67|77|77
-207599|Michael Keane|76|STP||Everton|Premier League|İngiltere|0|42|58|62|59|77|76
-70966|Jacobo Ramón|76|STP||Como|Serie A Enilive|İspanya|0|69|41|54|59|78|73
-212002|Haris Tabaković|76|SNT||RB Salzburg|Ö. Bundesliga|Bosna Hersek|0|66|74|52|67|33|81
-70497|Konstantinos Karetsas|76|MOO|SĞO/MO/SĞK|Borussia Dortmund|Bundesliga|Yunanistan|0|76|71|74|80|24|47
-234249|Sam Surridge|76|SNT||Nashville SC|MLS|İngiltere|0|64|77|57|70|29|75
-273843|Alex Arce|76|SNT||Ind. Rivadavia|LPF|Paraguay|0|74|78|51|71|23|74
-276716|Žan Vipotnik|76|SNT||Swansea City|EFL Championship|Slovenya|0|67|79|60|70|23|70
-277839|Nikola Krstović|76|SNT||Bergamo Calcio|Serie A Enilive|Karadağ|0|60|78|58|72|27|73
-237522|Jorge Cuenca|76|STP||Fulham|Premier League|İspanya|0|60|37|60|60|77|73
-276646|Robin Hranáč|76|STP||TSG Hoffenheim|Bundesliga|Çek Cumhuriyeti|0|70|38|52|53|76|78
-268611|Joel Ordoñez|76|STP||Club Brugge|1A Pro League|Ekvador|0|72|26|55|57|75|80
-192816|Leandro Cabrera|76|STP||RCD Espanyol|LALIGA EA SPORTS|Uruguay|0|46|45|60|55|77|81
-230578|Mouctar Diakhaby|76|STP||Valencia CF|LALIGA EA SPORTS|Gine|0|59|39|55|59|77|75
-272723|Lautaro Di Lollo|76|STP||Boca Juniors|LPF|Arjantin|0|79|31|45|48|76|85
-239096|Atakan Karazor|76|MDO|MO|VfB Stuttgart|Bundesliga|Türkiye|0|45|36|63|68|77|73
-252512|Anthony Rouault|76|STP||Stade Rennais FC|Ligue 1 McDonald's|Fransa|0|58|30|61|61|77|74
-220523|Yerry Mina|76|STP||Cagliari|Serie A Enilive|Kolombiya|0|46|50|51|54|76|84
-248278|Justin de Haas|76|STP||Valencia CF|LALIGA EA SPORTS|Hollanda|0|62|37|46|59|75|81
-235244|Rasmus Nicolaisen|76|STP||Toulouse FC|Ligue 1 McDonald's|Danimarka|0|46|41|56|60|76|80
-259074|Albian Hajdari|76|STP|SLB|TSG Hoffenheim|Bundesliga|Kosova|0|60|32|56|55|77|79
-216199|Patrick Mainka|76|STP||Heidenheim|Bundesliga 2|Almanya|0|51|44|51|53|78|82
-246836|Amos Pieper|76|STP||SV Werder Bremen|Bundesliga|Almanya|0|65|32|54|53|80|73
-238516|Leo Østigård|76|STP||Genoa|Serie A Enilive|Norveç|0|50|37|53|62|75|80
-244915|Mohammed Salisu|76|STP||AS Monaco|Ligue 1 McDonald's|Gana|0|57|36|50|55|77|80
-244206|Nehuén Pérez|76|STP||FC Porto|Liga Portugal|Arjantin|0|55|37|54|55|78|76
-215410|Brendan Chardonnet|76|STP||Stade Brestois|Ligue 1 McDonald's|Fransa|0|41|45|54|60|78|76
-204639|Stefan Savić|76|STP||Trabzonspor|Trendyol Süper Lig|Karadağ|0|54|35|56|56|78|75
-244068|Keven Schlotterbeck|76|STP||FC Augsburg|Bundesliga|Almanya|0|62|30|53|56|77|73
-237658|Santiago Bueno|76|STP||Wolves|EFL Championship|Uruguay|0|50|31|56|56|77|77
-236657|Filip Ugrinić|75|MO|MDO/MOO|Valencia CF|LALIGA EA SPORTS|İsviçre|0|76|73|75|75|70|85
-267430|Nelson Deossa|75|MDO|MO/MOO|Real Betis|LALIGA EA SPORTS|Kolombiya|0|77|76|72|74|73|78
-246885|Nicolás Capaldo|75|STP|MDO/SĞB/SĞO|Hamburger SV|Bundesliga|Arjantin|0|82|68|68|73|75|77
-221053|Elías Gómez|75|SLB|SLO|Vélez Sarsfield|LPF|Arjantin|0|82|63|71|75|69|83
-234741|Gustavo Hamer|75|SLO|MOO/SLK/MO|Coventry City|Premier League|Hollanda|0|70|73|78|75|72|74
-264330|Christos Zafeiris|75|MO|MDO|PAOK FC|Hellas Liga|Yunanistan|0|78|71|73|78|68|73
-227890|Nuno Santos|75|SLO|SLB/SLK|Sporting CP|Liga Portugal|Portekiz|0|73|78|74|75|69|72
-250941|Derrick Köhn|75|SLB|SLO|Union Berlin|Bundesliga|Gana|0|84|69|71|77|69|70
-224982|Antonio Palumbo|75|MOO|MO|Palermo|Serie BKT|İtalya|0|78|69|75|76|66|76
-219174|Ramiro Carrera|75|SLO|MO/MDO/SLB|Lanús|LPF|Arjantin|0|81|72|73|72|64|78
-242602|Josha Vagnoman|75|SĞB|SĞO|VfB Stuttgart|Bundesliga|Almanya|0|85|61|69|73|69|82
-70729|Kings Kangwa|75|MO|MDO|Panathinaikos|Hellas Liga|Zambiya|0|81|75|73|79|62|69
-212491|Arthur Masuaku|75|SLB|SLO|Konyaspor|Trendyol Süper Lig|Congo DR|0|79|62|74|78|68|78
-231969|Ruslan Malinovskyi|75|MO|MOO|Trabzonspor|Trendyol Süper Lig|Ukrayna|0|68|78|78|77|64|74
-220659|Josh Brownhill|75|MDO|MO/MOO|Al Shabab|ROSHN Saudi League|İngiltere|0|68|74|73|74|71|78
-244205|Maximiliano Salas|75|SNT|MOO|Ind. Rivadavia|LPF|Arjantin|0|89|72|70|75|50|82
-253157|Hicham Boudaoui|75|MO|MDO|OGC Nice|Ligue 1 McDonald's|Cezayir|0|73|67|73|76|73|75
-244788|Pavel Bucha|75|MO|MDO/SĞO/SĞK|FC Cincinnati|MLS|Çek Cumhuriyeti|0|71|71|74|75|69|77
-251942|Costinha|75|SĞB|SĞO|Brighton|Premier League|Portekiz|0|78|65|72|74|70|77
-239529|Frank Onyeka|75|MDO|MO|Coventry City|Premier League|Nijerya|0|75|66|68|74|73|79
-247450|Agustín Palavecino|75|MO|MOO/MDO|CF Cruz Azul|Liga BBVA MX|Arjantin|0|76|69|78|78|65|69
-230767|Renato Sanches|75|MO|MDO|PSG|Ligue 1 McDonald's|Portekiz|0|70|69|75|78|70|72
-260523|Paxten Aaronson|75|MO|MOO/MDO|Colorado Rapids|MLS|Amerika Birleşik Devletleri|0|83|71|70|76|69|65
-226789|Angelo Fulgini|75|MO|MOO/MDO|Al Khaleej|ROSHN Saudi League|Yeni Kaledonya|0|72|71|77|77|66|71
-232839|Miro Muheim|75|SLB|SLO|Hamburger SV|Bundesliga|İsviçre|0|77|66|73|73|71|73
-243354|Philipp Sander|75|STP|MDO/MO|M'gladbach|Bundesliga|Almanya|0|70|67|73|74|77|72
-243646|Benjamin Nygren|75|MO|MOO/SĞK/MDO|Celtic|Scottish Premiership|İsveç|0|73|75|76|73|63|73
-74963|Ousseynou Niang|75|SLO|SLB|R. Union St.-G.|1A Pro League|Senegal|0|85|70|68|77|61|71
-266160|Mika Mármol|75|STP|SLB|Feyenoord|Eredivisie|İspanya|0|85|55|66|73|74|79
-252711|Ali Abdi|75|SLB|SLO|OGC Nice|Ligue 1 McDonald's|Tunus|0|85|62|69|73|68|75
-258714|Emanuele Valeri|75|SLB|SLO|Parma|Serie A Enilive|İtalya|0|77|70|73|74|71|67
-279026|Hugo Rincón|75|SĞB|SĞO/SĞK|Athletic Club|LALIGA EA SPORTS|İspanya|0|83|64|69|72|69|75
-259754|Evren Eren Elmalı|75|SLB|SLO|Galatasaray|Trendyol Süper Lig|Türkiye|0|83|58|72|72|69|78
-76602|Amar Memić|75|SĞO|SLO/SLK/SĞK|Viktoria Plzeň|Česká Liga|Bosna Hersek|0|89|69|71|73|62|68
-261082|Cristian Medina|75|MO|MOO/MDO|Botafogo|CONMEBOL Sudamericana|Arjantin|0|75|63|73|79|69|73
-251690|Jack Rudoni|75|MOO|MO/MDO|Coventry City|Premier League|İngiltere|0|71|71|74|77|64|74
-264194|Jens Castrop|75|SLO|SĞB/MO/SLB|M'gladbach|Bundesliga|Kore Cumhuriyeti|0|80|66|71|77|66|71
-269305|Robin Fellhauer|75|SĞO|MO/MDO/SĞK|FC Augsburg|Bundesliga|Almanya|0|80|60|70|73|72|76
-73505|Cala|75|MOO|SNT/SĞO/SĞK|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|77|74|75|76|62|67
-236492|Pedro Díaz|75|MO|MDO/MOO|Rayo Vallecano|LALIGA EA SPORTS|İspanya|0|65|75|75|74|69|73
-252293|Ismail Jakobs|75|SLB|SLO|Galatasaray|Trendyol Süper Lig|Senegal|0|89|58|64|74|71|75
-245054|Lee Dong Gyeong|75|MOO|SNT/MO/MDO|Ulsan HD FC|K League 1|Kore Cumhuriyeti|0|77|74|73|75|59|73
-222511|Ezequiel Unsain|75|KL||Talleres|LPF|Arjantin|0|79|69|76|79|57|71
-212207|Nicolae Stanciu|75|MOO|MO|Dalian Yingbo|CSL|Romanya|0|72|74|77|76|61|71
-251626|Milan van Ewijk|75|SĞB|SĞO|Coventry City|Premier League|Hollanda|0|92|58|67|73|68|72
-226797|Víctor Ignacio Malcorra|75|MO|MOO|Unión|LPF|Arjantin|0|69|72|78|77|64|69
-201389|Cristiano Biraghi|75|SLB|SLO|Torino|Serie A Enilive|İtalya|0|68|68|78|75|72|67
-260463|Mario Soriano|75|MOO|MO/SNT/MDO|RC Deportivo|LALIGA EA SPORTS|İspanya|0|81|72|72|77|54|72
-259065|Arnau Tenas|75|KL||RCD Mallorca|LALIGA HYPERMOTION|İspanya|0|74|70|81|77|52|74
-222875|Joris Kayembe|75|SLB|STP/SLO/SLK|KRC Genk|1A Pro League|Congo DR|0|80|60|72|73|68|74
-258171|Hannibal|75|MO|MOO|Burnley|EFL Championship|Tunus|0|68|63|74|76|69|77
-246656|Emil Holm|75|SĞB|SĞO|Bologna|Serie A Enilive|İsveç|0|82|62|67|68|71|77
-261539|Mandela Keita|75|MDO|MO|Parma|Serie A Enilive|Belçika|0|75|62|65|77|73|75
-244895|Alhassan Yusuf|75|MDO|MO/SLO/SLK|New England|MLS|Nijerya|0|76|62|68|74|71|76
-239016|Dominik Schmid|75|SLB|SLO|RB Salzburg|Ö. Bundesliga|İsviçre|0|80|58|75|74|67|73
-242342|Gastón Lódico|75|MO|MDO/SLO/SLK|Racing Club|LPF|Arjantin|0|79|66|75|80|60|67
-261530|Dário Essugo|75|MDO|MO|Chelsea|Premier League|Portekiz|0|72|61|69|74|74|76
-210896|Morgan Sanson|75|MO|MOO/MDO|OGC Nice|Ligue 1 McDonald's|Fransa|0|60|72|75|75|70|74
-268802|Fabio Miretti|75|MO|MOO|Juventus|Serie A Enilive|İtalya|0|73|64|76|79|68|66
-277439|Volodymyr Brazhko|75|MDO|MO/STP|Dynamo Kyiv|Ukrayina Liha|Ukrayna|0|70|68|71|70|72|75
-240507|Angel Gomes|75|MOO|MDO/MO|OM|Ligue 1 McDonald's|İngiltere|0|71|70|74|78|72|60
-228245|Marvin Wanitzek|75|MO|SLO/MOO/SLK|Karlsruher SC|Bundesliga 2|Almanya|0|70|74|77|74|61|69
-235374|Manuel Lazzari|75|SĞB|SĞO|Latium|Serie A Enilive|İtalya|0|89|61|75|81|68|51
-243249|Jurgen Ekkelenkamp|75|MO|MOO|Udinese|Serie A Enilive|Hollanda|0|67|69|74|74|66|75
-244270|Nikola Moro|75|MDO|MO|Bologna|Serie A Enilive|Hırvatistan|0|60|73|75|74|72|71
-264207|Ismaël Koné|75|MO|MDO|Sassuolo|Serie A Enilive|Kanada|0|75|66|70|76|67|71
-230065|Suat Serdar|75|MO|MDO|Hellas Verona|Serie BKT|Almanya|0|61|72|71|79|74|68
-226790|Wilfred Ndidi|75|MDO|MO|Beşiktaş|Trendyol Süper Lig|Nijerya|0|64|65|71|72|73|80
-237871|Jordan Holsgrove|75|MO|MDO|Estoril Praia|Liga Portugal|İskoçya|0|71|65|74|75|66|74
-201095|Agustín Marchesín|75|KL||Boca Juniors|LPF|Arjantin|0|76|74|73|74|53|75
-264201|Abdelkahar Kadri|75|MO|MOO/SLO/MDO|KAA Gent|1A Pro League|Cezayir|0|71|72|73|80|64|64
-74491|Dayann Methalie|75|SLB|SLO|Sunderland|Premier League|Fransa|0|89|50|65|71|71|78
-246685|Leif Davis|75|SLB|SLO|Ipswich|Premier League|İngiltere|0|79|54|76|73|70|72
-274535|Max Arfsten|75|SLO|SLB/SĞO/SLK|Middlesbrough|EFL Championship|Amerika Birleşik Devletleri|0|77|66|67|79|63|72
-209846|Christian Günter|75|SLB|SLO|SC Freiburg|Bundesliga|Almanya|0|76|59|68|70|71|80
-258976|Fabiano Parisi|75|SLB|SĞB/MO|Fiorentina|Serie A Enilive|İtalya|0|75|66|70|77|73|63
-271121|Quilindschy Hartman|75|SLB||RCD Espanyol|LALIGA EA SPORTS|Hollanda|0|76|55|75|74|71|73
-208250|Anastasios Bakasetas|75|MOO|MO|Panathinaikos|Hellas Liga|Yunanistan|0|60|80|76|74|59|75
-260478|Sorba Thomas|75|SLO|SĞO/SĞB/SLK|Stoke City|EFL Championship|Galler|0|87|71|74|73|48|70
-230977|Miguel Almirón|75|SĞK|SĞO/SLO/SLK|Atlanta United|MLS|Paraguay|0|85|71|69|78|57|63
-244114|Batista Mendy|75|MDO|MO|Trabzonspor|Trendyol Süper Lig|Fransa|0|69|61|67|70|74|82
-255471|Vítor Carvalho|75|MDO|MO/STP|SC Braga|Liga Portugal|Brezilya|0|76|60|64|71|72|80
-232645|Facundo Cambeses|75|KL||Racing Club|LPF|Arjantin|0|76|71|70|77|55|74
-211147|Valentino Lazaro|75|SĞB|SLB/SĞO/SLO|Al Ain FC|United Emirates League|Avusturya|0|67|67|77|76|71|65
-203042|Jack Butland|75|KL||Hull City|Premier League|İngiltere|0|76|74|72|76|49|75
-267680|Abdul Fatawu|75|SĞO|SĞK|Ipswich|Premier League|Gana|0|84|74|72|78|47|67
-69997|Arthur Avom Ebong|75|MO|MDO|FC Lorient|Ligue 1 McDonald's|Kamerun|0|71|62|70|75|70|74
-273875|Álex Valle|75|SLB|MO|Como|Serie A Enilive|İspanya|0|85|58|71|72|70|66
-221174|Mislav Oršić|75|SLK|SLO|Dinamo Zagreb|Liga Hrvatska|Hırvatistan|0|78|79|72|74|59|60
-253287|Gabriel Neves|75|MDO|MO|Estudiantes|LPF|Uruguay|0|70|64|73|73|73|69
-204105|Kenny Lala|75|SĞB|SĞO|Stade Brestois|Ligue 1 McDonald's|Fransa|0|71|61|72|72|73|72
-193254|Christopher Trimmel|75|SĞB|SĞO|Union Berlin|Bundesliga|Avusturya|0|61|65|74|68|74|79
-258826|Devyne Rensch|75|SĞO|SLO/STP/SĞB|AS Roma|Serie A Enilive|Hollanda|0|79|59|70|73|74|66
-198705|Andy Nájar|75|SĞB|SĞO/STP/MO|Nashville SC|MLS|Honduras|0|71|63|72|75|74|66
-208224|Petros Mantalos|75|MO|MOO/SLO/MDO|AEK Athens|Hellas Liga|Yunanistan|0|71|67|79|77|62|65
-246708|Georgios Masouras|75|SLO|SĞO/SNT/SLK|Neom|ROSHN Saudi League|Yunanistan|0|76|74|73|75|49|74
-220883|Rafael Santos Borré|75|SNT|MOO|River Plate|LPF|Kolombiya|0|74|77|73|76|45|76
-212442|José Sá|75|KL||Wolves|EFL Championship|Portekiz|0|76|74|70|76|51|73
-276119|Nicolai Remberg|75|MDO|MO|Hamburger SV|Bundesliga|Almanya|0|66|59|65|71|74|85
-214658|Jesper Karlström|75|MDO|MO|Udinese|Serie A Enilive|İsveç|0|68|60|72|71|71|78
-258683|Ivan Ilić|75|MO|MDO|Torino|Serie A Enilive|Sırbistan|0|62|72|76|77|69|64
-273883|Cesare Casadei|75|MO|MDO|Torino|Serie A Enilive|İtalya|0|61|70|75|73|70|71
-73374|Christantus Uche|75|SNT|MOO/MO/MDO|Getafe CF|LALIGA EA SPORTS|Nijerya|0|67|74|68|72|61|78
-225926|Pere Milla|75|SLO|SNT/MOO/SLK|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|73|75|73|74|55|70
-255634|Georgios Vagiannidis|75|SĞB|SĞO|Sporting CP|Liga Portugal|Yunanistan|0|81|54|70|75|70|70
-72745|Lautaro Rivero|75|STP|SLB|River Plate|LPF|Arjantin|0|74|56|67|67|74|82
-215069|Rodrigo Rey|75|KL||Independiente|LPF|Arjantin|0|74|73|71|76|50|76
-261224|Hugo Bueno|75|SLB|SLO|Wolves|EFL Championship|İspanya|0|73|56|74|78|70|68
-199482|Anthony Lopes|75|KL||Angers SCO|Ligue 1 McDonald's|Portekiz|0|75|71|64|79|58|72
-219789|Hamari Traoré|75|SĞB|MDO|Paris FC|Ligue 1 McDonald's|Mali|0|70|57|72|74|74|72
-242577|Romain Faivre|75|SĞO|SĞK|AJ Auxerre|Ligue 1 McDonald's|Fransa|0|66|72|75|79|62|65
-202429|Danny da Costa|75|STP|SĞB/SĞO|1. FSV Mainz 05|Bundesliga|Almanya|0|78|56|64|68|75|78
-212212|Dominik Kohr|75|STP|MDO/MO|1. FSV Mainz 05|Bundesliga|Almanya|0|72|63|60|69|74|81
-231614|Fabian Reese|75|SLO|SNT/SĞO/SLK|VfL Wolfsburg|Bundesliga 2|Almanya|0|83|74|69|73|42|78
-212404|Federico Bernardeschi|75|SĞO|SĞK|Bologna|Serie A Enilive|İtalya|0|69|74|78|79|54|65
-252326|Juan Manuel Sanabria|75|SLB|SLO/MDO|Real Salt Lake|MLS|Uruguay|0|76|62|69|73|70|69
-233800|Fredrik Bjørkan|75|SLB|SLO|FK Bodø/Glimt|Eliteserien|Norveç|0|82|53|67|73|68|76
-245058|Otar Kiteishvili|75|MOO|MO/MDO|SK Sturm Graz|Ö. Bundesliga|Gürcistan|0|72|72|72|77|68|58
-263828|Roger Fernandes|75|SLO|SĞO/SLK/SĞK|Al Ittihad|ROSHN Saudi League|Portekiz|0|90|67|66|78|57|61
-246267|Dominik Kotarski|75|KL||F.C. København|Metropolitan Division|Hırvatistan|0|76|72|75|76|46|73
-238463|Amadou Haidara|75|MO|MDO|RC Lens|Ligue 1 McDonald's|Mali|0|61|67|75|76|71|68
-227370|Michael Zetterer|75|KL||Frankfurt|Bundesliga|Almanya|0|74|71|81|77|41|74
-242332|Gianluca Busio|75|MO|MDO|Venezia|Serie A Enilive|Amerika Birleşik Devletleri|0|75|68|72|77|67|59
-252442|Enrico Delprato|75|STP|SĞB|Parma|Serie A Enilive|İtalya|0|79|54|65|70|76|74
-167948|Hugo Lloris|75|KL||LAFC|MLS|Fransa|0|74|75|69|73|51|76
-206626|Mikael Ishak|75|SNT||Lech Poznań|Ekstraklasa|İsveç|0|70|79|63|68|54|84
-219522|Conan Ledesma|75|KL||Rosario Central|LPF|Arjantin|0|77|72|70|78|49|72
-230601|Cryzan|75|MOO|SNT/SLO/SLK|Shandong Taishan|CSL|Brezilya|0|84|73|69|79|27|86
-269694|Radek Vítek|75|KL||Middlesbrough|EFL Championship|Çek Cumhuriyeti|0|75|72|74|76|46|74
-236276|Arnaut Danjuma|75|SLK|SNT/SLO|Valencia CF|LALIGA EA SPORTS|Hollanda|0|83|75|71|76|44|68
-277252|Samuel Dahl|75|SLB|SLO|SL Benfica|Liga Portugal|İsveç|0|83|52|68|76|68|70
-222951|Marek Rodák|75|KL||Al Ettifaq|ROSHN Saudi League|Slovakya|0|78|70|73|77|47|72
-204699|Lorenzo Melgarejo|75|SNT|SLK/SLO/MOO|Libertad|CONMEBOL Libertadores|Paraguay|0|76|76|69|74|56|66
-236784|Ephron Mason-Clark|75|SLO|SLK|Coventry City|Premier League|Jamaika|0|86|71|69|76|36|78
-193105|Alphonse Areola|75|KL||West Ham|EFL Championship|Fransa|0|75|74|72|76|44|75
-270559|Tiago Santos|75|SĞB|SĞO|LOSC Lille|Ligue 1 McDonald's|Portekiz|0|82|56|71|75|70|62
-248266|Sacha Boey|75|SĞB|SĞO|FC Bayern München|Bundesliga|Fransa|0|70|55|66|74|75|76
-232229|Justin Bijlow|75|KL||Genoa|Serie A Enilive|Hollanda|0|75|74|75|76|42|73
-240787|Hamed Junior Traoré|75|SLO|SLK|Genoa|Serie A Enilive|Fildişi Sahili|0|81|70|71|76|56|61
-253162|Hans Nicolussi Caviglia|75|MDO|MO|Parma|Serie A Enilive|İtalya|0|59|68|77|75|69|67
-235312|Alfonso Herrero|75|KL||Málaga CF|LALIGA EA SPORTS|İspanya|0|73|73|70|77|49|73
-205391|Soualiho Meïté|75|MDO|MO|PAOK FC|Hellas Liga|Fransa|0|61|60|72|73|71|78
-70441|Alex Luna|75|MOO|SNT/SLK/MO|Instituto|LPF|Arjantin|0|86|73|73|74|49|60
-246258|Lucas Beltrán|75|SNT|MOO/SLO/SLK|River Plate|LPF|Arjantin|0|71|76|70|77|46|75
-246297|Himad Abdelli|75|MOO|MO/MDO|OM|Ligue 1 McDonald's|Cezayir|0|59|72|76|77|59|71
-266636|Adam Obert|75|SLB|STP|Cagliari|Serie A Enilive|Slovakya|0|72|58|70|69|73|72
-239704|Kai Wagner|75|SLB||Philadelphia|MLS|Almanya|0|69|54|72|71|70|78
-259070|Pau Víctor|75|SNT|SĞK/MOO/SĞO|SC Braga|Liga Portugal|İspanya|0|73|75|70|76|51|69
-243256|Oleksandr Pikhalyonok|75|MO|MOO/MDO|Dynamo Kyiv|Ukrayina Liha|Ukrayna|0|66|70|77|72|64|65
-224241|Nick Olij|75|KL||PSV|Eredivisie|Hollanda|0|78|74|60|78|50|73
-232104|Daniel James|75|SĞK|SĞO|Leeds United|Premier League|Galler|0|89|71|69|76|50|58
-199564|Sergi Roberto|75|MDO|MO|LA Galaxy|MLS|İspanya|0|68|63|79|75|73|55
-241856|Manu Morlanes|75|MDO|MO|RCD Mallorca|LALIGA HYPERMOTION|İspanya|0|64|64|74|73|71|67
-207471|Franco Vázquez|75|MOO|SNT/MDO/MO|Belgrano|LPF|Arjantin|0|52|76|76|74|58|77
-259273|Tomás Marchiori|75|KL||Vélez Sarsfield|LPF|Arjantin|0|76|73|71|77|42|74
-239272|Vasilios Barkas|75|KL||FC Utrecht|Eredivisie|Yunanistan|0|75|73|71|78|42|73
-242916|Yukinari Sugawara|75|SĞB|SĞO|Southampton|EFL Championship|Japonya|0|71|54|73|72|71|71
-256104|Tanner Tessmann|75|MDO|MO|OL|Ligue 1 McDonald's|Amerika Birleşik Devletleri|0|53|65|71|71|72|80
-216275|Phillipp Mwene|75|SLB|SLO/SĞO/SĞB|1. FSV Mainz 05|Bundesliga|Avusturya|0|75|55|69|75|69|69
-262929|Vinicius Souza|75|MDO|MO|VfL Wolfsburg|Bundesliga 2|Brezilya|0|65|57|65|68|75|82
-266282|Kristijan Kahlina|75|KL||Charlotte FC|MLS|Hırvatistan|0|77|73|73|74|41|74
-264173|Iván Romero|75|SNT|SLO/SLK/MOO|Levante UD|LALIGA EA SPORTS|İspanya|0|84|73|65|78|44|68
-215455|Bruno Petković|75|SNT|MOO|Kocaelispor|Trendyol Süper Lig|Hırvatistan|0|68|73|77|77|41|76
-275137|Valentin Atangana|75|MDO|MO|Al Ahli|ROSHN Saudi League|Fransa|0|69|58|67|74|72|72
-244889|Charles Vanhoutte|75|MDO|MO|Feyenoord|Eredivisie|Belçika|0|52|65|73|71|72|78
-257889|Kristijan Jakić|75|MDO|MO|FC Augsburg|Bundesliga|Hırvatistan|0|63|62|64|68|75|79
-260574|Lorenz Assignon|75|SĞB|SĞO|VfB Stuttgart|Bundesliga|Fransa|0|76|53|64|73|73|72
-84630|Kaiki|75|SLB|SLO|Como|Serie A Enilive|Brezilya|0|78|46|66|72|74|75
-237003|Samuele Birindelli|75|SĞB|STP/SĞO|Monza|Serie A Enilive|İtalya|0|87|55|66|73|69|61
-221551|Emanuel Mammana|75|STP||Vélez Sarsfield|LPF|Arjantin|0|75|48|65|70|75|78
-246690|Adam Bareiro|75|SNT||Boca Juniors|LPF|Paraguay|0|78|75|62|73|41|82
-245275|Toma Bašić|75|MO|MOO|Venezia|Serie A Enilive|Hırvatistan|0|40|71|76|74|74|75
-260653|Brooke Norton-Cuffy|75|SĞB|SĞO|Genoa|Serie A Enilive|İngiltere|0|82|49|66|75|70|68
-184941|Alexis Sánchez|75|SNT|MOO/MO|CF Montréal|MLS|Şili|0|69|77|77|78|48|61
-71532|Kees Smit|75|MO|MDO/MOO|AZ|Eredivisie|Hollanda|0|59|63|74|79|65|69
-263268|Yoann Cathline|75|SLK|MOO/SLO/MO|FC Utrecht|Eredivisie|Fransa|0|83|70|67|78|45|66
-71651|Josh Acheampong|75|STP|SĞB|Chelsea|Premier League|İngiltere|0|75|50|67|69|75|73
-272445|Álvaro Rodríguez|75|SNT|MOO|AFC Bournemouth|Premier League|Uruguay|0|82|72|64|76|38|77
-203486|Thorgan Hazard|75|MOO|SLK/SNT/MO|RC Lens|Ligue 1 McDonald's|Belçika|0|62|74|75|78|53|67
-246991|Liam Scales|75|STP||Celtic|Scottish Premiership|İrlanda Cumhuriyeti|0|66|56|66|64|74|83
-254310|Francés|75|STP|SĞB/SĞO|Girona FC|LALIGA HYPERMOTION|İspanya|0|75|46|68|68|75|77
-277426|Carlos Forbs|75|SĞO|SĞK/SLK/SLO|Club Brugge|1A Pro League|Portekiz|0|92|71|67|75|38|65
-222501|Timothy Castagne|75|SĞB|SĞO|Fulham|Premier League|Belçika|0|66|56|70|72|73|71
-248384|Ilia Gruev|75|MDO|MO|Leeds United|Premier League|Bulgaristan|0|64|57|74|72|72|69
-258715|Benedict Hollerbach|75|SNT|MOO|1. FSV Mainz 05|Bundesliga|Almanya|0|83|76|66|79|28|76
-244717|Antonino Gallo|75|SLB|SLO|Lecce|Serie A Enilive|İtalya|0|84|52|69|67|69|67
-268728|Anass Salah-Eddine|75|SLB|SLO|AS Roma|Serie A Enilive|Fas|0|78|45|71|77|70|67
-225085|Jonathan Bamba|75|SLK|SLO/MOO/MO|Chicago Fire FC|MLS|Fildişi Sahili|0|83|72|71|76|39|67
-219953|Embarba|75|SLK|SĞK/SLO/SĞO|UD Almería|LALIGA HYPERMOTION|İspanya|0|75|76|76|75|42|64
-254695|Franco Ibarra|75|MDO|MO/STP|Rosario Central|LPF|Arjantin|0|69|52|66|67|74|80
-246340|Mykhailo Mudryk|75|SLO|SLK|Chelsea|Premier League|Ukrayna|0|92|71|71|78|38|57
-248808|Aaron Hickey|75|SĞB|SLB/SĞO/SLO|Brentford|Premier League|İskoçya|0|69|56|70|74|74|64
-255533|Youssouf Ndayishimiye|75|STP|MDO|OGC Nice|Ligue 1 McDonald's|Burundi|0|66|49|68|71|75|78
-208335|Lukas Kübler|75|SĞB|STP/MDO|SC Freiburg|Bundesliga|Almanya|0|76|54|61|67|73|76
-77163|Ivan Smolčić|75|SĞB|SĞO|Como|Serie A Enilive|Hırvatistan|0|64|56|66|71|77|73
-244407|Pol Lozano|75|MDO|MO|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|64|60|72|68|72|71
-266331|Hugo Álvarez|75|SLO|SĞO/SLK/SĞK|Celta|LALIGA EA SPORTS|İspanya|0|69|68|73|76|62|59
-251156|Adriano Bertaccini|75|SNT|SĞO/SLK/MOO|RSC Anderlecht|1A Pro League|Belçika|0|90|75|62|77|29|73
-258607|Toti|75|STP||Wolves|EFL Championship|Portekiz|0|77|47|65|66|75|76
-262568|Tristan Crama|75|STP|SĞB|Millwall|EFL Championship|Fransa|0|68|51|63|67|75|82
-220969|Niclas Eliasson|75|SĞO|SLO/SĞK|AEK Athens|Hellas Liga|İsveç|0|86|65|73|76|41|65
-246139|Iñaki Peña|75|KL||Panathinaikos|Hellas Liga|İspanya|0|74|72|74|77|35|74
-270983|Clayton|75|SNT||Olympiacos FC|Hellas Liga|Brezilya|0|77|76|66|72|37|78
-271807|Ethan Nwaneri|75|SĞK|SĞO|Arsenal|Premier League|İngiltere|0|81|69|74|77|50|54
-253433|Femi Azeez|75|SĞO|SLO/SĞK/SLK|Millwall|EFL Championship|Nijerya|0|78|70|73|75|41|68
-277823|Daniel Peretz|75|KL||Southampton|EFL Championship|İsrail|0|74|75|73|77|35|71
-234371|Rémy Descamps|75|KL||OL|Ligue 1 McDonald's|Fransa|0|74|72|65|76|43|75
-233267|Matt Turner|75|KL||New England|MLS|Amerika Birleşik Devletleri|0|75|72|69|75|40|74
-260651|Bénie Traoré|75|SLO|SĞO/SLK/SĞK|New York City FC|MLS|Fildişi Sahili|0|88|74|64|79|32|68
-234078|Orel Mangala|75|MDO|MO|Getafe CF|LALIGA EA SPORTS|Belçika|0|58|57|70|77|71|72
-226078|Trezeguet|75|SLO|SLK/MOO/MO|Al Riyadh|ROSHN Saudi League|Mısır|0|77|72|71|78|36|71
-74310|Nicolò Savona|75|SĞB|SĞO|Nott. Forest|Premier League|İtalya|0|68|53|69|69|74|71
-242908|Jack Clarke|75|SLO|SLK|Ipswich|Premier League|İngiltere|0|78|73|70|78|42|63
-253167|Félix Correia|75|SLO|SĞO/SLK/SĞK|LOSC Lille|Ligue 1 McDonald's|Portekiz|0|84|69|69|76|42|64
-199803|Daniel Batz|75|KL||M'gladbach|Bundesliga|Almanya|0|76|73|67|78|35|75
-277689|Conrad Harder|75|SNT||RB Leipzig|Bundesliga|Danimarka|0|79|76|66|72|30|81
-261654|Omar El Hilali|75|SĞB|STP/MDO|RCD Espanyol|LALIGA EA SPORTS|Fas|0|82|41|65|67|72|77
-260236|Dorgeles Nene|75|SĞO|SLO/SĞK/SLK|Fenerbahçe|Trendyol Süper Lig|Mali|0|85|73|69|76|39|62
-189117|Roman Bürki|75|KL||St. Louis CITY SC|MLS|İsviçre|0|74|75|60|75|46|73
-271414|Karl Edouard Etta Eyong|75|SNT||Levante UD|LALIGA EA SPORTS|Kamerun|0|77|74|61|70|45|76
-240702|Roman Yaremchuk|75|SNT||Olympiacos FC|Hellas Liga|Ukrayna|0|70|75|69|69|45|75
-245977|Kiril Despodov|75|SĞK|SĞO/SLO|PAOK FC|Hellas Liga|Bulgaristan|0|82|77|73|75|28|68
-199669|Leandro González Pirez|75|STP||Estudiantes|LPF|Arjantin|0|67|53|61|65|74|83
-256402|Carlos Alcaraz|75|MOO|MO/MDO|Everton|Premier League|Arjantin|0|71|71|73|78|46|63
-278399|Gonzalo|75|SNT||Fulham|Premier League|İspanya|0|72|76|64|71|46|73
-224030|Maxime Lopez|75|MO|MDO/MOO|Paris FC|Ligue 1 McDonald's|Fransa|0|60|68|77|79|64|54
-236760|Kike Pérez|75|MO|MDO|Venezia|Serie A Enilive|İspanya|0|55|65|72|75|64|71
-263829|Vitinha|75|SNT|MOO|Genoa|Serie A Enilive|Portekiz|0|73|76|67|77|38|71
-219792|Baptiste Santamaría|75|MO|MDO|PAOK FC|Hellas Liga|Fransa|0|42|67|72|74|72|75
-248712|Oh Hyeon Gyu|75|SNT||Beşiktaş|Trendyol Süper Lig|Kore Cumhuriyeti|0|78|75|55|69|43|82
-206254|Miroslav Stevanović|75|SĞO|MOO/SĞK/MO|Servette FC|Brack Super League|Bosna Hersek|0|77|70|75|72|39|69
-276633|Nobel Mendy|75|STP|SLB|Hull City|Premier League|Senegal|0|80|46|58|62|73|82
-232360|Gaëtan Perrin|75|SĞO|SLO/SĞK/SLK|LOSC Lille|Ligue 1 McDonald's|Fransa|0|79|71|75|76|37|63
-279702|Samir El Mourabet|75|MO|MDO|Strasbourg|Ligue 1 McDonald's|Fas|0|59|65|67|74|71|65
-222331|Lukas Klostermann|75|STP|SĞB|RB Leipzig|Bundesliga|Almanya|0|76|49|62|67|75|72
-232805|Bernardo|75|SLB|STP|TSG Hoffenheim|Bundesliga|Brezilya|0|66|53|63|68|75|76
-243034|Alfon|75|SLK|SLO/MOO/SNT|Sevilla FC|LALIGA EA SPORTS|İspanya|0|76|73|71|77|38|66
-243647|Altay Bayındır|75|KL||Celta|LALIGA EA SPORTS|Türkiye|0|77|72|70|77|30|75
-210897|Chancel Mbemba|75|STP||Al Diriyah|ROSHN Saudi League|Congo DR|0|65|56|64|67|75|74
-274913|Christopher Bonsu Baah|75|SLO|SĞO/SLK/SĞK|Al Qadsiah|ROSHN Saudi League|Gana|0|87|66|66|79|34|69
-248231|Hernán López Muñoz|75|MOO|SĞK/SĞO/MO|Argentinos Jrs.|LPF|Arjantin|0|85|69|70|79|36|62
-248342|Torbjørn Heggem|75|STP||Bologna|Serie A Enilive|Norveç|0|69|48|61|66|74|82
-265800|Ferran Jutglà|75|SNT|SĞK/SLK/MOO|Celta|LALIGA EA SPORTS|İspanya|0|75|76|66|77|29|77
-235471|Bartosz Nowak|75|MOO|SLK/SLO/SNT|GKS Katowice|Ekstraklasa|Polonya|0|68|70|76|76|45|65
-239203|Grégoire Coudert|75|KL||Burnley|EFL Championship|Fransa|0|74|72|69|77|34|73
-268573|Federico Baschirotto|75|STP||Cremonese|Serie BKT|İtalya|0|64|53|60|58|74|90
-262265|Matthieu Epolo|75|KL||Standard Liège|1A Pro League|Congo DR|0|77|71|68|76|32|74
-190815|Daley Blind|75|STP|SLB/MO|Ajax|Eredivisie|Hollanda|0|34|62|82|75|77|68
-239356|Azor Matusiwa|75|MDO|MO|Ipswich|Premier League|Hollanda|0|57|53|67|69|73|79
-263908|Bradley Locko|75|SLB|SLO|Stade Brestois|Ligue 1 McDonald's|Fransa|0|73|50|63|71|74|67
-262151|Ezequiel Fernández|75|MDO|MO|Leverkusen|Bundesliga|Arjantin|0|61|47|67|72|73|78
-268312|Saël Kumbedi|75|SĞB|SĞO|VfL Wolfsburg|Bundesliga 2|Fransa|0|77|45|68|76|70|62
-258494|Larrubia|75|SĞK|SĞO|Málaga CF|LALIGA EA SPORTS|İspanya|0|84|67|69|80|38|59
-239267|Afimico Pululu|75|SNT|MOO|Al Hazem|ROSHN Saudi League|Congo DR|0|85|74|59|77|27|75
-193881|Filip Đuričić|75|MOO|SLO/MO|APOEL FC|Liga Cyprus|Sırbistan|0|71|73|74|77|42|60
-243456|Brian White|75|SNT||Whitecaps FC|MLS|Amerika Birleşik Devletleri|0|77|74|52|68|46|78
-276211|Alexandros Kyziridis|75|SLK|SLO/SĞO/SĞK|Çorum Futbol Kulübü|Trendyol Süper Lig|Yunanistan|0|83|73|73|76|25|65
-261307|Veljko Birmančević|75|SLK|SNT/SĞK/SLO|Sparta Praha|Česká Liga|Sırbistan|0|78|71|73|78|38|57
-241907|Diego Rossi|75|MOO|SNT|Monterrey|Liga BBVA MX|Uruguay|0|85|73|70|76|34|57
-274187|Gabriel Pereira|75|STP||F.C. København|Metropolitan Division|Brezilya|0|71|39|62|67|73|82
-80376|Rio Ngumoha|75|SLO|SLK|Liverpool|Premier League|İngiltere|0|90|71|68|79|37|49
-267702|Kamory Doumbia|75|MOO|MO|Stade Brestois|Ligue 1 McDonald's|Mali|0|67|70|71|78|59|49
-211368|Bruma|75|SLK|SLO|SL Benfica|Liga Portugal|Portekiz|0|81|74|70|78|32|59
-243169|Yanis Begraoui|75|SNT|MOO/SĞO/SĞK|Estoril Praia|Liga Portugal|Fas|0|77|76|66|76|32|67
-269292|Gianluca Prestianni|75|SĞK|SĞO/MOO/SNT|SL Benfica|Liga Portugal|Arjantin|0|87|64|65|81|44|53
-262314|Jonatan Braut Brunes|75|SNT||Sparta Praha|Česká Liga|Norveç|0|78|74|57|70|37|78
-270519|William Osula|75|SNT||Newcastle Utd|Premier League|Danimarka|0|88|73|60|76|25|71
-253121|Issa Soumaré|75|SLO|SNT/SLK|Stade Rennais FC|Ligue 1 McDonald's|Senegal|0|83|68|68|75|37|62
-262102|Ruben Kluivert|75|STP||OL|Ligue 1 McDonald's|Hollanda|0|85|34|58|65|74|77
-265774|Koni De Winter|75|STP||Milano FC|Serie A Enilive|Belçika|0|73|40|60|67|76|77
-224146|Jesús Imaz|75|MOO|MO/SNT/MDO|Jagiellonia|Ekstraklasa|İspanya|0|70|74|72|78|35|64
-255874|Federico Pereira|75|STP|SĞB|Toluca FC|Liga BBVA MX|Uruguay|0|73|44|57|63|78|78
-208620|Omar Mascarell|75|MDO|MO/STP|Al Khaleej|ROSHN Saudi League|Ekvator Ginesi|0|44|63|70|72|73|71
-220031|Oli McBurnie|75|SNT||Hull City|Premier League|İskoçya|0|59|76|66|71|36|84
-235642|Ryan Yates|75|MDO|MO|Nott. Forest|Premier League|İngiltere|0|47|61|67|67|75|75
-268131|CJ Egan-Riley|75|STP||OM|Ligue 1 McDonald's|İngiltere|0|80|32|61|66|74|79
-234819|Guilherme|75|SLO|SLK|Houston Dynamo|MLS|Brezilya|0|85|74|67|76|26|64
-199110|Luis Muriel|75|SNT|MOO|Junior|CONMEBOL Libertadores|Kolombiya|0|69|77|73|79|29|65
-204060|Tjaronn Chery|75|MOO|MO|N.E.C. Nijmegen|Eredivisie|Surinam|0|62|79|75|75|29|71
-246548|Osame Sahraoui|75|SLO|MOO/SLK/SNT|LOSC Lille|Ligue 1 McDonald's|Fas|0|81|63|68|81|45|53
-240777|Luca Ranieri|75|STP||Fiorentina|Serie A Enilive|İtalya|0|74|42|60|68|75|72
-252793|Taylor Harwood-Bellis|75|STP||Southampton|EFL Championship|İngiltere|0|65|43|62|66|75|79
-74896|Franjo Ivanović|75|SNT||RC Lens|Ligue 1 McDonald's|Hırvatistan|0|74|76|66|72|29|73
-245992|Billy Gilmour|75|MO|MDO|SSC Napoli|Serie A Enilive|İskoçya|0|55|59|76|77|71|52
-248385|Roberto Piccoli|75|SNT||Bologna|Serie A Enilive|İtalya|0|79|75|56|67|35|78
-266256|Akor Jerome Adams|75|SNT||Venezia|Serie A Enilive|Nijerya|0|76|76|60|70|30|78
-261195|Ernest Muçi|75|MOO|SLO/SĞO/SLK|Trabzonspor|Trendyol Süper Lig|Arnavutluk|0|76|73|75|77|32|57
-247335|Wilson Isidor|75|SNT||Sunderland|Premier League|Haiti|0|76|74|62|72|32|73
-234612|Jonathan Ikoné|75|SĞO|SĞK|Paris FC|Ligue 1 McDonald's|Fransa|0|79|67|72|80|35|56
-256800|Jakob Breum|75|MOO|MDO/MO|AS Saint-Étienne|Ligue 2 BKT|Danimarka|0|66|72|73|77|38|63
-266236|Arijon Ibrahimović|75|SLO|SĞO/SLK/SĞK|FC Bayern München|Bundesliga|Almanya|0|85|68|71|77|30|58
-199254|João Pedro|75|SNT||Atltico de SL|Liga BBVA MX|İtalya|0|62|77|70|74|38|68
-251105|Dejan Joveljić|75|SNT||Sounders FC|MLS|Sırbistan|0|76|75|62|70|32|73
-265578|Ilias Akhomach|75|SĞK|SĞO|Villarreal CF|LALIGA EA SPORTS|Fas|0|77|71|71|77|32|60
-267976|Pablo Torre|75|MOO|MO/SLO/MDO|RCD Mallorca|LALIGA HYPERMOTION|İspanya|0|71|66|77|76|45|53
-246186|Arthur Cabral|75|SNT||Botafogo|CONMEBOL Sudamericana|Brezilya|0|67|76|63|73|31|78
-270532|Dženan Pejčinović|75|SNT||VfB Stuttgart|Bundesliga|Almanya|0|76|75|59|73|31|73
-186537|Cristhian Stuani|75|SNT||Girona FC|LALIGA HYPERMOTION|Uruguay|0|53|78|68|68|49|71
-277025|Sampson Dweh|75|STP|SĞB|Viktoria Plzeň|Česká Liga|Liberya|0|73|34|62|68|74|76
-226777|Cyle Larin|75|SNT||Southampton|EFL Championship|Kanada|0|70|75|66|70|28|77
-143076|Alejandro Gómez|75|MOO|SNT|Padova|Serie BKT|Arjantin|0|76|74|74|76|39|47
-265726|César Tárrega|75|STP||Valencia CF|LALIGA EA SPORTS|İspanya|0|60|45|60|66|75|80
-248698|Valeriy Bondar|75|STP|SĞB/SLB|Shakhtar Don.|Ukrayina Liha|Ukrayna|0|72|35|64|65|76|74
-258911|Tolu Arokodare|75|SNT||Ajax|Eredivisie|Nijerya|0|76|74|56|65|31|82
-236988|Eddie Nketiah|75|SNT||Crystal Palace|Premier League|İngiltere|0|80|75|64|76|25|64
-236524|Anel Ahmedhodžić|75|STP||Burnley|EFL Championship|Bosna Hersek|0|69|41|59|60|75|80
-222429|Andrés Cubas|75|MDO|MO|Whitecaps FC|MLS|Paraguay|0|69|47|67|71|74|56
-241522|Jonas Wind|75|SNT|MOO|SC Braga|Liga Portugal|Danimarka|0|52|76|71|75|36|74
-242195|Mark McKenzie|75|STP||Toulouse FC|Ligue 1 McDonald's|Amerika Birleşik Devletleri|0|77|36|51|66|75|78
-278780|Finn Jeltsch|75|STP||VfB Stuttgart|Bundesliga|Almanya|0|72|38|60|65|75|73
-269312|Tommaso Baldanzi|75|MOO|MO|Genoa|Serie A Enilive|İtalya|0|76|72|72|76|45|42
-274906|Mojmír Chytil|75|SNT||Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|73|74|56|70|29|81
-252021|Thijs Dallinga|75|SNT|MOO|1. FC Köln|Bundesliga|Hollanda|0|67|74|67|72|38|64
-277799|Andrej Ilić|75|SNT||Union Berlin|Bundesliga|Sırbistan|0|71|71|58|69|31|81
-223197|Enes Ünal|75|SNT||Getafe CF|LALIGA EA SPORTS|Türkiye|0|53|78|68|74|40|68
-246785|Bryan Gil|75|SLK|SLO/SĞO/SLB|Girona FC|LALIGA HYPERMOTION|İspanya|0|84|67|73|78|31|48
-266797|Gastón Álvarez|75|STP|SLB/MDO|Al Qadsiah|ROSHN Saudi League|Uruguay|0|76|27|59|65|76|78
-239207|Maximiliano Gómez|75|SNT||Nacional|CONMEBOL Libertadores|Uruguay|0|58|75|68|68|32|80
-279836|Álvaro Montoro|75|SLO|MOO/SLK/MO|Botafogo|CONMEBOL Sudamericana|Arjantin|0|82|61|74|80|33|51
-231448|Reiss Nelson|75|SĞO|SLO/SĞK/SLK|Arsenal|Premier League|İngiltere|0|76|69|72|79|36|48
-269964|Léo Scienza|75|SLO|SLK/MOO|Southampton|EFL Championship|Brezilya|0|80|70|71|78|28|53
-272785|Christian Mawissa|75|STP|SLB|AS Monaco|Ligue 1 McDonald's|Fransa|0|79|31|57|64|75|74
-232873|Koki Machida|75|STP||TSG Hoffenheim|Bundesliga|Japonya|0|72|40|60|56|75|77
-231391|João Carvalho|75|MOO|SLK/SLO/MO|Estoril Praia|Liga Portugal|Portekiz|0|72|71|76|77|33|51
-224444|Haris Belkebla|75|MDO|MO|Angers SCO|Ligue 1 McDonald's|Cezayir|0|43|49|71|71|70|75
-256782|Sebastian Nanasi|75|MOO|SLO/MO/SLK|Strasbourg|Ligue 1 McDonald's|İsveç|0|67|65|73|79|32|63
-245132|Denys Popov|75|STP|SĞB/MDO|Dynamo Kyiv|Ukrayina Liha|Ukrayna|0|65|42|55|64|75|78
-259748|Martin Vitík|75|STP||Bologna|Serie A Enilive|Çek Cumhuriyeti|0|70|39|57|62|75|75
-220534|Sebastiano Luperto|75|STP||Cremonese|Serie BKT|İtalya|0|55|48|60|62|77|76
-70971|Sorriso|75|SĞO|SLO/SĞK/SLK|FC Famalicão|Liga Portugal|Brezilya|0|80|72|68|76|30|52
-75087|Ayden Heaven|75|STP||Man Utd|Premier League|İngiltere|0|69|31|59|67|76|74
-241585|Igor Julio|75|STP|SLB|Brighton|Premier League|Brezilya|0|62|42|61|57|75|79
-74871|Arthur Chaves|75|STP||TSG Hoffenheim|Bundesliga|Brezilya|0|81|37|52|54|76|76
-253416|Raúl García|75|SNT|MOO|CA Osasuna|LALIGA EA SPORTS|İspanya|0|68|76|63|70|29|70
-258139|Raúl Moro|75|SLK|SLO/SĞO/SĞK|CA Osasuna|LALIGA EA SPORTS|İspanya|0|84|66|70|78|27|51
-244793|Tomáš Chorý|75|SNT||Slavia Praha|Česká Liga|Çek Cumhuriyeti|0|57|75|60|64|32|88
-79629|Jair Cunha|75|STP||Nott. Forest|Premier League|Brezilya|0|67|38|59|58|74|79
-242663|Sebastiaan Bornauw|75|STP||Hamburger SV|Bundesliga|Belçika|0|64|45|61|57|75|73
-192678|Kike García|75|SNT|MOO|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|45|78|66|69|44|73
-222045|Craig Halkett|75|STP||Hearts|Scottish Premiership|İskoçya|0|49|51|60|62|75|77
-236355|Luiz Felipe|75|STP||Rayo Vallecano|LALIGA EA SPORTS|İtalya|0|69|29|61|67|75|73
-240289|Calero|75|STP||Málaga CF|LALIGA EA SPORTS|İspanya|0|53|42|66|67|76|70
-266895|Nicolò Tresoldi|75|SNT||Club Brugge|1A Pro League|Almanya|0|78|72|56|74|22|71
-243530|Mujaid|75|STP||KRC Genk|1A Pro League|İspanya|0|56|41|63|59|73|80
-235619|Marcus Edwards|75|SĞO|SĞK|Burnley|EFL Championship|İngiltere|0|80|68|70|80|30|44
-247248|Moustapha Mbow|75|STP||Paris FC|Ligue 1 McDonald's|Senegal|0|70|36|54|60|74|78
-263193|El Chadaille Bitshiabu|75|STP||RB Leipzig|Bundesliga|Fransa|0|67|36|60|56|74|79
-262396|Jay Idzes|75|STP||Sassuolo|Serie A Enilive|Endonezya|0|43|47|62|62|75|83
-253257|Sebastián Cáceres|75|STP||Club América|Liga BBVA MX|Uruguay|0|60|41|54|61|78|78
-269181|Diego Coppola|75|STP||Paris FC|Ligue 1 McDonald's|İtalya|0|60|40|58|60|76|77
-268474|Lorenzo Lucca|75|SNT||SSC Napoli|Serie A Enilive|İtalya|0|61|77|59|65|34|75
-235405|Dara O'Shea|75|STP||Ipswich|Premier League|İrlanda Cumhuriyeti|0|69|33|56|58|75|79
-233216|Phillip Tietz|75|SNT||1. FSV Mainz 05|Bundesliga|Almanya|0|52|76|57|68|34|83
-227945|Stuart Findlay|75|STP||Hearts|Scottish Premiership|İskoçya|0|59|45|60|53|75|78
-258439|Ousmane Camara|75|STP||Angers SCO|Ligue 1 McDonald's|Mali|0|47|50|60|58|74|80
-242569|Francisco Álvarez|75|STP||Argentinos Jrs.|LPF|Arjantin|0|67|31|53|63|75|80
-235842|Andrea Pinamonti|75|SNT||Sassuolo|Serie A Enilive|İtalya|0|64|77|59|72|29|67
-233097|Rick van Drongelen|75|STP||Panathinaikos|Hellas Liga|Hollanda|0|62|30|61|60|74|80
-264191|Gustaf Lagerbielke|75|STP||SC Braga|Liga Portugal|İsveç|0|52|37|61|64|74|78
-219581|Samuel Gigot|75|STP||Latium|Serie A Enilive|Fransa|0|55|38|62|60|75|73
-256008|Morato|75|STP|SLB|Nott. Forest|Premier League|Brezilya|0|53|37|57|60|75|80
-244349|Johan Vásquez|75|STP||Genoa|Serie A Enilive|Meksika|0|53|35|60|62|77|74
-233814|Jhohan Romaña|75|STP||Club Len|Liga BBVA MX|Kolombiya|0|68|29|52|56|74|81
-252072|Santiago Ramos Mingo|75|STP||Bahia|Liga do Brasil|Arjantin|0|59|38|56|59|76|72
-231633|Issa Diop|75|STP||Ipswich|Premier League|Fas|0|57|37|55|57|75|78
-225974|Scott McKenna|75|STP||Dinamo Zagreb|Liga Hrvatska|İskoçya|0|60|32|51|56|76|80
-264401|Bamo Meïté|75|STP||OM|Ligue 1 McDonald's|Fildişi Sahili|0|61|33|51|58|76|75
-245426|Marash Kumbulla|75|STP||Rayo Vallecano|LALIGA EA SPORTS|Arnavutluk|0|54|35|55|58|77|74
-258782|Ardian Ismajli|75|STP||Torino|Serie A Enilive|Arnavutluk|0|62|30|49|62|79|68
-262027|Tarik Muharemović|75|STP||Leeds United|Premier League|Bosna Hersek|0|57|23|54|61|76|78
-260931|Zeno Van den Bosch|75|STP||Union Berlin|Bundesliga|Belçika|0|54|28|66|53|75|73
-238717|Ethan Pinnock|75|STP||Brentford|Premier League|Jamaika|0|52|36|55|59|77|69
-245410|Montassar Talbi|75|STP||FC Lorient|Ligue 1 McDonald's|Tunus|0|54|30|47|57|76|78
-278340|Pietro Comuzzo|75|STP||Torino|Serie A Enilive|İtalya|0|52|31|52|60|77|69
-240900|Unai Núñez|75|STP|SĞB|RCD Espanyol|LALIGA EA SPORTS|İspanya|0|62|24|51|51|75|76
-222286|Gautier Lloris|75|STP||Stade Brestois|Ligue 1 McDonald's|Fransa|0|35|36|54|56|76|78
 </script>
 <script>
 'use strict';
-/* ---------- veri: EA SPORTS FC 27 resmi reyting veritabanı, erkek, 75+ temel altın kartlar ---------- */
+/* ---------- veri: EA SPORTS FC 27 resmi reyting veritabanı, erkek, 80+ temel altın kartlar ---------- */
 var P = {}, PIDS = [];
 (function(){
   var lines = document.getElementById('pdata').textContent.split('\n'), i, a, pos;
@@ -2028,71 +698,210 @@ var FORMS = {
 var FORM_NAMES = Object.keys(FORMS);
 function slotsOf(f){ var r = FORMS[f], o = [], i; for(i=0;i<r.length;i++) o = o.concat(r[i]); return o; }
 var ST_OUT = ['HIZ','ŞUT','PAS','DRİ','DEF','FİZ'], ST_GK = ['ATL','ELK','DEG','REF','HIZ','POZ'];
-var PASS_OPTS = [3,5,8];
 
 /* ---------- saf oyun mantığı ---------- */
+var BUDGETS = [100,200,300], STAR_MIN = 87, STAR_LOTS = 5, XI = 11, SQ = 18;
 function newRoom(name, device){
-  return {v:1, rev:0, phase:'lobby', passes:5, names:[name,''], devices:[device,''], forms:['4-3-3','4-3-3'],
-    turn:0, first:0, card:null, offer:null, squads:[[],[]], passLeft:[5,5], used:[], last:null, games:0};
+  return {v:2, rev:0, phase:'lobby', budget:200, names:[name,''], devices:[device,''], forms:['4-3-3','4-3-3'],
+    squads:[[],[]], money:[200,200], lot:null, place:null, used:[], lotNo:0, starAt:[], nextOpen:0, last:null, games:0, match:null};
 }
-function emptySquad(){ var a = [], i; for(i=0;i<11;i++) a.push(0); return a; }
-function startGame(r){
-  r.phase = 'draft'; r.squads = [emptySquad(), emptySquad()]; r.passLeft = [r.passes, r.passes];
-  r.used = []; r.card = null; r.offer = null; r.last = null;
-  r.first = r.games ? 1 - r.first : (Math.random() < .5 ? 0 : 1); r.turn = r.first; r.games = (r.games||0) + 1;
-}
-function fits(r, seat, id){
-  var p = P[id], sl = slotsOf(r.forms[seat]), sq = r.squads[seat], o = [], i;
+function emptySquad(){ var a = [], i; for(i=0;i<SQ;i++) a.push(0); return a; }
+function empties(r, s){ var n = 0, i; for(i=0;i<SQ;i++) if(!r.squads[s][i]) n++; return n; }
+function countOf(r, s){ return r.squads[s].length ? SQ - empties(r, s) : 0; }
+function xiFits(r, s, id){
+  var p = P[id], sl = slotsOf(r.forms[s]), sq = r.squads[s], o = [], i;
   if(!p) return o;
-  for(i=0;i<11;i++) if(!sq[i] && p.all.indexOf(sl[i]) >= 0) o.push(i);
+  for(i=0;i<XI;i++) if(!sq[i] && p.all.indexOf(sl[i]) >= 0) o.push(i);
   return o;
 }
-function hasEmpty(r, seat){ return r.squads[seat].indexOf(0) >= 0; }
-function taken(r){ var t = {}, i, s; for(s=0;s<2;s++) for(i=0;i<11;i++) if(r.squads[s][i]) t[r.squads[s][i]] = 1; for(i=0;i<r.used.length;i++) t[r.used[i]] = 1; return t; }
-function candidates(r, seat){
-  var t = taken(r), o = [], i;
-  for(i=0;i<PIDS.length;i++) if(!t[PIDS[i]] && fits(r, seat, PIDS[i]).length) o.push(PIDS[i]);
+function benchFree(r, s){ var i; for(i=XI;i<SQ;i++) if(!r.squads[s][i]) return i; return -1; }
+function placeOpts(r, s, id){ var o = xiFits(r, s, id), b = benchFree(r, s); if(b >= 0) o.push(b); return o; }
+/* Kalan her boş yer için en az 1 TL ayrılır; kimse kadrosunu dolduramayacak hale düşmez. */
+function maxBid(r, s){ return r.money[s] - (empties(r, s) - 1); }
+function taken(r){
+  var t = {}, i, s;
+  for(s=0;s<2;s++) for(i=0;i<SQ;i++) if(r.squads[s][i]) t[r.squads[s][i]] = 1;
+  for(i=0;i<r.used.length;i++) t[r.used[i]] = 1;
+  if(r.lot) t[r.lot.id] = 1; if(r.place) t[r.place.id] = 1;
+  return t;
+}
+function lotCandidates(r){
+  var t = taken(r), o = [], i, id;
+  for(i=0;i<PIDS.length;i++){ id = PIDS[i]; if(!t[id] && (placeOpts(r, 0, id).length || placeOpts(r, 1, id).length)) o.push(id); }
   return o;
 }
-function advance(r, from, passed){
-  var other = 1 - from;
-  r.card = null; r.offer = null;
-  if(hasEmpty(r, other)){ r.turn = other; if(passed && fits(r, other, passed).length) r.offer = passed; }
-  else if(hasEmpty(r, from)) r.turn = from;
-  else r.phase = 'done';
+/* Kart seçimi: süperstar turunda 87+ arasından; diğer turlarda önce reyting, sonra oyuncu çekilir.
+   Reyting ağırlığı o reytingteki oyuncu sayısının karekökü, böylece yüksek reytingler de sık gelir. */
+function pickCard(c, star, rnd){
+  var i, g = {}, keys = [], tot = 0, x, pool;
+  if(star){ pool = c.filter(function(id){ return P[id].ovr >= STAR_MIN; }); if(pool.length) return pool[Math.floor(rnd() * pool.length)]; }
+  for(i=0;i<c.length;i++){ x = P[c[i]].ovr; if(!g[x]){ g[x] = []; keys.push(x); } g[x].push(c[i]); }
+  for(i=0;i<keys.length;i++) tot += Math.sqrt(g[keys[i]].length);
+  x = rnd() * tot;
+  for(i=0;i<keys.length;i++){ x -= Math.sqrt(g[keys[i]].length); if(x <= 0) break; }
+  pool = g[keys[Math.min(i, keys.length - 1)]];
+  return pool[Math.floor(rnd() * pool.length)];
 }
-function actDraw(r, seat, rnd){
-  if(r.phase !== 'draft' || r.turn !== seat || r.card) return false;
-  var c = candidates(r, seat); if(!c.length) return false;
-  if(r.offer){ r.last = {s:seat, t:'red', id:r.offer}; r.offer = null; }
-  r.card = c[Math.floor((rnd === undefined ? Math.random() : rnd) * c.length)];
-  r.used.push(r.card);
+function drawLot(r, rnd){
+  rnd = rnd || Math.random;
+  var c = lotCandidates(r), can, op, id, star;
+  if(!c.length && r.used.length){ r.used = []; c = lotCandidates(r); }
+  if(!c.length){ finish(r, rnd); return; }
+  r.lotNo++; star = r.starAt.indexOf(r.lotNo) >= 0;
+  id = pickCard(c, star, rnd);
+  can = [placeOpts(r, 0, id).length > 0, placeOpts(r, 1, id).length > 0];
+  op = r.nextOpen; r.nextOpen = 1 - r.nextOpen; if(!can[op]) op = 1 - op;
+  r.lot = {id:id, bid:0, by:-1, turn:op, opener:op, passed:[false,false], can:can, star:star && P[id].ovr >= STAR_MIN};
 }
-function actTake(r, seat, slot, fromOffer){
-  if(r.phase !== 'draft' || r.turn !== seat) return false;
-  var id = fromOffer ? r.offer : r.card;
-  if(!id || fits(r, seat, id).indexOf(slot) < 0) return false;
-  r.squads[seat][slot] = id; r.last = {s:seat, t:fromOffer ? 'kap' : 'al', id:id};
-  advance(r, seat, null);
+function startGame(r, rnd){
+  rnd = rnd || Math.random;
+  var i, n, a = [];
+  r.phase = 'draft'; r.squads = [emptySquad(), emptySquad()]; r.money = [r.budget, r.budget];
+  r.used = []; r.lot = null; r.place = null; r.last = null; r.match = null; r.lotNo = 0;
+  while(a.length < STAR_LOTS){ n = 1 + Math.floor(rnd() * 30); if(a.indexOf(n) < 0) a.push(n); }
+  r.starAt = a; r.nextOpen = r.games ? 1 - (r.games % 2) : (rnd() < .5 ? 0 : 1); r.games = (r.games||0) + 1;
+  drawLot(r, rnd);
 }
-function actPass(r, seat){
-  if(r.phase !== 'draft' || r.turn !== seat || !r.card || r.passLeft[seat] < 1) return false;
-  var id = r.card; r.passLeft[seat]--; r.last = {s:seat, t:'pas', id:id};
-  advance(r, seat, id);
+function next(r, rnd){ if(empties(r, 0) + empties(r, 1) === 0) finish(r, rnd); else drawLot(r, rnd); }
+function sell(r, rnd){
+  var l = r.lot, w = l.by, o;
+  r.money[w] -= l.bid; r.last = {t:'sat', s:w, id:l.id, price:l.bid};
+  r.place = {s:w, id:l.id, price:l.bid}; r.lot = null;
+  o = placeOpts(r, w, l.id);
+  if(o.length === 1) actPlace(r, w, o[0], rnd);
 }
-function sumOvr(r, seat){ var s = 0, i; for(i=0;i<11;i++) if(r.squads[seat][i]) s += P[r.squads[seat][i]].ovr; return s; }
-function countOf(r, seat){ var n = 0, i; for(i=0;i<11;i++) if(r.squads[seat][i]) n++; return n; }
-/* Kimya: her oyuncu 0–3. Aynı kulüpten her takım arkadaşı 2, (kulüp farklıysa) aynı ligden 1, aynı ülkeden 1 puan; her 2 puan 1 kimya. */
-function chem(r, seat){
-  var sq = r.squads[seat], tot = 0, i, j, a, b, pts;
-  for(i=0;i<11;i++){ if(!sq[i]) continue; a = P[sq[i]]; pts = 0;
-    for(j=0;j<11;j++){ if(j === i || !sq[j]) continue; b = P[sq[j]];
+/* Rakip pas geçtiyse ya da karta yeri yoksa kart en düşük fiyattan (1 TL) alınır. */
+function soleBidder(r, s){ var l = r.lot, o = 1 - s; return l.by < 0 && (!l.can[o] || l.passed[o]); }
+function actBid(r, s, amt, rnd){
+  var l = r.lot, o = 1 - s;
+  if(r.phase !== 'draft' || !l || r.place || l.turn !== s || !l.can[s]) return false;
+  if(soleBidder(r, s)) amt = 1;
+  amt = Math.floor(amt);
+  if(!(amt > l.bid) || amt > maxBid(r, s)) return false;
+  l.bid = amt; l.by = s;
+  if(l.can[o] && !l.passed[o] && maxBid(r, o) > amt) l.turn = o; else sell(r, rnd);
+}
+function actPass(r, s, rnd){
+  var l = r.lot, o = 1 - s;
+  if(r.phase !== 'draft' || !l || r.place || l.turn !== s) return false;
+  if(l.by >= 0){ sell(r, rnd); return; }
+  l.passed[s] = true;
+  if(l.can[o] && !l.passed[o]){ l.turn = o; return; }
+  r.used.push(l.id); r.last = {t:'yan', id:l.id}; r.lot = null; next(r, rnd);
+}
+function actPlace(r, s, slot, rnd){
+  var pl = r.place;
+  if(r.phase !== 'draft' || !pl || pl.s !== s || placeOpts(r, s, pl.id).indexOf(slot) < 0) return false;
+  r.squads[s][slot] = pl.id; r.place = null; next(r, rnd);
+}
+function sumOvr(r, s){ var t = 0, i; for(i=0;i<XI;i++) if(r.squads[s][i]) t += P[r.squads[s][i]].ovr; return t; }
+/* Kimya (ilk 11): her oyuncu 0–3. Aynı kulüpten her takım arkadaşı 2, (kulüp farklıysa) aynı ligden 1, aynı ülkeden 1 puan; her 2 puan 1 kimya. */
+function chem(r, s){
+  var sq = r.squads[s], tot = 0, i, j, a, b, pts;
+  for(i=0;i<XI;i++){ if(!sq[i]) continue; a = P[sq[i]]; pts = 0;
+    for(j=0;j<XI;j++){ if(j === i || !sq[j]) continue; b = P[sq[j]];
       if(a.club === b.club) pts += 2; else if(a.league === b.league) pts += 1;
       if(a.nat === b.nat) pts += 1; }
     tot += Math.min(3, Math.floor(pts / 2)); }
   return tot;
 }
-function score(r, seat){ return sumOvr(r, seat) + chem(r, seat); }
+
+/* ---------- maç simülasyonu ---------- */
+var LINE = {SNT:'A',SLK:'A','SĞK':'A',MOO:'A',MO:'M',MDO:'M',SLO:'M','SĞO':'M',STP:'D',SLB:'D','SĞB':'D',KL:'G'};
+var SCW = {SNT:10,SLK:6,'SĞK':6,MOO:5,SLO:3.5,'SĞO':3.5,MO:2.5,MDO:1.2,SLB:.8,'SĞB':.8,STP:.9,KL:0};
+var ASW = {SNT:3,SLK:6,'SĞK':6,MOO:8,SLO:6,'SĞO':6,MO:6,MDO:3,SLB:3.5,'SĞB':3.5,STP:1,KL:.2};
+var TXT = {
+  gol:['GOL! {p} topu ağlara gönderiyor.','GOL! {p} affetmiyor, kaleci çaresiz.','GOL! Harika bir vuruş, atan isim {p}.','GOL! Ceza sahasında boş kalan {p} işi bitiriyor.','GOL! {p} uzaktan vurdu, top doksana gitti.','GOL! Kontratak, son vuruş {p}.'],
+  kurt:['{p} vurdu, {g} harika çıkardı.','{p} karşı karşıya kaldı ama {g} geçit vermedi.','{p} köşeye yolladı, {g} uzanıp kornere çeldi.'],
+  kac:['{p} uzaktan denedi, top az farkla dışarıda.','{p} kafa vurdu, top direkten döndü.','{p} net fırsatı auta gönderdi.'],
+  sari:['Sarı kart: {p}.','{p} sert girdi, hakem sarı kartını gösterdi.']
+};
+function fill(t, o){ return t.replace(/\{(\w+)\}/g, function(m, k){ return o[k]; }); }
+function pois(l, rnd){ var L = Math.exp(-l), k = 0, p = 1; do{ k++; p *= rnd(); }while(p > L); return k - 1; }
+function wpick(items, wf, rnd){
+  var tot = 0, i, x; for(i=0;i<items.length;i++) tot += wf(items[i]);
+  x = rnd() * tot; for(i=0;i<items.length;i++){ x -= wf(items[i]); if(x <= 0) return items[i]; }
+  return items[items.length - 1];
+}
+function power(r, s, lu){
+  var sum = {A:0,M:0,D:0,G:0}, n = {A:0,M:0,D:0,G:0}, i, k, c = chem(r, s) / 33 * 2;
+  for(i=0;i<lu.length;i++){ k = LINE[lu[i].pos]; sum[k] += P[lu[i].id].ovr; n[k]++; }
+  for(k in sum) sum[k] = n[k] ? sum[k] / n[k] : 78;
+  return {att:(2*sum.A + sum.M) / 3 + c, def:(2*sum.D + sum.M + 1.2*sum.G) / 4.2 + c, mid:sum.M};
+}
+function simulate(r, rnd){
+  rnd = rnd || Math.random;
+  var lu = [[],[]], bench = [[],[]], s, i, sl, pw, lam = [], goals = [], items = [], ev = [], sc = [0,0];
+  var tally = {}, shots = [0,0], onT = [0,0], n, m;
+  function nm(id){ return P[id].name; }
+  function add(id, k, v){ if(!tally[id]) tally[id] = {g:0,a:0,k:0}; tally[id][k] += v; }
+  for(s=0;s<2;s++){ sl = slotsOf(r.forms[s]);
+    for(i=0;i<XI;i++) lu[s].push({id:r.squads[s][i], pos:sl[i]});
+    for(i=XI;i<SQ;i++) if(r.squads[s][i]) bench[s].push(r.squads[s][i]); }
+  pw = [power(r, 0, lu[0]), power(r, 1, lu[1])];
+  for(s=0;s<2;s++){
+    lam[s] = Math.max(.25, Math.min(4.5, 1.4 * Math.exp((pw[s].att - pw[1-s].def) / 6.5)));
+    goals[s] = pois(lam[s], rnd);
+    for(i=0;i<goals[s];i++) items.push({m:2 + Math.floor(rnd()*89), k:'gol', s:s});
+    n = 2 + Math.floor(rnd()*3); for(i=0;i<n;i++) items.push({m:3 + Math.floor(rnd()*86), k:rnd() < .6 ? 'kurt' : 'kac', s:s});
+    n = pois(1.2, rnd); for(i=0;i<n;i++) items.push({m:10 + Math.floor(rnd()*78), k:'sari', s:s});
+    n = Math.min(3, bench[s].length); for(i=0;i<n;i++) items.push({m:56 + Math.floor(rnd()*27), k:'deg', s:s});
+    shots[s] = 2 + Math.floor(rnd()*5);
+  }
+  items.sort(function(a, b){ return a.m - b.m; });
+  ev.push({m:0, s:-1, k:'bilgi', x:'Maç başladı. '+r.names[0]+' '+r.forms[0]+', '+r.names[1]+' '+r.forms[1]+' dizilişiyle sahada.'});
+  var ht = false;
+  items.forEach(function(it){
+    var t = it.s, o = 1 - t, out, p, a, g, inn, cand, txt;
+    if(!ht && it.m > 45){ ht = true; ev.push({m:45, s:-1, k:'bilgi', x:'İlk yarı bitti: '+r.names[0]+' '+sc[0]+' - '+sc[1]+' '+r.names[1]+'.'}); }
+    out = lu[t].filter(function(x){ return x.pos !== 'KL'; });
+    if(it.k === 'gol'){
+      p = wpick(out, function(x){ return SCW[x.pos] * Math.pow(P[x.id].st[1] / 75, 2); }, rnd);
+      sc[t]++; add(p.id, 'g', 1); shots[t]++; onT[t]++;
+      txt = fill(TXT.gol[Math.floor(rnd()*TXT.gol.length)], {p:nm(p.id)});
+      if(rnd() < .75){ a = wpick(lu[t].filter(function(x){ return x.id !== p.id; }), function(x){ return ASW[x.pos] * P[x.id].st[2] / 75; }, rnd); add(a.id, 'a', 1); txt += ' Asist: '+nm(a.id)+'.'; }
+      ev.push({m:it.m, s:t, k:'gol', x:txt, sc:[sc[0],sc[1]]});
+    } else if(it.k === 'kurt' || it.k === 'kac'){
+      p = wpick(out, function(x){ return SCW[x.pos]; }, rnd); g = lu[o].filter(function(x){ return x.pos === 'KL'; })[0];
+      shots[t]++; if(it.k === 'kurt'){ onT[t]++; add(g.id, 'k', 1); }
+      ev.push({m:it.m, s:t, k:'sans', x:fill(TXT[it.k][Math.floor(rnd()*TXT[it.k].length)], {p:nm(p.id), g:nm(g.id)})});
+    } else if(it.k === 'sari'){
+      p = wpick(out, function(x){ return LINE[x.pos] === 'A' ? 1 : 3; }, rnd);
+      ev.push({m:it.m, s:t, k:'sari', x:fill(TXT.sari[Math.floor(rnd()*TXT.sari.length)], {p:nm(p.id)})});
+    } else {
+      cand = bench[t].filter(function(id){ return P[id].pos !== 'KL'; }); if(!cand.length) return;
+      cand.sort(function(x, y){ return P[y].ovr - P[x].ovr; }); inn = cand[0]; bench[t].splice(bench[t].indexOf(inn), 1);
+      cand = out.filter(function(x){ return LINE[x.pos] === LINE[P[inn].pos]; }); if(!cand.length) cand = out;
+      cand.sort(function(x, y){ return P[x.id].ovr - P[y.id].ovr; }); p = cand[0];
+      ev.push({m:it.m, s:t, k:'deg', x:'Değişiklik ('+r.names[t]+'): '+nm(inn)+' girdi, '+nm(p.id)+' çıktı.'});
+      p.id = inn;
+    }
+  });
+  if(!ht) ev.push({m:45, s:-1, k:'bilgi', x:'İlk yarı bitti: '+r.names[0]+' '+sc[0]+' - '+sc[1]+' '+r.names[1]+'.'});
+  ev.sort(function(a, b){ return a.m - b.m; });
+  ev.push({m:90, s:-1, k:'bilgi', x:'Maç bitti: '+r.names[0]+' '+sc[0]+' - '+sc[1]+' '+r.names[1]+'.'});
+  var pens = null, w = sc[0] > sc[1] ? 0 : sc[1] > sc[0] ? 1 : -1, k = 0, pa = 0, pb = 0;
+  if(w < 0){
+    while(true){ if(rnd() < .76) pa++; if(rnd() < .76) pb++; k++;
+      if(k >= 5 && pa !== pb) break; if(k > 30){ pa++; break; } }
+    pens = [pa, pb]; w = pa > pb ? 0 : 1;
+    ev.push({m:91, s:w, k:'bilgi', x:'Penaltılar: '+r.names[0]+' '+pa+' - '+pb+' '+r.names[1]+'. Kazanan '+r.names[w]+'.'});
+  }
+  var best = null, bv = -1, id, v, poss;
+  for(id in tally){ v = tally[id].g * 3 + tally[id].a * 2 + tally[id].k * 1.1 + P[id].ovr / 100; if(v > bv){ bv = v; best = id; } }
+  if(!best){ best = lu[w][0].id; }
+  poss = Math.round(Math.max(35, Math.min(65, 50 + (pw[0].mid - pw[1].mid) * 1.6 + (rnd() - .5) * 8)));
+  var diff = Math.abs(sc[0] - sc[1]), tot = sc[0] + sc[1], sum = [], L = 1 - w, mt = tally[best] || {g:0,a:0,k:0};
+  sum.push(pens ? 'Doksan dakika '+sc[0]+'-'+sc[1]+' bitti, işi penaltılar çözdü ve gülen taraf '+r.names[w]+' oldu.'
+    : diff >= 3 ? r.names[w]+' sahadan farklı bir galibiyetle ayrıldı; '+r.names[L]+' maça hiç ortak olamadı.'
+    : diff === 2 ? r.names[w]+' maçı rahat götürdü, iki farklı skor oyunun hakkı.'
+    : r.names[w]+' tek farkla kazandı; maç son dakikaya kadar açıktı.');
+  sum.push(tot >= 5 ? 'Savunmaların zor anlar yaşadığı, gol düellosu tadında bir karşılaşma oldu.' : tot <= 1 ? 'Pozisyon bulmanın zor olduğu, kapalı bir maçtı.' : 'İki takım da pozisyon buldu, fark bitiricilikte ortaya çıktı.');
+  sum.push((poss >= 50 ? r.names[0] : r.names[1])+' topa daha çok sahip oldu (%'+Math.max(poss, 100 - poss)+').');
+  sum.push('Maçın adamı '+nm(best)+(mt.g ? ': '+mt.g+' gol'+(mt.a ? ', '+mt.a+' asist' : '') : mt.a ? ': '+mt.a+' asist' : mt.k ? ': '+mt.k+' kritik kurtarış' : '')+'.');
+  return {sc:sc, pens:pens, w:w, ev:ev, motm:best, poss:poss, shots:shots, onT:onT, sum:sum.join(' ')};
+}
+function finish(r, rnd){ r.lot = null; r.place = null; r.phase = 'match'; r.match = simulate(r, rnd); }
 
 /* ---------- depolama ---------- */
 var Store = {
@@ -2139,16 +948,15 @@ function newCode(){ var A = 'ABCDEFGHJKLMNPRSTUVYZ23456789', c = '', i; for(i=0;
 
 /* ---------- oturum ---------- */
 var S = null;          // {mode:'online'|'local', code, seat, room, ref, stop, busy, err}
-var ui = {view:null, pick:null, modal:null, homeErr:'', homeBusy:false, code:'', lastCard:null, toast:''};
+var ui = {view:null, viewAuto:-1, modal:null, homeErr:'', homeBusy:false, code:'', lastCard:null, toast:'', mKey:'', mm:0, mTimer:null};
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
-function mySeat(){ return S.mode === 'local' ? S.room.turn : S.seat; }
+function actor(r){ return r.place ? r.place.s : r.lot ? r.lot.turn : 0; }
+function mySeat(){ return S.mode === 'local' ? actor(S.room) : S.seat; }
 function applyRoom(d){
-  if(!S || !d) return;
+  if(!S || !d || d.v !== 2) return;
   if((d.rev||0) < (S.room.rev||0)) return;
   if((d.rev||0) === (S.room.rev||0) && S.room.stamp === d.stamp) return;
-  S.room = d;
-  if(ui.pick && (d.phase !== 'draft' || d.turn !== mySeat() || (ui.pick.id !== d.card && ui.pick.id !== d.offer))) ui.pick = null;
-  render();
+  S.room = d; render();
 }
 /* Her yazma: sunucudaki son hali oku, hamleyi uygula, yaz. */
 function mutate(fn){
@@ -2160,7 +968,7 @@ function mutate(fn){
   }
   me.busy = true; me.err = ''; render();
   me.ref.get().then(function(latest){
-    var r = latest && (latest.rev||0) >= (me.room.rev||0) ? latest : clone(me.room);
+    var r = latest && latest.v === 2 && (latest.rev||0) >= (me.room.rev||0) ? latest : clone(me.room);
     if(fn(r) === false){ me.busy = false; if(S === me){ me.room = r; render(); } return; }
     r.rev = (r.rev||0) + 1; r.stamp = device+'-'+Date.now().toString(36);
     return me.ref.set(r).then(function(){ me.busy = false; if(S === me){ me.room = r; render(); } });
@@ -2168,7 +976,7 @@ function mutate(fn){
 }
 function attach(code, seat, room, ref){
   S = {mode:'online', code:code, seat:seat, room:room, ref:ref, stop:null, busy:false, err:''};
-  ui.view = seat; ui.pick = null; ui.homeErr = ''; ui.homeBusy = false;
+  ui.view = seat; ui.homeErr = ''; ui.homeBusy = false;
   Store.set('online', {code:code});
   try{ history.replaceState(null, '', '#oda-'+code); }catch(e){}
   S.stop = ref.listen(applyRoom);
@@ -2177,7 +985,7 @@ function attach(code, seat, room, ref){
 function leave(){
   if(S && S.stop) S.stop();
   if(S && S.mode === 'local') Store.del('local'); else Store.del('online');
-  S = null; ui.pick = null; ui.modal = null;
+  S = null; ui.modal = null; clearInterval(ui.mTimer);
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   render();
 }
@@ -2197,7 +1005,7 @@ function joinRoom(code, silent){
   ui.homeBusy = true; ui.homeErr = ''; render();
   var ref = fbDoc(ROOM_PREFIX+code);
   ref.get().then(function(room){
-    if(!room){ ui.homeBusy = false; ui.homeErr = silent ? '' : 'Bu kodla bir oda bulunamadı.'; if(silent) Store.del('online'); render(); return; }
+    if(!room || room.v !== 2){ ui.homeBusy = false; ui.homeErr = silent ? '' : 'Bu kodla bir oda bulunamadı.'; if(silent) Store.del('online'); render(); return; }
     var seat = room.devices.indexOf(device);
     if(seat >= 0){ attach(code, seat, room, ref); return; }
     if(room.devices[1]){ ui.homeBusy = false; ui.homeErr = 'Bu oda dolu.'; render(); return; }
@@ -2210,7 +1018,7 @@ function startLocal(resume){
   var room = resume || newRoom(cleanName(myName, 'Oyuncu 1'), device);
   if(!resume){ room.names[1] = 'Oyuncu 2'; room.devices[1] = device; }
   S = {mode:'local', code:'', seat:0, room:room, ref:null, stop:null, busy:false, err:''};
-  ui.view = null; ui.pick = null; Store.set('local', room); render();
+  ui.view = null; Store.set('local', room); render();
 }
 
 /* ---------- arayüz yardımcıları ---------- */
@@ -2223,9 +1031,9 @@ function h(tag, attrs, kids){
   return e;
 }
 function shortName(n){ var w = n.split(' '); if(w.length < 2) return n; var s = w.slice(1).join(' '); return s.length > 14 ? w[w.length-1] : s; }
-function cardEl(id, anim){
+function cardEl(id, anim, star){
   var p = P[id], gk = p.pos === 'KL', lab = gk ? ST_GK : ST_OUT;
-  return h('div', {class:'card'+(anim ? ' in' : '')}, [
+  return h('div', {class:'card'+(anim ? ' in' : '')+(star || p.ovr >= STAR_MIN ? ' star' : '')}, [
     h('div', {class:'top'}, [
       h('div', null, [h('div', {class:'ovr', text:String(p.ovr)}), h('div', {class:'pos', text:p.pos}), p.all.length > 1 ? h('div', {class:'alt', text:p.all.slice(1).join(' · ')}) : null]),
       h('div', {class:'meta'}, [h('div', {text:p.club}), h('div', {text:p.nat}), h('div', {class:'lg', text:p.league})])
@@ -2235,41 +1043,27 @@ function cardEl(id, anim){
   ]);
 }
 function toast(t){ ui.toast = t; render(); setTimeout(function(){ if(ui.toast === t){ ui.toast = ''; render(); } }, 1800); }
+function slotEl(r, seat, i, pos, pickable, small){
+  var id = r.squads[seat][i], can = pickable && pickable.indexOf(i) >= 0, p;
+  if(id){ p = P[id];
+    return h('button', {class:'slot full'+(small ? ' sm' : ''), title:p.name, onclick:function(){ ui.modal = id; render(); }}, [
+      h('div', {class:'bx'}, [h('b', {text:String(p.ovr)}), h('i', {text:small ? p.pos : pos})]), h('div', {class:'n', lang:'en', text:shortName(p.name)})]); }
+  return h('button', {class:'slot'+(small ? ' sm' : '')+(can ? ' pick' : ''), disabled:!can, onclick:can ? function(){ mutate(function(x){ return actPlace(x, mySeat(), i); }); } : null},
+    [h('div', {class:'bx', text:pos}), h('div', {class:'n', text:can ? 'buraya' : ''})]);
+}
 function pitchEl(r, seat, pickable){
-  var rows = FORMS[r.forms[seat]], sq = r.squads[seat], idx = 0;
-  var el = h('div', {class:'pitch'}, rows.map(function(row){
-    return h('div', {class:'prow'}, row.map(function(pos){
-      var i = idx++, id = sq[i], can = pickable && pickable.indexOf(i) >= 0;
-      if(id){ var p = P[id];
-        return h('button', {class:'slot full', title:p.name, onclick:function(){ ui.modal = id; render(); }}, [
-          h('div', {class:'bx'}, [h('b', {text:String(p.ovr)}), h('i', {text:pos})]), h('div', {class:'n', text:shortName(p.name)})]); }
-      return h('button', {class:'slot'+(can ? ' pick' : ''), disabled:!can, onclick:can ? function(){ placeAt(i); } : null},
-        [h('div', {class:'bx', text:pos}), h('div', {class:'n', text:can ? 'buraya' : ''})]);
-    }));
-  }));
-  return el;
+  var rows = FORMS[r.forms[seat]], idx = 0, b = [], i;
+  for(i=XI;i<SQ;i++) b.push(slotEl(r, seat, i, 'YDK', pickable, true));
+  return h('div', null, [
+    h('div', {class:'pitch'}, rows.map(function(row){ return h('div', {class:'prow'}, row.map(function(pos){ return slotEl(r, seat, idx++, pos, pickable, false); })); })),
+    h('div', {class:'bench'}, [h('div', {class:'bl', text:'Yedekler'}), h('div', {class:'brow'}, b)])
+  ]);
 }
 function lastText(r){
-  var l = r.last; if(!l || !P[l.id]) return null;
-  var n = r.names[l.s], p = P[l.id], who = h('b', {text:n}), card = h('b', {text:p.name+' ('+p.ovr+')'});
-  if(l.t === 'al') return [who, ' kartı aldı: ', card];
-  if(l.t === 'kap') return [who, ' pas geçilen kartı kaptı: ', card];
-  if(l.t === 'pas') return [who, ' pas geçti: ', card];
-  return [who, ' teklifi istemedi: ', card];
-}
-
-/* ---------- hamleler ---------- */
-function doDraw(){ mutate(function(r){ return actDraw(r, mySeat()); }); }
-function doPass(){ ui.pick = null; mutate(function(r){ return actPass(r, mySeat()); }); }
-function beginTake(fromOffer){
-  var r = S.room, seat = mySeat(), id = fromOffer ? r.offer : r.card, f = fits(r, seat, id);
-  if(!f.length) return;
-  if(f.length === 1){ ui.pick = {id:id, offer:fromOffer}; placeAt(f[0]); return; }
-  ui.pick = {id:id, offer:fromOffer}; ui.view = seat; render();
-}
-function placeAt(i){
-  var pk = ui.pick; if(!pk) return; ui.pick = null;
-  mutate(function(r){ return actTake(r, mySeat(), i, pk.offer); });
+  var l = r.last, p; if(!l || !P[l.id]) return null;
+  p = P[l.id];
+  if(l.t === 'sat') return [h('b', {text:r.names[l.s]}), ' aldı: ', h('b', {text:p.name+' ('+p.ovr+')'}), ' · '+l.price+' TL'];
+  return ['Alan olmadı: ', h('b', {text:p.name+' ('+p.ovr+')'})];
 }
 
 /* ---------- ekranlar ---------- */
@@ -2278,10 +1072,10 @@ function viewHome(){
     oninput:function(){ myName = nameInp.value; Store.set('name', myName); }});
   var codeInp = h('input', {class:'t code', id:'cd', maxlength:'4', placeholder:'KOD', value:ui.code, autocomplete:'off', autocapitalize:'characters',
     oninput:function(){ ui.code = codeInp.value.toUpperCase(); }, onkeydown:function(ev){ if(ev.key === 'Enter') joinRoom(ui.code); }});
-  var saved = Store.get('local', null);
+  var saved = Store.get('local', null); if(saved && saved.v !== 2) saved = null;
   return h('div', null, [
     h('h1', null, ['FC 27 ', h('span', {text:'Draft'})]),
-    h('p', {class:'sub', text:'İki kişilik sıralı kadro kurma. '+PIDS.length+' altın kart, şans ve cesaret.'}),
+    h('p', {class:'sub', text:'İki kişilik açık artırmalı kadro kurma. '+PIDS.length+' altın kart, hepsi 80 ve üstü.'}),
     h('div', {class:'panel'}, [h('label', {class:'f', for:'nm', text:'Oyuncu adı'}), nameInp]),
     h('div', {class:'panel'}, [
       h('h2', {text:'Online oyna'}),
@@ -2297,12 +1091,13 @@ function viewHome(){
         saved && saved.phase !== 'lobby' ? h('button', {class:'btn grow', onclick:function(){ startLocal(saved); }, text:'Kaldığın yerden'}) : null])
     ]),
     h('div', {class:'panel'}, [h('h2', {text:'Nasıl oynanır'}), h('ul', {class:'rules'}, [
-      h('li', {text:'Herkes dizilişini seçer. Sıra sende olunca rastgele bir 75+ altın kart çekersin.'}),
-      h('li', {text:'Kartı alıp mevkisine uyan boş bir yere koyarsın ya da pas geçersin. Pas hakkın sınırlı; bitince çıkan kartı almak zorundasın.'}),
-      h('li', {text:'Pas geçtiğin kart rakibe teklif edilir: isterse kapar, istemezse kendi kartını çeker.'}),
-      h('li', {text:'Kartlar yalnızca kendi mevkilerine (ana ya da alternatif) oynar. Alınan ya da görülen kart tekrar çıkmaz.'}),
-      h('li', {text:'İki kadro da 11 olunca biter. Takım puanı = reyting toplamı + kimya (aynı kulüp, lig, ülke).'})])]),
-    h('p', {class:'note', text:'Reytingler EA SPORTS FC 27 resmi veritabanındaki temel altın kartlardır (erkek, 75+). EA ile bağlantılı değildir.'})
+      h('li', {text:'Herkesin aynı parası var (varsayılan 200 TL). 11 as ve 7 yedek, toplam 18 oyuncu alacaksın.'}),
+      h('li', {text:'Kartlar tamamen rastgele sırayla tek tek çıkar. Hepsi 80 ve üstü; her oyunda en az '+STAR_LOTS+' süperstar ('+STAR_MIN+'+) gelir, şansa göre daha fazlası da çıkar.'}),
+      h('li', {text:'Çıkan kart açık artırmayla satılır: sırayla teklif yükseltir ya da pas geçersiniz. Pas geçen kartı rakibe bırakır.'}),
+      h('li', {text:'İkiniz de pas geçerseniz kart yanar. Rakip pas geçtiyse ya da karta yeri yoksa kartı 1 TL\'ye alırsın.'}),
+      h('li', {text:'As oyuncular yalnızca kendi mevkisine oynar; yedek kulübesine her mevki girer.'}),
+      h('li', {text:'Kadrolar dolunca maç oynanır: skor, dakika dakika anlatım ve maç yorumu.'})])]),
+    h('p', {class:'note', text:'Reytingler EA SPORTS FC 27 resmi veritabanındaki temel altın kartlardır (erkek, 80+). EA ile bağlantılı değildir.'})
   ]);
 }
 function formChips(r, seat, can){
@@ -2330,88 +1125,124 @@ function viewLobby(){
         r.devices[s] ? formChips(r, s, mine) : null]);
     })),
     h('div', {class:'panel'}, [
-      h('label', {class:'f', text:'Pas hakkı (kişi başı)'}),
-      h('div', {class:'chips'}, PASS_OPTS.map(function(n){
-        return h('button', {class:'chip'+(r.passes === n ? ' on' : ''), disabled:!host, onclick:function(){ if(r.passes !== n) mutate(function(x){ if(x.phase !== 'lobby') return false; x.passes = n; }); }, text:String(n)}); })),
-      host ? null : h('p', {class:'note', style:'margin:8px 0 0', text:'Pas hakkını odayı kuran belirler.'})
+      h('label', {class:'f', text:'Bütçe (kişi başı, TL)'}),
+      h('div', {class:'chips'}, BUDGETS.map(function(n){
+        return h('button', {class:'chip'+(r.budget === n ? ' on' : ''), disabled:!host, onclick:function(){ if(r.budget !== n) mutate(function(x){ if(x.phase !== 'lobby') return false; x.budget = n; }); }, text:String(n)}); })),
+      host ? null : h('p', {class:'note', style:'margin:8px 0 0', text:'Bütçeyi odayı kuran belirler.'})
     ]),
-    host ? h('button', {class:'btn gold wide', disabled:!two || S.busy, onclick:function(){ mutate(function(x){ if(x.phase !== 'lobby' || !x.devices[1]) return false; startGame(x); }); }, text: two ? 'Draftı başlat' : 'Rakip bekleniyor…'})
+    host ? h('button', {class:'btn gold wide', disabled:!two || S.busy, onclick:function(){ mutate(function(x){ if(x.phase !== 'lobby' || !x.devices[1]) return false; startGame(x); }); }, text: two ? 'Açık artırmayı başlat' : 'Rakip bekleniyor…'})
          : h('p', {class:'note', style:'text-align:center', text:'Odayı kuran oyuncu başlatacak.'}),
     S.err ? h('div', {class:'err', text:S.err}) : null,
     h('button', {class:'btn ghost wide', style:'margin-top:10px', onclick:leave, text:'Odadan çık'})
   ]);
 }
 function barEl(r){
-  var me = S.mode === 'online' ? S.seat : 0;
+  var me = S.mode === 'online' ? S.seat : 0, act = r.phase === 'draft' ? actor(r) : -1;
   function side(s, right){
-    return h('div', {class:'side'+(right ? ' r' : '')+(r.phase === 'draft' && r.turn === s ? ' turn' : '')}, [
+    return h('div', {class:'side'+(right ? ' r' : '')+(act === s ? ' turn' : '')}, [
       h('div', {class:'nm'}, [right ? null : h('span', {class:'dot'+(s ? ' o' : '')}), r.names[s], right ? h('span', {class:'dot'+(s ? ' o' : ''), style:'margin:0 0 0 8px'}) : null]),
-      h('div', {class:'st'}, [h('b', {text:countOf(r, s)+'/11'}), '  ·  pas ', h('b', {text:String(r.passLeft[s])})])]);
+      h('div', {class:'st'}, [h('b', {class:'mon', text:r.money[s]+' TL'}), '  ·  ', h('b', {text:countOf(r, s)+'/'+SQ})])]);
   }
   return h('div', {class:'bar'}, [side(me, false), h('div', {class:'mid'}, S.mode === 'online' ? ['ODA', h('b', {text:S.code})] : [h('b', {text:'VS'})]), side(1 - me, true)]);
 }
+function bidBtn(r, seat, amt, label, gold){
+  return h('button', {class:'btn'+(gold ? ' gold' : ''), disabled:S.busy || amt > maxBid(r, seat), onclick:function(){ mutate(function(x){ return actBid(x, mySeat(), amt); }); }, text:label});
+}
 function viewDraft(){
-  var r = S.room, seat = mySeat(), myTurn = S.mode === 'local' || r.turn === S.seat, tn = r.names[r.turn];
-  var busy = S.busy, stage, id = r.card, pickable = null, kids = [];
-  if(ui.view == null || S.mode === 'local' && !ui.pick && ui.viewAuto !== r.rev){ ui.view = S.mode === 'local' ? r.turn : S.seat; ui.viewAuto = r.rev; }
-  if(ui.pick){
-    pickable = fits(r, seat, ui.pick.id);
-    kids = [h('p', {class:'who', text:'Nereye koyacaksın?'}), h('p', {class:'hint', text:'Sahada yanıp sönen yerlerden birine dokun.'}), cardEl(ui.pick.id, false),
-      h('div', {class:'acts'}, h('button', {class:'btn', onclick:function(){ ui.pick = null; render(); }, text:'Vazgeç'}))];
-  } else if(id){
-    var anim = ui.lastCard !== id; ui.lastCard = id;
-    var must = r.passLeft[r.turn] < 1;
-    kids = [h('p', {class:'who', text: myTurn ? (S.mode === 'local' ? tn+', kartın' : 'Kartın geldi') : tn+' karar veriyor'}),
-      h('p', {class:'hint', text: myTurn ? (must ? 'Pas hakkın bitti, bu kartı almak zorundasın.' : 'Al ya da pas geç. Pas geçersen rakibe teklif edilir.') : 'Alırsa kadrosuna girer, pas geçerse sana teklif edilir.'}),
-      cardEl(id, anim),
-      myTurn ? h('div', {class:'acts'}, [
-        h('button', {class:'btn gold', disabled:busy, onclick:function(){ beginTake(false); }, text:'Al'}),
-        h('button', {class:'btn', disabled:busy || must, onclick:doPass, text:'Pas ('+r.passLeft[r.turn]+')'})]) : null];
-  } else if(r.offer && P[r.offer]){
-    kids = [h('p', {class:'who', text: myTurn ? (S.mode === 'local' ? tn+', teklif var' : 'Rakip pas geçti') : tn+' teklifi düşünüyor'}),
-      h('p', {class:'hint', text: myTurn ? 'Bu kartı kapabilirsin ya da kendi kartını çekersin.' : 'Pas geçtiğin kartı kapabilir.'}),
-      cardEl(r.offer, ui.lastCard !== 'o'+r.offer)];
-    ui.lastCard = 'o'+r.offer;
-    if(myTurn) kids.push(h('div', {class:'acts'}, [
-      h('button', {class:'btn gold', disabled:busy, onclick:function(){ beginTake(true); }, text:'Kap'}),
-      h('button', {class:'btn', disabled:busy, onclick:doDraw, text:'İstemem, kart çek'})]));
-  } else {
-    kids = [h('p', {class:'who', text: myTurn ? (S.mode === 'local' ? 'Sıra: '+tn : 'Sıra sende') : 'Sıra: '+tn}),
-      h('p', {class:'hint', text: myTurn ? 'Boş mevkilerine uyan rastgele bir altın kart gelecek.' : 'Rakibin kart çekmesi bekleniyor…'}),
-      myTurn ? h('div', {class:'acts'}, h('button', {class:'btn gold', disabled:busy, onclick:doDraw, text:'Kart çek'})) : null];
+  var r = S.room, seat = mySeat(), l = r.lot, pl = r.place, kids = [], pickable = null, local = S.mode === 'local';
+  var mine, id, o, mb, anim, who;
+  if(ui.view == null || (local && ui.viewAuto !== r.rev)){ ui.view = local ? actor(r) : S.seat; ui.viewAuto = r.rev; }
+  if(pl){
+    mine = local || pl.s === S.seat; id = pl.id;
+    if(mine){ pickable = placeOpts(r, pl.s, id);
+      kids = [h('p', {class:'who', text:(local ? r.names[pl.s]+', ' : '')+pl.price+' TL\'ye aldın'}), h('p', {class:'hint', text:'Nereye koyacaksın? Sahada ya da yedeklerde yanıp sönen yere dokun.'}), cardEl(id, false)];
+    } else kids = [h('p', {class:'who', text:r.names[pl.s]+' aldı · '+pl.price+' TL'}), h('p', {class:'hint', text:'Kartı kadrosuna yerleştiriyor…'}), cardEl(id, false)];
+  } else if(l){
+    id = l.id; o = 1 - l.turn; mine = local || l.turn === S.seat; who = r.names[l.turn];
+    anim = ui.lastCard !== r.lotNo; ui.lastCard = r.lotNo;
+    kids = [l.star ? h('div', {class:'badge', text:'Süperstar'}) : null,
+      h('p', {class:'who', text:'Kart '+r.lotNo}),
+      cardEl(id, anim, l.star),
+      h('div', {class:'bidline'}, l.by >= 0 ? ['Teklif ', h('b', {text:l.bid+' TL'}), ' · ', h('span', {text:r.names[l.by]})] : (l.passed[o] ? [h('span', {text:r.names[o]}), ' pas geçti'] : 'Henüz teklif yok'))];
+    if(mine){
+      mb = maxBid(r, l.turn);
+      if(soleBidder(r, l.turn)){
+        kids.push(h('p', {class:'hint', text:(local ? who+': ' : '')+(l.can[o] ? 'Rakip pas geçti. ' : 'Rakibin bu karta yeri yok. ')+'İstersen 1 TL\'ye senin.'}));
+        kids.push(h('div', {class:'acts'}, [bidBtn(r, l.turn, 1, '1 TL\'ye al', true),
+          h('button', {class:'btn', disabled:S.busy, onclick:function(){ mutate(function(x){ return actPass(x, mySeat()); }); }, text:'Pas'})]));
+      } else {
+        kids.push(h('p', {class:'hint', text:(local ? 'Sıra: '+who+'. ' : 'Sıra sende. ')+'En fazla '+mb+' TL verebilirsin.'}));
+        kids.push(h('div', {class:'bids'}, [1,5,10,25].map(function(d){ return bidBtn(r, l.turn, l.bid + d, String(l.bid + d), d === 1); })));
+        kids.push(h('div', {class:'acts'}, [
+          h('button', {class:'btn', disabled:S.busy || mb <= l.bid, onclick:function(){ mutate(function(x){ return actBid(x, mySeat(), mb); }); }, text:'Hepsi: '+mb}),
+          h('button', {class:'btn', disabled:S.busy, onclick:function(){ mutate(function(x){ return actPass(x, mySeat()); }); }, text: l.by >= 0 ? 'Pas (rakip alır)' : 'Pas'})]));
+      }
+    } else kids.push(h('p', {class:'hint', text: l.can[S.seat] ? who+' düşünüyor…' : 'Bu karta yerin yok. '+who+' karar veriyor…'}));
   }
-  stage = h('div', {class:'stage'}, kids);
-  var v = ui.pick ? seat : ui.view, lt = lastText(r);
-  var me = S.mode === 'online' ? S.seat : 0;
+  var v = pl && pickable ? pl.s : ui.view, lt = lastText(r), me = S.mode === 'online' ? S.seat : 0;
   return h('div', null, [
-    barEl(r), stage, h('p', {class:'last'}, lt),
+    barEl(r), h('div', {class:'stage'+(l && l.star ? ' star' : '')}, kids), h('p', {class:'last'}, lt),
     S.err ? h('div', {class:'err', style:'text-align:center;margin-bottom:8px', text:S.err}) : null,
     h('div', {class:'tabs'}, [me, 1 - me].map(function(s){
       return h('button', {class:'tab'+(v === s ? ' on' : ''), onclick:function(){ ui.view = s; ui.viewAuto = r.rev; render(); },
         text:(S.mode === 'online' && s === S.seat ? 'Kadron' : r.names[s])+' · '+r.forms[s]}); })),
-    pitchEl(r, v, ui.pick ? pickable : null),
-    h('div', {class:'totals'}, [h('span', null, ['Reyting ', h('b', {text:String(sumOvr(r, v))})]), h('span', null, ['Kimya ', h('b', {text:String(chem(r, v))})]), h('span', null, ['Puan ', h('b', {text:String(score(r, v))})])]),
+    pitchEl(r, v, pickable),
+    h('div', {class:'totals'}, [h('span', null, ['İlk 11 reyting ', h('b', {text:String(sumOvr(r, v))})]), h('span', null, ['Kimya ', h('b', {text:String(chem(r, v))})])]),
     h('button', {class:'btn ghost wide sm', style:'margin-top:16px', onclick:function(){ ui.modal = 'quit'; render(); }, text: S.mode === 'online' ? 'Odadan çık' : 'Oyundan çık'})
   ]);
 }
-function viewDone(){
-  var r = S.room, a = score(r, 0), b = score(r, 1), w = a === b ? -1 : (a > b ? 0 : 1);
-  var host = S.mode === 'local' || S.seat === 0;
-  if(ui.view == null) ui.view = w < 0 ? 0 : w;
-  return h('div', null, [
-    h('div', {class:'win'}, w < 0 ? 'Berabere' : [h('span', {text:r.names[w]}), ' kazandı']),
-    h('div', {class:'sc'}, [0,1].map(function(s){
-      return h('div', {class:'side'+(w === s ? ' turn' : '')}, [h('div', {class:'nm'}, [h('span', {class:'dot'+(s ? ' o' : '')}), r.names[s]]),
-        h('div', {class:'big', text:String(score(r, s))}),
-        h('div', {class:'st', text:'Reyting '+sumOvr(r, s)+' + Kimya '+chem(r, s)}),
-        h('div', {class:'st', text:'Ortalama '+(sumOvr(r, s) / 11).toFixed(1)})]); })),
-    h('div', {class:'tabs'}, [0,1].map(function(s){ return h('button', {class:'tab'+(ui.view === s ? ' on' : ''), onclick:function(){ ui.view = s; render(); }, text:r.names[s]+' · '+r.forms[s]}); })),
-    pitchEl(r, ui.view, null),
-    h('p', {class:'note', style:'text-align:center;margin-top:8px', text:'Kartın tamamını görmek için oyuncuya dokun.'}),
-    host ? h('button', {class:'btn gold wide', disabled:S.busy, onclick:function(){ ui.view = null; mutate(function(x){ if(x.phase !== 'done') return false; x.phase = 'lobby'; x.squads = [[],[]]; x.card = null; x.offer = null; x.last = null; x.used = []; }); }, text:'Rövanş'})
-         : h('p', {class:'note', style:'text-align:center', text:'Rövanşı odayı kuran başlatır.'}),
-    h('button', {class:'btn ghost wide', style:'margin-top:10px', onclick:leave, text:'Ana ekrana dön'})
-  ]);
+function aiPrompt(r){
+  var t = 'İki FC 27 kadrosu aşağıda. Bu iki takım maç yapsın: skoru ver, golleri dakikalarıyla yaz ve maçı bir spiker gibi yorumla.\n', s, i, sl;
+  for(s=0;s<2;s++){ sl = slotsOf(r.forms[s]); t += '\n'+r.names[s]+' ('+r.forms[s]+')\n';
+    for(i=0;i<SQ;i++) t += (i < XI ? sl[i] : 'Yedek')+': '+P[r.squads[s][i]].name+' ('+P[r.squads[s][i]].ovr+', '+P[r.squads[s][i]].club+')\n'; }
+  return t;
+}
+function startMatchClock(key){
+  clearInterval(ui.mTimer); ui.mm = 0;
+  ui.mTimer = setInterval(function(){
+    if(!S || S.room.phase !== 'match'){ clearInterval(ui.mTimer); return; }
+    ui.mm++; if(ui.mm > 92){ ui.mm = 99; clearInterval(ui.mTimer); Store.set('seen', key); }
+    render();
+  }, 330);
+}
+function viewMatch(){
+  var r = S.room, m = r.match, key = (S.code || 'local')+':'+r.games+':'+m.ev.length+':'+m.sc.join('-');
+  var host = S.mode === 'local' || S.seat === 0, live = [0,0], done, feed, i, e;
+  if(ui.mKey !== key){ ui.mKey = key; ui.view = null; if(Store.get('seen', '') === key){ clearInterval(ui.mTimer); ui.mm = 99; } else startMatchClock(key); }
+  done = ui.mm >= 99;
+  feed = m.ev.filter(function(x){ return done || x.m <= ui.mm; });
+  for(i=0;i<feed.length;i++) if(feed[i].k === 'gol') live = feed[i].sc;
+  if(ui.view == null) ui.view = m.w;
+  function evEl(x){ return h('div', {class:'ev '+x.k+(x.s >= 0 ? ' s'+x.s : '')}, [h('span', {class:'min', text:x.m > 90 ? 'PEN' : x.m+'\''}), h('span', {class:'tx', lang:'tr', text:x.x})]); }
+  var kids = [
+    h('div', {class:'board'}, [
+      h('div', {class:'tn'}, [h('span', {class:'dot'}), r.names[0]]),
+      h('div', {class:'scr'}, [h('b', {text:live[0]+' - '+live[1]}), h('span', {text: done ? (m.pens ? 'Pen. '+m.pens[0]+'-'+m.pens[1] : 'Maç sonu') : Math.min(ui.mm, 90)+'\''})]),
+      h('div', {class:'tn r'}, [r.names[1], h('span', {class:'dot o', style:'margin:0 0 0 8px'})])])
+  ];
+  if(!done){
+    kids.push(h('div', {class:'feed'}, feed.slice().reverse().slice(0, 7).map(evEl)));
+    kids.push(h('button', {class:'btn wide', onclick:function(){ clearInterval(ui.mTimer); ui.mm = 99; Store.set('seen', key); render(); }, text:'Sonucu göster'}));
+  } else {
+    kids.push(h('div', {class:'win'}, [h('span', {text:r.names[m.w]}), ' kazandı']));
+    kids.push(h('div', {class:'panel'}, [h('h2', {text:'Maç yorumu'}), h('p', {style:'margin:0', text:m.sum})]));
+    kids.push(h('div', {class:'panel stats3'}, [
+      h('div', null, [h('b', {text:'%'+m.poss}), h('span', {text:'Topla oynama'}), h('b', {text:'%'+(100 - m.poss)})]),
+      h('div', null, [h('b', {text:String(m.shots[0])}), h('span', {text:'Şut'}), h('b', {text:String(m.shots[1])})]),
+      h('div', null, [h('b', {text:String(m.onT[0])}), h('span', {text:'İsabetli şut'}), h('b', {text:String(m.onT[1])})]),
+      h('div', null, [h('b', {text:String(sumOvr(r, 0))}), h('span', {text:'İlk 11 reyting'}), h('b', {text:String(sumOvr(r, 1))})]),
+      h('div', null, [h('b', {text:String(chem(r, 0))}), h('span', {text:'Kimya'}), h('b', {text:String(chem(r, 1))})]),
+      h('div', null, [h('b', {text:r.money[0]+' TL'}), h('span', {text:'Artan para'}), h('b', {text:r.money[1]+' TL'})])]));
+    kids.push(h('div', {class:'panel'}, [h('h2', {text:'Dakika dakika'}), h('div', {class:'feed all'}, m.ev.map(evEl))]));
+    kids.push(h('div', {class:'tabs'}, [0,1].map(function(s){ return h('button', {class:'tab'+(ui.view === s ? ' on' : ''), onclick:function(){ ui.view = s; render(); }, text:r.names[s]+' · '+r.forms[s]}); })));
+    kids.push(pitchEl(r, ui.view, null));
+    kids.push(h('p', {class:'note', style:'margin-top:10px', text:'Maç, kadroların reyting, mevki ve kimyasına göre oyunun kendi simülasyonuyla oynanır. Gerçek bir yapay zekâya yorumlatmak istersen kadroları kopyalayıp ona yapıştır.'}));
+    kids.push(h('button', {class:'btn wide', onclick:function(){ var t = aiPrompt(r); try{ navigator.clipboard.writeText(t).then(function(){ toast('Kadrolar kopyalandı'); }, function(){ toast('Kopyalanamadı'); }); }catch(e){ toast('Kopyalanamadı'); } }, text:'Kadroları yapay zekâ için kopyala'}));
+    kids.push(host ? h('button', {class:'btn gold wide', style:'margin-top:10px', disabled:S.busy, onclick:function(){ mutate(function(x){ if(x.phase !== 'match') return false; x.phase = 'lobby'; x.squads = [[],[]]; x.lot = null; x.place = null; x.match = null; x.last = null; x.used = []; x.money = [x.budget, x.budget]; }); }, text:'Rövanş'})
+      : h('p', {class:'note', style:'text-align:center', text:'Rövanşı odayı kuran başlatır.'}));
+    kids.push(h('button', {class:'btn ghost wide', style:'margin-top:10px', onclick:leave, text:'Ana ekrana dön'}));
+  }
+  return h('div', null, kids);
 }
 function modalEl(){
   if(!ui.modal) return null;
@@ -2426,11 +1257,12 @@ var lastScreen = '';
 function render(){
   var app = document.getElementById('app'), act = document.activeElement, keep = act && act.id && (act.id === 'nm' || act.id === 'cd') ? [act.id, act.selectionStart, act.selectionEnd] : null;
   var screen = !S ? 'home' : S.room.phase, y = window.scrollY;
+  if(S && screen === 'lobby') ui.view = null;
   app.textContent = '';
-  app.appendChild(!S ? viewHome() : S.room.phase === 'lobby' ? viewLobby() : S.room.phase === 'draft' ? viewDraft() : viewDone());
+  app.appendChild(!S ? viewHome() : screen === 'lobby' ? viewLobby() : screen === 'draft' ? viewDraft() : viewMatch());
   var m = modalEl(); if(m) app.appendChild(m);
   if(ui.toast) app.appendChild(h('div', {class:'toast', text:ui.toast}));
-  if(screen !== lastScreen){ window.scrollTo(0,0); lastScreen = screen; if(S && screen !== 'draft') ui.view = screen === 'done' ? null : ui.view; } else window.scrollTo(0, y);
+  if(screen !== lastScreen){ window.scrollTo(0,0); lastScreen = screen; } else window.scrollTo(0, y);
   if(keep){ var el = document.getElementById(keep[0]); if(el){ el.focus(); try{ el.setSelectionRange(keep[1], keep[2]); }catch(e){} } }
 }
 
